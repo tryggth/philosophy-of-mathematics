@@ -79,7 +79,7 @@ jobs:
           ASSET_NAME: ${{ steps.prep.outputs.asset_name }}
         run: |
           python3 -m pip install --quiet --upgrade gdown
-          gdown --id "$FILE_ID" -O "$ASSET_NAME"
+          gdown "$FILE_ID" -O "$ASSET_NAME"
 
       - name: Download asset from Google Drive (private via Service Account secret)
         if: ${{ inputs.auth_mode == 'service_account' }}
