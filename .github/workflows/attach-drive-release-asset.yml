@@ -1,0 +1,175 @@
+name: Attach Google Drive Asset to GitHub Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing GitHub Release tag (e.g. v0.1.0-monorepo-cutover)"
+        required: true
+        default: "v0.1.0-monorepo-cutover"
+        type: string
+      drive_file_id:
+        description: "Google Drive file ID or full share URL (drive.google.com/file/d/<ID>/view)"
+        required: true
+        type: string
+      asset_name:
+        description: "Target release asset filename (e.g. Conjecture_v1.m4b)"
+        required: true
+        type: string
+      expected_sha256:
+        description: "Optional expected 64-hex SHA-256 checksum to verify integrity before upload"
+        required: false
+        default: ""
+        type: string
+      auth_mode:
+        description: "Drive access method: public_link (Anyone with link via gdown) or service_account (GDRIVE_SERVICE_ACCOUNT_JSON secret)"
+        required: true
+        default: "public_link"
+        type: choice
+        options:
+          - public_link
+          - service_account
+
+permissions:
+  contents: write
+
+jobs:
+  transfer-asset:
+    name: Cloud-to-Cloud Drive -> GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate inputs and extract Drive file ID
+        id: prep
+        env:
+          RAW_ID: ${{ inputs.drive_file_id }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          EXPECTED_SHA: ${{ inputs.expected_sha256 }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+
+          raw = os.environ["RAW_ID"].strip()
+          asset = os.environ["ASSET_NAME"].strip()
+          sha = os.environ["EXPECTED_SHA"].strip().lower()
+
+          # Reject path traversal or shell metacharacters in asset filename
+          if not re.fullmatch(r"[A-Za-z0-9._-]+", asset) or asset in (".", ".."):
+              sys.exit(f"Invalid asset_name '{asset}': use only letters, digits, '.', '_', '-'.")
+
+          # Extract Drive ID from full URL or accept raw ID
+          m = re.search(r"(?:/d/|[?&]id=)([A-Za-z0-9_-]{15,})", raw)
+          file_id = m.group(1) if m else raw
+          if not re.fullmatch(r"[A-Za-z0-9_-]{15,}", file_id):
+              sys.exit("Could not parse a valid Google Drive file ID from drive_file_id.")
+
+          if sha and not re.fullmatch(r"[0-9a-f]{64}", sha):
+              sys.exit("expected_sha256 must be a 64-character lowercase hex digest (or blank).")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"file_id={file_id}\n")
+              out.write(f"asset_name={asset}\n")
+              out.write(f"expected_sha256={sha}\n")
+          print(f"Prepared transfer: file_id={file_id}, asset_name={asset}")
+          PY
+
+      - name: Download asset from Google Drive (public link via gdown)
+        if: ${{ inputs.auth_mode == 'public_link' }}
+        env:
+          FILE_ID: ${{ steps.prep.outputs.file_id }}
+          ASSET_NAME: ${{ steps.prep.outputs.asset_name }}
+        run: |
+          python3 -m pip install --quiet --upgrade gdown
+          gdown --id "$FILE_ID" -O "$ASSET_NAME"
+
+      - name: Download asset from Google Drive (private via Service Account secret)
+        if: ${{ inputs.auth_mode == 'service_account' }}
+        env:
+          FILE_ID: ${{ steps.prep.outputs.file_id }}
+          ASSET_NAME: ${{ steps.prep.outputs.asset_name }}
+          GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$GDRIVE_SA_JSON" ]; then
+            echo "::error::Secret GDRIVE_SERVICE_ACCOUNT_JSON is not configured in this repository."
+            exit 1
+          fi
+          python3 -m pip install --quiet --upgrade google-api-python-client google-auth
+          python3 - <<'PY'
+          import io, json, os
+          from google.oauth2 import service_account
+          from googleapiclient.discovery import build
+          from googleapiclient.http import MediaIoBaseDownload
+
+          info = json.loads(os.environ["GDRIVE_SA_JSON"])
+          creds = service_account.Credentials.from_service_account_info(
+              info, scopes=["https://www.googleapis.com/auth/drive.readonly"]
+          )
+          service = build("drive", "v3", credentials=creds)
+          request = service.files().get_media(fileId=os.environ["FILE_ID"], supportsAllDrives=True)
+          out_path = os.environ["ASSET_NAME"]
+          with io.FileIO(out_path, "wb") as fh:
+              downloader = MediaIoBaseDownload(fh, request, chunksize=16 * 1024 * 1024)
+              done = False
+              while not done:
+                  status, done = downloader.next_chunk()
+                  if status:
+                      print(f"Downloaded {int(status.progress() * 100)}%")
+          PY
+
+      - name: Verify downloaded file integrity
+        id: verify
+        env:
+          ASSET_NAME: ${{ steps.prep.outputs.asset_name }}
+          EXPECTED_SHA: ${{ steps.prep.outputs.expected_sha256 }}
+        run: |
+          if [ ! -s "$ASSET_NAME" ]; then
+            echo "::error::Downloaded file '$ASSET_NAME' is missing or empty."
+            exit 1
+          fi
+
+          MIME="$(file --brief --mime-type "$ASSET_NAME")"
+          SIZE="$(stat -c '%s' "$ASSET_NAME")"
+          ACTUAL_SHA="$(sha256sum "$ASSET_NAME" | awk '{print $1}')"
+          echo "File: $ASSET_NAME | Size: $SIZE bytes | MIME: $MIME | SHA-256: $ACTUAL_SHA"
+
+          if [ "$MIME" = "text/html" ]; then
+            echo "::error::Downloaded HTML instead of binary asset (Drive permissions or quota page)."
+            exit 1
+          fi
+
+          if [ -n "$EXPECTED_SHA" ] && [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
+            echo "::error::SHA-256 mismatch! Expected $EXPECTED_SHA, got $ACTUAL_SHA"
+            exit 1
+          fi
+
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+          echo "sha256=$ACTUAL_SHA" >> "$GITHUB_OUTPUT"
+          echo "mime=$MIME" >> "$GITHUB_OUTPUT"
+
+      - name: Upload asset to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          ASSET_NAME: ${{ steps.prep.outputs.asset_name }}
+        run: |
+          gh release upload "$TAG" "$ASSET_NAME" \
+            --repo "${{ github.repository }}" \
+            --clobber
+
+      - name: Write workflow summary
+        env:
+          TAG: ${{ inputs.tag }}
+          ASSET_NAME: ${{ steps.prep.outputs.asset_name }}
+          SIZE: ${{ steps.verify.outputs.size }}
+          SHA256: ${{ steps.verify.outputs.sha256 }}
+          MIME: ${{ steps.verify.outputs.mime }}
+        run: |
+          {
+            echo "## Release Asset Attached"
+            echo ""
+            echo "- **Release:** \`https://github.com/${{ github.repository }}/releases/tag/${TAG}\`"
+            echo "- **Asset:** \`${ASSET_NAME}\`"
+            echo "- **Size:** \`${SIZE}\` bytes"
+            echo "- **MIME Type:** \`${MIME}\`"
+            echo "- **SHA-256:** \`${SHA256}\`"
+            echo "- **Download URL:** \`https://github.com/${{ github.repository }}/releases/download/${TAG}/${ASSET_NAME}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
