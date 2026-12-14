@@ -1,0 +1,416 @@
+% =============================================================================
+% ch02_analogies_margins.tex -- Chapter 2: Analogies, Classifications, and Margins
+% Part I: Genesis -- How Conjectures Begin
+% Target length: ~3,900 words | Pure 7-bit ASCII
+% =============================================================================
+
+\chapter{Analogies, Classifications, and Margins}
+\label{ch:analogies-margins}
+
+\epigraph{\itshape ``After I wrote it I realized there was hardly a statement in
+it of which I was certain. If you are willing to read it as pure speculation, I
+would appreciate that; if not---I am sure you have a waste basket handy.''}{%
+---Robert P. Langlands, Letter to Andr\'e Weil (January 1967)}
+
+\section{Architectural Blueprints Across Domains}
+
+Empirical tables and hidden scratch calculations---from Gauss's prime chiliads
+and Riemann's G\"ottingen working sheets to EDSAC-2 printouts and neural
+saliency maps---account for only one half of mathematical genesis. A sharper
+philosophical question remains: can a mathematical conjecture originate without
+massive numerical tables, synthesizing a handful of small worked examples with
+an established external theory even in settings where the foundational objects
+required to interpret the conjecture have not yet been invented?
+
+Twentieth-century mathematics answered affirmatively through the method of
+\term{structural analogy}: a systematic correspondence that maps the
+definitions, invariants, and theorems of an established mathematical domain
+onto a second domain built on altogether different premises. Unlike an
+empirical heuristic, which extrapolates from the first thousand rows of a
+single table, a structural analogy compares two entire theories side by side.
+When one column of that comparison contains a mature deductive apparatus and
+the adjacent column exhibits matching surface equations without an underlying
+apparatus, the analogy projects an \emph{architectural
+blueprint}\metaphorcallback{architectural-blueprint} into the unbuilt
+domain---specifying how the missing foundations must behave before anyone knows
+how to construct them.
+
+The canonical instance of such a blueprint is Andr\'e Weil's 1949 paper
+\emph{Numbers of Solutions of Equations in Finite Fields}~\cite{Weil1949}. Weil
+studied systems of polynomial equations evaluated not over the continuous real
+or complex numbers, but over a \term{finite field}: a finite arithmetic system
+$\mathbb{F}_{q}$ of $q = p^{k}$ elements (for a prime number~$p$ and positive
+integer~$k$) in which addition, subtraction, multiplication, and division by
+nonzero elements obey standard algebraic laws while wrapping around finitely.
+Given a smooth projective variety~$X$---the geometric solution set of
+polynomial equations without sharp corners, augmented by points at
+infinity---defined over $\mathbb{F}_{q}$, one can count the finite number
+$N_{m}$ of solutions with coordinates in each degree-$m$ extension field
+$\mathbb{F}_{q^{m}}$ (larger finite fields nested above $\mathbb{F}_{q}$) for
+$m = 1, 2, 3, \dots$ and assemble those discrete counts into a generating
+series:
+\[
+Z(X, T) = \exp\!\left( \sum_{m=1}^{\infty} N_{m} \frac{T^{m}}{m} \right).
+\]
+Exponentiating that weighted sum is a standard algebraic device: whenever
+point counts $N_{m}$ equal an alternating sum of matrix traces of powers of a
+map, taking the exponential converts those sums of traces directly into an
+alternating quotient of characteristic polynomials.
+
+Worked examples for curves (proved earlier by Emil Artin, Helmut Hasse, and
+Weil himself) and special hypersurfaces such as $a_{0}x_{0}^{n} + \dots +
+a_{r}x_{r}^{n} = 0$ revealed regularities in $Z(X, T)$ that elementary modular
+counting could not explain~\cite{Weil1949}. Weil recognized why those formulas
+looked familiar. In the topology of continuous complex \term{manifolds}---smooth
+spaces that locally resemble ordinary Euclidean space around every point---%
+Solomon Lefschetz had proved in the 1920s that the number of fixed points left
+stationary by a continuous map $f \colon M \to M$ equals an alternating sum of
+matrix traces induced by~$f$ on the space's \term{cohomology}: an algebraic
+sequence of finite-dimensional vector spaces $H^{0}(M), H^{1}(M), \dots,
+H^{2d}(M)$ graded by dimension that measures global topological features (such
+as connected components, loops, and higher-dimensional cavities) invariant
+under continuous deformation~\cite{Weil1949}. Over $\mathbb{F}_{q}$, the
+algebraic operation of raising every coordinate to its $q$-th power---the
+Frobenius map---fixes precisely the points with coordinates in
+$\mathbb{F}_{q}$, while its $m$-th iterate fixes the $N_{m}$ points in
+$\mathbb{F}_{q^{m}}$.
+
+If an algebraic variety over a finite field possessed cohomology vector spaces
+behaving like those of a continuous manifold, Lefschetz's trace formula and
+Poincar\'e duality (a symmetry pairing low-dimensional and complementary
+high-dimensional cohomology spaces) would immediately explain the behavior of
+$Z(X, T)$. The obstacle was foundational: over a finite field, there is no
+continuous space to stretch or triangulate, and the standard algebraic topology
+(the Zariski topology, whose open sets are far too large and blunt to detect
+fine geometric holes) cannot yield the required vector spaces. Undeterred by
+the nonexistence of the underlying machinery, Weil enunciated four precise
+conjectures for any smooth $d$-dimensional projective variety~$X$ over
+$\mathbb{F}_{q}$~\cite{Weil1949}:
+\begin{enumerate}
+\item \emph{Rationality:} $Z(X, T)$ is a rational function of~$T$, expressible
+as an alternating quotient of polynomials $\bigl(P_{1}(T) P_{3}(T) \cdots
+P_{2d-1}(T)\bigr) / \allowbreak \bigl(P_{0}(T) P_{2}(T) \cdots
+P_{2d}(T)\bigr)$.
+\item \emph{Functional Equation:} $Z(X, T)$ satisfies a symmetry under
+$T \mapsto 1/(q^{d}T)$ governed by a self-intersection Euler characteristic.
+\item \emph{Riemann Hypothesis Analogue:} The reciprocal roots of each
+polynomial $P_{i}(T)$ are algebraic integers of exact complex magnitude
+$q^{i/2}$---which, under the change of variable $T = q^{-s}$, places the
+associated zeros directly on the vertical lines $\operatorname{Re}(s) = i/2$
+(matching Riemann's critical line $\operatorname{Re}(s) = 1/2$ for $i = 1$).
+\item \emph{Topological Betti Comparison:} When $X$ arises by reducing
+equations with integer coefficients modulo~$p$, the degree of each $P_{i}(T)$
+equals the $i$-th topological Betti number $\dim H^{i}(X_{\mathbb{C}})$
+(counting the $i$-dimensional holes) of the corresponding continuous complex
+manifold~\cite{Weil1949}.
+\end{enumerate}
+
+Weil's fourth clause made the architectural blueprint unmistakable. The
+conjectures did not merely predict properties of polynomial counts; they
+published the exact engineering specifications for an unbuilt cohomology theory
+in discrete algebraic geometry. Over the next quarter-century, Alexander
+Grothendieck treated those specifications as a mandate to reconstruct the
+foundations of the discipline, introducing schemes (a vastly generalized notion
+of geometric space) and, with Michael Artin and Jean-Louis Verdier,
+\emph{\'etale cohomology} (replacing blunt open subsets with algebraic covering
+maps) to instantiate the missing spaces before Pierre Deligne completed the
+proof of the Riemann Hypothesis analogue in 1973~\cite{Deligne1974}.
+
+Eighteen years after Weil's finite-field paper---and in the same year, 1967,
+that Weil published his own study connecting elliptic curves to modular
+forms~\cite{Weil1967,Harris2020}---a thirty-year-old Canadian mathematician
+named Robert Langlands sent Weil a seventeen-page handwritten letter proposing
+a still broader cross-domain blueprint~\cite{Langlands1967}. Langlands asked
+how two distant provinces of mathematics might be unified. On the arithmetic
+side stood \term{Galois representations}: structure-preserving maps that encode
+the discrete permutation symmetries of roots of polynomial equations as
+matrices. On the analytic side stood \term{automorphic forms}: smooth, highly
+symmetric functions on continuous matrix groups that generalize classical
+trigonometric series and modular forms into infinite-dimensional harmonic
+analysis~\cite{Langlands1967,Harris2020}.
+
+For one-dimensional (abelian, or commutative) symmetries, where the order in
+which symmetries are applied makes no difference, early-twentieth-century class
+field theory---culminating in Emil Artin's reciprocity law---had already
+established a bridge, matching one-dimensional Galois symmetries with
+generalized zeta-like series called Dirichlet $L$-functions. Langlands
+conjectured that this correspondence extends from single numbers to arbitrary
+$n \times n$ matrices: every suitable $n$-dimensional Galois representation
+should match an automorphic representation of a structured continuous matrix
+group (a reductive algebraic group) so that their associated $L$-functions
+agree, governed by an algebraic ``dual group'' ($^{L}G$) that Langlands
+invented specifically to state the structure-preserving (functorial)
+translation rules between different groups~\cite{Langlands1967}. Offering Weil
+the wastebasket if seventeen pages of pure speculation proved unconvincing,
+Langlands had in fact drafted a multi-generational research charter. As Stephen
+Gelbart later observed, merely understanding the statement of Langlands's
+conjectures required fluency across class field theory, continuous matrix
+groups, $p$-adic arithmetic, and algebraic geometry---compelling isolated
+specialists to learn a shared language in order to read the blueprint. Both
+Weil's and Langlands's programs drew their reach from translating between two
+distinct mathematical domains. A second architectural pathway stays strictly
+inside a single axiomatic system, seeking not an external dictionary, but a
+complete inventory of its own primitive building blocks.
+
+\section{Prophecy versus Census: Bridges and Classification Programs}
+
+Auditing the internal inventory of a single axiomatic system defines a second
+major architectural genre: the \term{classification program}, a coordinated
+effort to catalogue all primitive, indecomposable objects satisfying a given set
+of axioms up to structural isomorphism, equipped with invariants capable of
+distinguishing any two items on the list. Where a cross-domain blueprint is
+relational---asking how objects in Theory~$A$ translate into objects in
+Theory~$B$---a classification is intra-domain and exhaustive. Even more
+importantly, a classification project does not begin life as a conjecture at
+all. In its early phase, it operates as an open-ended documentary survey:
+researchers construct families of examples, stumble upon unexpected exceptions,
+and refine local definitions without knowing whether the supply of new forms
+will ever terminate. A survey consolidates into an entry in the \emph{unproven
+ledger}\metaphorcallback{unproven-ledger} only when enough structural rigidity
+has emerged for someone to stake a \term{closure conjecture}: the falsifiable
+claim that the known catalogue of infinite families and isolated exceptions is
+complete, and that no further objects exist inside the axiomatic system.
+
+Examining how major classification programs achieve that closure reveals three
+distinct relationships between censuses and prophecies---a structural contrast
+that will govern how resolved conjectures age in Chapter~7.
+
+First, the most transparent classifications succeed precisely because they
+discover an internal or cross-domain prophecy that translates a continuous or
+algebraic census into a rigid combinatorial target. In the 1880s and 1890s,
+Wilhelm Killing and \'Elie Cartan sought to classify all finite-dimensional
+simple Lie algebras over the complex numbers---algebraic structures encoding
+infinitesimal continuous symmetries~\cite{Cartan1894}. Attacked directly
+through structure constants and bracket equations, the problem appeared
+sprawling. Killing and Cartan resolved it by associating to each simple Lie
+algebra a discrete geometric configuration of vectors in Euclidean space (its
+root system), later distilled by Eugene Dynkin into simple finite graphs now
+called Dynkin diagrams. Elementary Euclidean angle constraints restrict
+connected Dynkin diagrams to four infinite families ($A_{n}, B_{n}, C_{n},
+D_{n}$, corresponding to classical matrix symmetries) and exactly five
+exceptional diagrams ($G_{2}, F_{4}, E_{6}, E_{7}, E_{8}$)~\cite{Cartan1894}.
+Here a structural dictionary made completeness visually surveyable. In the same
+way, Langlands's reciprocity blueprint is simultaneously an inter-domain bridge
+and a non-abelian classification program, using automorphic representations on
+analytic groups to parametrize and classify arithmetic Galois representations.
+
+Second, an ambitious classification conjecture can rescue an isolated problem
+that lacks enough structure to be solved on its own. By the late nineteenth
+century, mathematicians had classified all connected $1$-manifolds (the line
+and the circle) and all closed orientable $2$-manifolds---finite, seamless,
+two-sided surfaces (the sphere, the torus, and spheres with $g \ge 2$
+handles)~\cite{Krantz2011}. Moving to dimension~$3$, Henri Poincar\'e asked in
+1904---after discovering a counterexample to his own earlier homology
+criterion---whether every closed $3$-manifold in which every loop can be shrunk
+continuously to a point must be topologically equivalent to the
+three-dimensional sphere $S^{3}$~\cite{Krantz2011}.
+
+For nearly eighty years, the Poincar\'e Conjecture stood as a famous, stubbornly
+isolated target, resisting generation after generation of direct topological
+proof attempts. Around 1980, William Thurston transformed the problem by
+embedding Poincar\'e's single-shape question inside a comprehensive
+classification closure claim: the Geometrization Conjecture~\cite{Thurston1982}.
+Thurston proposed that every closed orientable $3$-manifold can be cut
+canonically along embedded spheres and tori into pieces each admitting a
+complete, locally homogeneous metric drawn from a fixed list of eight model
+geometries (first studied locally in 1898 by Luigi Bianchi), with hyperbolic
+geometry governing the richest class~\cite{Krantz2011,Thurston1982}. Within
+Thurston's eight-geometry census, the Poincar\'e Conjecture became the special
+elliptic-geometry case. Crucially, the broader classification conjecture proved
+more tractable than its special case: only by asking how an arbitrary
+$3$-manifold decomposes across all eight geometries could Richard Hamilton and
+Grigori Perelman deploy differential-geometric curvature flows (Ricci flow with
+surgery, which deforms a manifold's geometry to regularize its curvature while
+excising pinched necks along canonical cuts) rather than assuming topological
+simplicity in advance~\cite{Krantz2011}.
+
+Third, a classification census may stake and achieve closure \emph{without} any
+uniform cross-domain bridge---and may even provoke a structural prophecy in
+reverse after the census is compiled. That path defines the Classification of
+Finite Simple Groups (CFSG)~\cite{Gorenstein1982}. By the late-nineteenth-century
+Jordan--H\"older theorem, every finite group of symmetries decomposes uniquely
+(up to ordering and isomorphism) into indecomposable building blocks called
+\term{simple groups}: nontrivial groups containing no proper nontrivial normal
+subgroups, playing a role for finite symmetry analogous to prime numbers in
+multiplication~\cite{Gorenstein1982,Krantz2011}. Alongside cyclic groups of
+prime order, alternating permutation groups $A_{n}$ ($n \ge 5$), and sixteen
+infinite families of finite groups of Lie type---discrete finite-field
+analogues of the Killing--Cartan Lie algebras just discussed---\'Emile Mathieu
+had uncovered five anomalous finite simple groups in 1861 and 1873 that fit
+into no infinite family, objects later termed \term{sporadic
+groups}~\cite{Gorenstein1982}.
+
+For ninety-two years no further sporadic group was found, tempting algebraists
+to suspect that Mathieu's five outliers exhausted the anomalies. Then in 1965,
+Zvonimir Janko discovered a new sporadic group $J_{1}$ of order $175{,}560$
+while attempting to prove a closure result ruling such groups out. Janko's
+discovery opened a decade-long classification search yielding twenty-one
+additional sporadic groups, culminating in Bernd Fischer and Robert Griess's
+independent 1973 predictions---and Griess's 1980 explicit construction via a
+$196{,}884$-dimensional non-associative algebra (combining a $1$-dimensional
+trivial component with the Monster's smallest nontrivial symmetry space of
+dimension $196{,}883$)---of the largest sporadic group, the Monster~$M$, of
+order roughly $8 \times 10^{53}$~\cite{Gorenstein1982}.
+
+When Daniel Gorenstein announced a sixteen-step strategic program in 1972 to
+close the census---including a step explicitly reserved to flush out any
+remaining undiscovered sporadic groups, seven of which were found between 1973
+and 1976 before the roster finally stabilized at 18 infinite families and 26
+sporadic groups (with the exceptional Tits group ${}^{2}F_{4}(2)'$
+conventionally subsumed within the Lie-type Ree family, though occasionally
+counted as a twenty-seventh sporadic group)---group theorists possessed no
+single structural dictionary comparable to Killing--Cartan root systems from
+which the sporadic groups dropped out uniformly~\cite{Gorenstein1982}.
+Following Richard Brauer's 1954 International Congress of Mathematicians (ICM)
+strategy and Walter Feit and John Thompson's 255-page 1963 theorem proving that
+every non-abelian finite simple group has even order, closure had to be
+established by exhaustive inductive casework. Because every group of even
+order contains at least one involution---an element of order two whose square
+returns to the identity---Brauer's plan analyzed any candidate simple group by
+cataloging the \emph{centralizer} of such an involution (all elements that
+commute with it), stretching the proof across more than ten thousand journal
+pages---a contrast whose forty-year verification aftermath we will examine in
+Chapter~7.
+
+Yet the completed sporadic census promptly initiated an architectural prophecy
+running in the opposite direction. In November 1978, John McKay noticed an
+unexplained arithmetic coincidence between two distant ledgers: the first
+nontrivial coefficient of Felix Klein's classical elliptic modular function
+$j(\tau) = q^{-1} + 744 + 196{,}884q + 21{,}493{,}760q^{2} + \dots$ (expanded
+in the variable $q = e^{2\pi i\tau}$) equaled $1 + 196{,}883$, exceeding the
+smallest nontrivial matrix representation dimension of the newly predicted
+Monster group ($196{,}883$) by exactly~$1$, and John Thompson quickly verified
+that higher coefficients decomposed into simple linear combinations of Monster
+dimensions ($21{,}493{,}760 = 1 + 196{,}883 + 21{,}296{,}876$). In 1979, John
+Conway and Simon Norton elevated that observation into the \emph{Monstrous
+Moonshine} conjectures, prophesying the existence of a layered,
+infinite-dimensional symmetry space on which the Monster acts so that its
+slice-by-slice dimensions match the coefficients of $j(\tau)$ and every group
+element generates its own classical modular function~\cite{ConwayNorton1979}---a
+bridge constructed by Igor Frenkel, James Lepowsky, and Arne Meurman and proved
+by Richard Borcherds in 1992 via new algebraic structures (vertex operator
+algebras and generalized Kac--Moody algebras)~\cite{Borcherds1992}. Where Weil
+prophesied a bridge to commission a theory, Moonshine prophesied a bridge to
+explain an outlier that a completed census had left stranded.
+
+\section{Napkin Contracts and Decentralized Bounties}
+
+Architectural blueprints and classification closure programs carry authority at
+birth because they sit atop elaborate theoretical machinery. Yet a survey of
+mathematical genesis would be incomplete without accounting for a third,
+strikingly austere origin pathway: statements jotted in book margins, private
+letters, or oral remarks with no surrounding theory at all. Set beside Weil's
+or Langlands's programs, the contrast is institutional as well as epistemic. A
+margin note challenges a solver; an architectural blueprint commissions a field.
+
+Such austere entries may be called \term{margin problems}: unproven
+mathematical assertions recorded informally---in personal marginalia,
+correspondence, or conversation---that pose a crisp, falsifiable claim while
+supplying neither a heuristic derivation nor a programmatic roadmap for
+resolving it. The archetype of the genre was written around 1637 by the
+Toulouse magistrate Pierre de Fermat in the margin of his copy of Claude Gaspar
+Bachet's 1621 Latin translation of Diophantus's
+\emph{Arithmetica}~\cite{Krantz2011}. Alongside Problem~II.8, which asks how to
+split a given square into two squares, Fermat wrote in Latin that it is
+impossible to split a cube into two cubes, a fourth power into two fourth
+powers, or generally any power beyond the second into two powers of the same
+degree ($x^{n} + y^{n} = z^{n}$ in positive integers for $n > 2$), adding the
+most famous disclaimer in mathematical history: ``I have discovered a truly
+marvelous demonstration of this proposition which this margin is too narrow to
+contain''~\cite{Krantz2011}.
+
+Fermat never published the claim during his lifetime, and among his surviving
+papers only a proof by infinite descent (showing that any hypothetical solution
+would generate an endlessly smaller one) for the special case $n = 4$ ever
+surfaced; the general assertion entered public circulation only in 1670, five
+years after his death, when his son Samuel de Fermat printed an edition of
+Diophantus incorporating his father's marginalia. Viewed as an institutional
+document, Fermat's note functioned like a binding challenge scribbled on a
+tavern napkin. Its elementary statement required nothing beyond integer
+multiplication to comprehend, ensuring that neither specialists nor amateurs
+could forget it. Yet because it arrived detached from any broader structural
+framework, it gave mathematicians no indication of what concepts were missing,
+requiring more than two centuries of indirect tool-building---from Ernst
+Kummer's nineteenth-century ideal numbers to twentieth-century modular
+elliptic curves---before the problem could even be situated inside its natural
+theoretical home. Nor was Fermat's private intuition infallible: in letters to
+Marin Mersenne, Bernard Fr\'enicle de Bessy, and Blaise Pascal between 1640 and
+1654, Fermat repeatedly stated his conviction that every integer of the form
+$F_{k} = 2^{2^{k}} + 1$ is prime, candidly admitting that he lacked a general
+proof after checking $k = 0, 1, 2, 3, 4$, only for Leonhard Euler to factor
+$F_{5} = 4{,}294{,}967{,}297 = 641 \times 6{,}700{,}417$ in 1732.
+
+A similar epistolary pathway brought Goldbach's Conjecture into the ledger a
+decade after Euler's factorization of $F_{5}$. On June~7, 1742, the Prussian
+historian and mathematician Christian Goldbach wrote a private letter from
+Moscow to Euler in Berlin observing in connection with earlier discussions of
+prime sums that every integer expressible as a sum of two primes could be split
+into as many primes as one wished (counting~$1$ as a prime under the convention
+of the period), and adding in a marginal postscript along the edge of his
+letter that at least experimentally every integer greater than~$2$ seemed to be
+a sum of three primes~\cite{Mazur1997}. In his reply of June~30, 1742, Euler
+condensed Goldbach's ternary postscript into the crisp binary statement that
+every even number is a sum of two primes---still retaining the period's
+convention that~$1$ counts as prime (so that $2 = 1 + 1$), and adding, ``I
+regard this as a completely certain theorem, although I cannot prove it.'' Only
+after mathematicians later excluded~$1$ from the primes did Euler's statement
+assume its modern form as the strong Goldbach Conjecture: every even integer
+greater than~$2$ is the sum of two primes.
+
+As Barry Mazur emphasized, neither Fermat's marginalia nor the Goldbach--Euler
+letters were billed by their authors as ``conjectures'' in a formal journal
+section~\cite{Mazur1997}. Prior to the twentieth century, admitting in print
+that one suspected a proposition without possessing its demonstration fell
+outside standard Euclidean decorum; unproven convictions traveled through
+private letters, student notebooks, or posthumous papers, relying on the
+personal authority of an Euler or a Fermat to survive until public problem
+curation matured.
+
+In the twentieth century, the Hungarian mathematician Paul Erd\H{o}s converted
+that informal, letter-driven practice into a deliberate global institution: an
+\term{open challenge network} distributing hundreds of targeted conjectures
+across discrete mathematics, combinatorics, graph theory, and elementary number
+theory~\cite{Rekvenyi2020,ChungGraham1998}. Living out of a single suitcase
+with no permanent university chair for decades and coauthoring roughly $1{,}500$
+papers with more than five hundred collaborators, Erd\H{o}s treated conjecture
+posing not as a rare programmatic pronouncement, but as a continuous,
+conversational craft~\cite{Rekvenyi2020}. His letters to younger or distant
+specialists followed a disciplined pattern documented in his correspondence
+with Kenneth Falconer between 1981 and 1992: a brief courtesy acknowledging a
+recent paper, a line reporting his current travels or forwarding address (often
+via Ronald Graham at Bell Labs or the Hungarian Academy of Sciences), and an
+immediate pivot to a tailored open question---``Dear Falconer, I just saw your
+nice paper in JCT [the \emph{Journal of Combinatorial Theory}]. Can you
+prove...''~\cite{Rekvenyi2020}.
+
+To calibrate difficulty and focus communal effort without relying on a central
+funding agency, Erd\H{o}s attached personal cash bounties to his conjectures,
+ranging from \$10 or \$25 for accessible warm-up questions to \$500 for
+substantial subfield hurdles, \$3{,}000 or \$5{,}000 for major long-term
+bottlenecks (such as his conjecture that any subset $A \subseteq \mathbb{N}$
+with $\sum_{n \in A} 1/n = \infty$ contains arbitrarily long arithmetic
+progressions), and occasional \$10{,}000 stakes on problems he regarded as
+nearly out of reach~\cite{ChungGraham1998,Rekvenyi2020}. The monetary sums were
+modest, and solvers frequently declined to cash Erd\H{o}s's checks, framing the
+signed paper from ``Pali b\'acsi'' (Hungarian for ``Uncle Paul'') as a prized
+badge of communal standing~\cite{Rekvenyi2020}. Structurally, Erd\H{o}s's
+priced problems occupied a middle ground between Fermat's isolated margin note
+and Weil's grand charter: each individual problem could typically be stated in
+three elementary lines without heavy foundational prerequisites, yet taken
+together as a curated corpus of well over a thousand interconnected questions,
+they mapped the exact boundary where existing combinatorial and probabilistic
+methods broke down~\cite{ChungGraham1998}.
+
+Across Part~I, we have traced the principal pathways by which unproven
+propositions first enter the working ledger of mathematics: from empirical
+bookkeeping, hidden hand computation, probabilistic sieves, and machine
+pattern-finders in Chapter~1 to cross-domain blueprints, classification
+closures, margin notes, and priced challenge networks in Chapter~2. Yet genesis
+explains only how a statement is drafted, not why anyone remembers it fifty
+years later. Every decade, journals, conference proceedings, and automated
+search runs deposit tens of thousands of new conjectures and open problems into
+the public record, and the overwhelming majority vanish from active citation
+within a few seasons. Part~II turns to the structural and sociological
+conditions of endurance, asking what separates the rare conjecture that
+organizes generations of research from the thousands that quietly expire in the
+archive.

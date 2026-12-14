@@ -1,0 +1,49 @@
+# Secrets, credentials, and environment files (PUBLIC REPO SAFETY GATE)
+.env
+.env.*
+*credentials*.json
+*secret*.json
+*token*.json
+*.pem
+*.key
+
+# Audio & heavy release binaries (distributed via GitHub Releases & Drive Bus)
+*.wav
+*.mp3
+*.m4a
+*.m4b
+*.ogg
+*.flac
+*.pdf
+*.onnx
+*.bin
+
+# LaTeX build intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.xdv
+
+# Build, distribution, logs, and Python caches
+build/
+dist/
+logs/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

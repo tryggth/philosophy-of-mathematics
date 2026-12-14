@@ -1,0 +1,94 @@
+# Philosophy of Mathematics Tetralogy Monorepo Makefile
+SHELL := /bin/bash
+PYTHON := python3
+PDFLATEX := pdflatex -interaction=nonstopmode -halt-on-error
+SHARED_TEX := $(CURDIR)/shared/latex//:
+
+.PHONY: help lint lint-strict redteam-vol2 pdf-vol1 pdf-vol2 pdf-vol3 pdf-vol4 \
+        m4b-vol1 m4b-vol2 m4b-vol3 m4b-vol4 manifest clean
+
+help:
+	@echo "Philosophy of Mathematics Tetralogy Targets:"
+	@echo "  make lint          - Run tetralogy_lint.py (report-only across Vols I-III)"
+	@echo "  make lint-strict   - Assert 0 errors on vol3-intuition/manuscript/"
+	@echo "  make redteam-vol2  - Run Volume II baseline lint & Elephant-Goldfish readiness audit"
+	@echo "  make pdf-vol{1..4} - Compile Royal Octavo Palatino PDF into build/<vol>/"
+	@echo "  make m4b-vol{1..4} - Preprocess TTS scripts & build chaptered M4B into dist/"
+	@echo "  make manifest      - Generate SHA-256 inventory manifest in build/MANIFEST.sha256"
+	@echo "  make clean         - Remove local build/ and dist/ artifacts"
+
+lint:
+	$(PYTHON) shared/editorial/tetralogy_lint.py --report-only \
+		vol1-conjecture/latex \
+		vol2-theory-building/manuscript \
+		vol3-intuition/manuscript
+
+lint-strict:
+	$(PYTHON) shared/editorial/tetralogy_lint.py vol3-intuition/manuscript
+
+redteam-vol2:
+	@mkdir -p build/vol2-redteam
+	$(PYTHON) shared/editorial/tetralogy_lint.py --report-only \
+		--json build/vol2-redteam/vol2_lint_baseline.json \
+		vol2-theory-building/manuscript vol2-theory-building/latex
+	@echo "Volume II baseline ready for Elephant-Goldfish clean-room audit (see shared/redteam/ELEPHANT_GOLDFISH_PROTOCOL.md)."
+
+pdf-vol1:
+	@mkdir -p build/vol1-conjecture
+	cd vol1-conjecture/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol1-conjecture main.tex
+	makeindex build/vol1-conjecture/main.idx
+	cd vol1-conjecture/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol1-conjecture main.tex
+	cd vol1-conjecture/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol1-conjecture main.tex
+	@echo "Built build/vol1-conjecture/main.pdf"
+
+pdf-vol2:
+	@mkdir -p build/vol2-theory-building
+	cd vol2-theory-building/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol2-theory-building main.tex
+	makeindex build/vol2-theory-building/main.idx
+	cd vol2-theory-building/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol2-theory-building main.tex
+	cd vol2-theory-building/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol2-theory-building main.tex
+	@echo "Built build/vol2-theory-building/main.pdf"
+
+pdf-vol3:
+	@if [ ! -f vol3-intuition/latex/main.tex ]; then \
+		echo "vol3-intuition/latex/main.tex not yet drafted (manuscript currently in Markdown)."; exit 1; \
+	fi
+	@mkdir -p build/vol3-intuition
+	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
+	makeindex build/vol3-intuition/main.idx
+	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
+	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
+
+pdf-vol4:
+	@if [ ! -f vol4-steering/latex/main.tex ]; then \
+		echo "vol4-steering/latex/main.tex not yet drafted (Volume IV seeded)."; exit 1; \
+	fi
+	@mkdir -p build/vol4-steering
+	cd vol4-steering/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol4-steering main.tex
+	makeindex build/vol4-steering/main.idx
+	cd vol4-steering/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol4-steering main.tex
+	cd vol4-steering/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol4-steering main.tex
+
+m4b-vol1:
+	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol1-conjecture/latex --out-dir build/vol1-conjecture/speech_scripts --strict-digits
+	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol1-conjecture/speech_scripts --work-dir build/vol1-conjecture/audio --out-m4b dist/Conjecture_v1.m4b --title "Conjecture: How Unsolved Problems Begin, Endure, and End" --album "Conjecture"
+
+m4b-vol2:
+	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol2-theory-building/latex --out-dir build/vol2-theory-building/speech_scripts --strict-digits
+	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol2-theory-building/speech_scripts --work-dir build/vol2-theory-building/audio --out-m4b dist/Theory_Building_v1.m4b --title "Theory Building: Architecture, Sight, and the Craft of Mathematics" --album "Theory Building"
+
+m4b-vol3:
+	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol3-intuition/manuscript --out-dir build/vol3-intuition/speech_scripts --strict-digits
+	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol3-intuition/speech_scripts --work-dir build/vol3-intuition/audio --out-m4b dist/Intuition_v1.m4b --title "Intuition: One Word, Five Offices" --album "Intuition"
+
+m4b-vol4:
+	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol4-steering/manuscript --out-dir build/vol4-steering/speech_scripts --strict-digits
+	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol4-steering/speech_scripts --work-dir build/vol4-steering/audio --out-m4b dist/Steering_v1.m4b --title "Steering" --album "Steering"
+
+manifest:
+	@mkdir -p build
+	@find shared vol1-conjecture vol2-theory-building vol3-intuition vol4-steering README.md Makefile .gitignore -type f | sort | xargs sha256sum > build/MANIFEST.sha256
+	@echo "Wrote $$(wc -l < build/MANIFEST.sha256) checksums to build/MANIFEST.sha256"
+
+clean:
+	rm -rf build dist

@@ -1,0 +1,74 @@
+{
+  "notebook_id": "f73cba8d-af45-42b0-bccb-48398debbec1",
+  "notebook_title": "Intuition",
+  "evacuation_date": "2026-12-14",
+  "source_count": 11,
+  "sources": [
+    {
+      "id": "ab8d762a-87a0-40af-a635-43ce35d080a6",
+      "title": "Chapter 1: Mental Vision and Blind Syntax.md",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "52b05ba7-9dd6-49b1-9f2c-562f687f0fe3",
+      "title": "Cognitive Modalities in Mathematical Intuition",
+      "type": "google_docs",
+      "url": null
+    },
+    {
+      "id": "15f00d21-14f0-477d-bed4-3d10ccd850b3",
+      "title": "Epistemology of Mathematical Intuition",
+      "type": "google_docs",
+      "url": null
+    },
+    {
+      "id": "b107bdce-aa1f-44f4-8b15-50c3f7ad3b34",
+      "title": "Formalization, AI, and Mathematical Intuition",
+      "type": "google_docs",
+      "url": null
+    },
+    {
+      "id": "9ae0e08c-8291-4c88-ae64-d207516202f0",
+      "title": "Monograph_Design_00_Trilogy_Continuity_and_Flint_Charter.md",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "39f96ef0-c072-4b07-aa7f-ed4c56f7e3d1",
+      "title": "Monograph_Design_01_Outline_Epigraphs_and_Epigrams.md",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "986b914b-35dc-4bfb-8835-7f91050d2833",
+      "title": "Monograph_Design_02_Editorial_Style_Sheet_Lexical_Contract_and_Audio_Spec.md",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "08b75009-9966-404f-b244-3de8004d5c24",
+      "title": "Monograph_Design_03_Single_Home_Case_Study_Matrix.md",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "e957dd72-1bf0-4237-9ad2-21f2cfb044f4",
+      "title": "Plasticity of Mathematical Intuition",
+      "type": "google_docs",
+      "url": null
+    },
+    {
+      "id": "6ab73636-10b8-4800-80ef-4705dec57f17",
+      "title": "Project_Roadmap_and_Production_Pipeline_Intuition.md",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "712f7a6e-f77b-4c82-985b-b4e61fd6bc27",
+      "title": "Prologue: One Word, Five Offices.md",
+      "type": "generated_text",
+      "url": null
+    }
+  ]
+}

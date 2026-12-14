@@ -1,0 +1,49 @@
+% =============================================================================
+% main.tex -- Master Monograph Shell for "Theory Building" (Volume II)
+% Pure 7-bit ASCII, standard pdfLaTeX build (Royal Octavo: 6.14in x 9.21in)
+% Companion volume to "Conjecture: How Unsolved Problems Begin, Endure, and End"
+% Build with TEXINPUTS=../../shared/latex//: pdflatex main.tex
+% =============================================================================
+\documentclass[11pt,twoside,openright]{book}
+
+\usepackage[noexpansion,loose,mathtools]{tetralogy-octavo}
+
+% Book metadata
+\title{\Huge\bfseries Theory Building\\[0.6em]
+\Large\normalfont\itshape Architecture, Sight, and the Craft of Mathematics}
+\author{James F. Walters}
+\date{2026}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\tableofcontents
+
+\input{ch00_prologue}
+
+\mainmatter
+
+\part{The Anatomy of a Theory}
+\input{ch01_more_than_axioms}
+\input{ch02_rooms_entrances_centipedes}
+
+\part{The Craft of Small Chapters}
+\input{ch03_chiseling_and_naming}
+\input{ch04_algorithms_in_search_of_a_law}
+\input{ch05_premature_quotients_swindles}
+
+\part{Cathedrals, Evictions, and Tariffs}
+\input{ch06_rising_sea_unfinished_vault}
+\input{ch07_evicting_landlord_tariff}
+
+\part{The Coming Architecture of Mathematics}
+\input{ch08_unquarried_mountain}
+\input{ch09_calculus_of_sight}
+
+\backmatter
+\input{ch10_epilogue}
+\input{references}
+\printindex
+
+\end{document}

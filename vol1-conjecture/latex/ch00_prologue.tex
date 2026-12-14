@@ -1,0 +1,263 @@
+% =============================================================================
+% ch00_prologue.tex -- Prologue: The Unproven Ledger
+% Target length: ~2,000 words | Pure 7-bit ASCII
+% =============================================================================
+
+\chapter*{Prologue: The Unproven Ledger}
+\addcontentsline{toc}{chapter}{Prologue: The Unproven Ledger}
+\markboth{Prologue}{The Unproven Ledger}
+
+\epigraph{\itshape ``Perhaps the growth of conjecture just mirrors the growth of
+modern axiomatic method. This is only reasonable in that the two developments
+are surely close cousins, or perhaps, twins.''}{---Barry Mazur, \emph{Conjecture} (1997)}
+
+\section*{Two Ledgers of Mathematics}
+
+Official mathematical literature records its finished work in a strict sequence
+that the philosopher Imre Lakatos called the \term{deductivist style}~\cite{Lakatos1963}.
+Within a \term{formal system}---an explicit symbolic language governed by fixed
+rules of inference---an exposition begins by stating definitions and
+\term{axioms}, the starting assumptions accepted without proof as the
+foundational premises of a theory~\cite{Easwaran2008,Krantz2011}. From those
+premises, step-by-step logical deduction yields \term{theorems}, propositions
+certified as necessary consequences of the axioms. Read solely through its
+textbooks, treatises, and formal libraries, pure mathematics appears to keep a
+single closed ledger consisting entirely of settled concepts, chosen premises,
+and verified conclusions.
+
+Working mathematical practice depends on a second, unofficial record: an
+\emph{unproven ledger}\metaphoranchor{unproven-ledger} that precedes deduction
+and directs it. Before any theorem can be deduced, someone must judge which
+statement merits sustained inquiry and which definitions frame that statement
+accurately~\cite{Thurston1994}. That directional work is performed largely by
+\term{conjectures}: precise, falsifiable propositions that mathematicians
+suspect to be true on preliminary grounds while explicitly acknowledging that
+those grounds fall short of proof~\cite{Mazur1997}. A conjecture stakes more
+than an \term{open problem}, which asks whether a property holds while
+remaining agnostic toward the answer---though, as Jean-Pierre Serre discovered
+when his neutral 1955 question in algebra (concerning algebraic structures
+called projective modules) was promptly christened ``Serre's Conjecture'' over
+his objections, communal habit often converts a well-aimed question into an
+attributed claim~\cite{Asok2024}. Prior to proof, a conjecture rests on
+\term{heuristics}---structured rules of thumb, finite numerical tables,
+probabilistic estimates, or cross-domain analogies that lend plausibility to a
+claim without certifying its validity~\cite{Polya1954,Mazur2012}.
+
+Despite their ubiquity in daily research, conjectures have long occupied a
+marginal place in the formal philosophy of mathematics. Examining an
+eight-hundred-page \emph{Oxford Handbook} of the discipline, the number
+theorist Michael Harris noted that while \emph{truth}, \emph{proof},
+\emph{proposition}, and \emph{sentence} appear throughout the index, the word
+\emph{conjecture} does not appear at all~\cite{Harris2016}. Even within
+mathematics itself, explicit use of the category is comparatively recent. In
+English prose, the noun had denoted an opinion resting on insufficient evidence
+since at least the sixteenth century, as when Isaac Newton dismissed a critic's
+supposition as an ``ungrounded'' conjecture in a 1672 \emph{Philosophical
+Transactions} reply~\cite{Newton1672}. Yet as Barry Mazur observed in a 1997
+essay, the label rarely appeared in mathematical publications before the
+twentieth century; earlier writers stated unproven assertions simply as
+problems to be solved or propositions awaiting demonstration~\cite{Mazur1997}.
+
+Mazur argued that named conjectures proliferated alongside the
+late-nineteenth- and twentieth-century axiomatic method as its epistemic
+twin~\cite{Mazur1997,Easwaran2008}. Once mathematicians turned from treating
+numbers and geometric figures as fixed givens to isolating abstract axiomatic
+structures, axioms specified the starting premises of a domain while
+conjectures mapped its suspected, unproved reach. Unlike theorems, which enter
+the permanent record through referee verification---and only rarely suffer
+demotion back into the unproven ledger when a multi-decade gap comes to light
+(Chapter~5)---conjectures endure, as Arthur Jaffe and Frank Quinn observed,
+only insofar as they elicit sustained mathematical interest and productive
+work~\cite{JaffeQuinn1993}.
+
+That asymmetry defines the central thesis of this book. Conjectures are neither
+preliminary guesses awaiting promotion to theorems nor disposable warm-ups to
+formal deduction; they are the primary instruments of mathematical judgment.
+Across their lifecycle, unproven statements govern how mathematical definitions
+stabilize, how a research community allocates attention and credit across
+generations, and how formal logical validity relates to human comprehension.
+
+Elevating the unproven ledger does not mean romanticizing human intuition,
+whose history is crowded with scale illusions, premature consensus, and
+overlooked gaps. Calling conjectures instruments of judgment makes no claim
+that unproved hunches are epistemically reliable substitutes for proof. Rather,
+as Henri Poincar\'e observed in 1908, deductive verification checks that a
+chosen road contains no hidden gap, whereas mathematical judgment decides which
+road among infinitely many valid syllogisms leads toward
+comprehension~\cite{Poincare1908}. Formal proof certifies truth; conjectures
+govern direction.
+
+\section*{Definitions in Motion}
+
+Treating conjectures as static sentences waiting for a binary verdict obscures
+the earliest philosophical work they perform: shaping definitions before
+rigorous deduction can begin. In the deductivist presentation of a finished
+monograph, definitions appear fixed from page one, as though an author first
+possessed the exact boundaries of a concept and only afterward asked what
+theorems followed from it~\cite{Lakatos1963}. Historical inspection regularly
+shows the opposite sequence. Plausible conjectures, tentative proof ideas, and
+recalcitrant examples adjust one another iteratively until concepts and
+statements reach a mutual fixed point~\cite{Hedges2016}.
+
+Imre Lakatos reconstructed this dialectic in \emph{Proofs and Refutations}
+(1963--64) through Leonhard Euler's 1750 conjecture on polyhedra, which states
+that the numbers of vertices~$V$, edges~$E$, and faces~$F$ of any polyhedron
+satisfy $V - E + F = 2$~\cite{Lakatos1963}. More than a century earlier, Ren\'e
+Descartes had recorded formulas relating plane angles, solid angles, and faces
+from which Euler's equation follows by elementary algebra; yet Descartes never
+enunciated the conjecture because he worked in the classical vocabulary of
+angles rather than isolating zero-dimensional vertices and one-dimensional
+edges as distinct topological features~\cite{Lakatos1963}. Stating the
+conjecture required inventing the concepts capable of bearing it.
+
+Testing a conjecture through an informal proof attempt continues that
+conceptual revision. When Lakatos's fictional teacher proposes stretching a
+hollow polyhedron with one face removed flat onto a blackboard and removing
+triangles one by one, a student objects that a single conjecture has merely
+been replaced by at least three contestable sub-conjectures~\cite{Lakatos1963}.
+Lakatos argued that an informal proof functions precisely through such
+decomposition, embedding a question about rigid solids into an unexpected
+neighboring domain---here, the topology of rubber sheets---where sharper
+criticism becomes possible.
+
+That criticism arrives through \term{counterexamples}, specific mathematical
+objects that violate a universal claim. Lakatos distinguished a \term{local
+counterexample}, which refutes an intermediate lemma in a proposed proof
+without falsifying the main conjecture, from a \term{global counterexample},
+such as a hollow cube nested inside a larger cube (for which $V - E + F = 4$,
+since its two disconnected cubic boundaries each contribute~$2$), which refutes
+the main conjecture as stated and forces mathematicians to decide what objects
+the word \emph{polyhedron} properly denotes~\cite{Lakatos1963}. We will examine
+the specific strategies by which communities revise refuted conjectures in
+Chapter~7. Even before any proof succeeds, a well-posed conjecture supplies the
+provisional target against which vague intuitions are sharpened into durable
+definitions---explaining why mathematical custom, as Saunders Mac Lane noted,
+treats public conjecture as an earned responsibility rather than casual
+speculation~\cite{Krantz2011}.
+
+\section*{Certification, Comprehension, and the Pythiagora Threshold}
+
+Just as the birth of a conjecture involves more than guessing, its resolution
+has historically meant more than recording a truth value. For centuries,
+mathematical consensus rested on the tacit premise that any legitimate proof
+possessed \term{surveyability}: a qualified human mathematician could step
+through the entire chain of reasoning in finite time, check its local
+inferences, and grasp the global idea uniting the argument~\cite{Tymoczko1979}.
+So long as proofs remained surveyable, establishing that a conjecture was true
+and understanding \emph{why} it was true traveled together in a single text. As
+William Thurston argued in 1994, counting progress in ``units of standard
+theorems deduced'' mistakes the formal artifact for the intellectual goal; what
+mathematicians ultimately produce is human understanding~\cite{Thurston1994}.
+
+Five years after Thurston's essay, the logician Yehuda Rav isolated the gap
+between truth certification and comprehension with a thought
+experiment~\cite{Rav1999}. Imagine, Rav proposed, an infallible decision oracle
+named \textsc{Pythiagora} into which a researcher could enter any formally
+stated conjecture and receive an instantaneous output of ``true'' or ``false''
+with no accompanying argument. If proofs existed solely to transfer sentences
+from the unproven ledger to the certified ledger, \textsc{Pythiagora} would
+make proving redundant: mathematicians could devote their working hours to
+inventing conjectures while the machine adjudicated correctness. Rav observed
+that such an arrangement would strip mathematics of its substance, because
+proofs are not disposable wrappers around theorem statements; they are the
+primary vehicles in which new constructions, conceptual distinctions, and
+methods applicable to neighboring problems are built~\cite{Rav1999}.
+
+For a quarter-century, \textsc{Pythiagora} remained a purely philosophical
+device. Between 2022 and 2026, interactive theorem provers---software systems
+that check formal derivations step by step---paired with automated search
+systems turned a close structural cousin of Rav's oracle into ordinary fact.
+Whereas earlier computer-assisted demonstrations such as the 1976 proof of the
+Four Color Theorem relied on machines merely to exhaust a finite list of cases
+designed by human hands, these contemporary systems began searching for and
+assembling original proof structures themselves. Unlike \textsc{Pythiagora}, a
+modern automated prover does not emit a bare truth bit; it emits a
+machine-checkable proof certificate whose elementary deductive steps are
+verified without gap by a small, auditable software program (a formal proof
+kernel), yet whose hundreds of pages or millions of lines may offer no humanly
+legible motive or conceptual compression~\cite{Avigad2024,Tao2026AfterMath}.
+Certification and comprehension, long fused in the traditional proof, can now
+arrive years apart.
+
+Far from diminishing the study of conjectures, that separation places their
+lifecycle at the center of mathematical philosophy. When deductive search can
+in part be automated, both halves of mathematical judgment stand out clearly:
+upstream, recognizing which unproven statements merit entry into the ledger;
+downstream, excavating intelligible structure from verified results.
+
+\section*{The Course of the Inquiry}
+
+Because celebrated open problems attract public mystique, books about
+conjectures ordinarily adopt the layout of a museum catalogue: one chapter on
+prime numbers, another on map coloring, a third on sphere packing, each
+recounting the technical lore of a famous puzzle. This monograph pursues a
+different object. Examining both landmark programs and lesser-known diagnostic
+cases, it offers a philosophical, historical, and institutional study of a
+\term{sheaf of conjectures}---using \emph{sheaf} in both its archival sense of
+a working bundle of unbound papers and its mathematical sense of local claims
+awaiting global synthesis---to ask how conjectures originate, why a select few
+endure, the varied ways they end, and how the arrival of machine-checked proof
+certificates has reshaped their role in contemporary practice.
+
+To keep those philosophical connections visible across historical periods, the
+argument ahead relies on five recurring figures drawn from the documentary,
+architectural, and institutional life of mathematics, each introduced here so
+that its later appearances mark a single continuous question:
+
+\begin{enumerate}
+\item \emph{The Unproven Ledger.} Part~I (\emph{Genesis}, Chapters~1--2) asks
+how entries first enter the community's working ledger, contrasting
+conjectures extrapolated from numerical tables, hidden hand calculations,
+probabilistic models, and machine pattern-finders (Chapter~1) with
+non-empirical statements born as cross-domain analogies, classification closure
+claims, private marginalia, and small cash prizes (Chapter~2).
+
+\item \emph{Architectural Blueprints and Load-Bearing Scaffolding.} Not all
+entries perform the same structural work. Some act as \emph{architectural
+blueprints}\metaphoranchor{architectural-blueprint} that project precise
+analogies into domains whose foundational definitions have not yet been built
+(Chapter~2). Others endure in Part~II (\emph{Endurance and Sociology},
+Chapters~3--5) by becoming \emph{load-bearing
+scaffolding}\metaphoranchor{load-bearing-scaffolding}---unproven pillars upon
+which mathematicians erect extensive towers of conditional theorems (results
+proved strictly on the assumption that an open conjecture holds)---or by
+generating durable conceptual tools as byproducts of failed proof attempts, in
+sharp contrast to isolated accessible puzzles with few ties to neighboring
+theories (Chapter~3).
+
+\item \emph{The Social Compact.} Because unproven claims carry prestige and
+direct careers, conjectures are governed by an institutional \emph{social
+compact}\metaphoranchor{social-compact}---an unwritten mutual agreement
+regulating credit, custody, and verification~\cite{Granville2023}. Curated
+problem lists and naming conventions convert private questions into shared
+agendas and credit ledgers (Chapter~4), while priority disputes, non-surveyable
+computer-assisted proofs, and unresolved refereeing deadlocks expose the
+procedural limits of human consensus (Chapter~5).
+
+\item \emph{Exit Routes and Structural Aftermaths.} Part~III (\emph{Extinction
+and Aftermath}, Chapters~6--7) examines how entries leave the unproven
+ledger. Beyond classical proof, plausible conjectures fail abruptly when
+large-scale counterexamples expose the treachery of small numbers (Chapter~6)
+or dissolve through conceptual reframing, axiomatic independence (being
+provably neither true nor false from the standard axioms), and categorical
+repair (enlarging the ambient mathematical category), leaving behind distinct
+disciplinary aftermaths ranging from subfield contraction and multi-decade
+consolidation to toolkit conversion and the stabilization or invalidation of
+conditional theorem networks (Chapter~7).
+
+\item \emph{Post-Proof Excavation.} Part~IV (\emph{The 2026 Inflection Point},
+Chapters~8--9) turns directly to the \textsc{Pythiagora} threshold sketched
+above. As formal proof kernels and automated search systems begin certifying
+complex derivations faster than specialists can assimilate them, mathematics
+confronts a new downstream discipline of \emph{post-proof
+excavation}\metaphoranchor{post-proof-excavation}---in which truth value is
+certified first and human understanding must be quarried afterward
+(Chapter~8)---while compelling rapid governance reforms across problem
+registries, preprint norms, and attribution standards (Chapter~9).
+\end{enumerate}
+
+An Epilogue returns to the upstream craft that remains irreducible to proof
+search: judging which questions are worth asking and translating verified
+derivations into intelligible mathematical concepts. Our inquiry begins
+upstream, at the moment a pattern or calculation first crosses the threshold
+from private ledger to public conjecture.

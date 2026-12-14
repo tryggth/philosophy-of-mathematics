@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+"""
+Unified LaTeX / Markdown -> audio-hardened spoken script preprocessor for the
+Philosophy of Mathematics Tetralogy.
+
+Loads shared/audiobook/phonetic_locks.json, verbalizes inline & display math,
+normalizes BM/AM coordinates, calendar years, cardinals, and audio-hygiene guards
+("sorry-free", "zero A.M."), and verifies zero leaked digits or raw TeX tokens.
+
+Usage:
+  python3 shared/audiobook/tts_preprocess.py --input-dir vol3-intuition/manuscript --out-dir build/vol3/speech_scripts
+  python3 shared/audiobook/tts_preprocess.py --input-dir vol1-conjecture/latex --out-dir build/vol1/speech_scripts
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from math_verbalizer import INVENTORY, reset_inventory, save_inventory, verbalize_display_math, verbalize_inline_math
+from tts_normalize import normalize_for_tts
+
+DEFAULT_LOCKS_PATH = SCRIPT_DIR / "phonetic_locks.json"
+
+ACCENT_MAP: List[Tuple[str, str]] = [
+    (r"\hookabove{a}", "ả"),
+    (r"\'{\i}", "í"), (r"\'\i", "í"),
+    (r"\'{e}", "é"), (r"\'{E}", "É"), (r"\'{a}", "á"), (r"\'{A}", "Á"),
+    (r"\'{o}", "ó"), (r"\'{O}", "Ó"), (r"\'{i}", "í"), (r"\'{I}", "Í"),
+    (r"\'{u}", "ú"), (r"\'{U}", "Ú"), (r"\'{y}", "ý"),
+    (r"\'e", "é"), (r"\'E", "É"), (r"\'a", "á"), (r"\'A", "Á"),
+    (r"\'o", "ó"), (r"\'O", "Ó"), (r"\'i", "í"), (r"\'I", "Í"),
+    (r"\'u", "ú"), (r"\'U", "Ú"), (r"\'y", "ý"),
+    (r"\'{n}", "ń"), (r"\'n", "ń"), (r"\'{c}", "ć"), (r"\'c", "ć"),
+    (r"\'{s}", "ś"), (r"\'s", "ś"), (r"\'{z}", "ź"), (r"\'z", "ź"),
+    (r"\ss{}", "ss"),
+    (r"\`{e}", "è"), (r"\`{a}", "à"), (r"\`e", "è"), (r"\`a", "à"),
+    (r'\"{o}', "ö"), (r'\"{O}', "Ö"), (r'\"{u}', "ü"), (r'\"{U}', "Ü"),
+    (r'\"{a}', "ä"), (r'\"{A}', "Ä"), (r'\"o', "ö"), (r'\"O', "Ö"),
+    (r'\"u', "ü"), (r'\"U', "Ü"), (r'\"a', "ä"), (r'\"A', "Ä"),
+    (r"\H{o}", "ő"), (r"\H{O}", "Ő"), (r"\H{u}", "ű"),
+    (r"\v{S}", "Š"), (r"\v{s}", "š"), (r"\v{C}", "Č"), (r"\v{c}", "č"),
+    (r"\v{z}", "ž"), (r"\v{r}", "ř"), (r"\v{e}", "ě"), (r"\r{u}", "ů"),
+    (r"\l{}", "ł"), (r"\L{}", "Ł"),
+    (r"\=o", "ō"), (r"\={o}", "ō"), (r"\=a", "ā"), (r"\={a}", "ā"),
+    (r"\k{e}", "ę"), (r"\k{a}", "ą"),
+    (r"\c{c}", "ç"), (r"\c{C}", "Ç"), (r"\~n", "ñ"),
+    (r"\^{e}", "ê"), (r"\^e", "ê"), (r"\^{a}", "â"), (r"\^a", "â"),
+    (r"\^{o}", "ô"), (r"\^o", "ô"), (r"\^{i}", "î"), (r"\^i", "î"),
+]
+
+TEXTTT_MAP: Dict[str, str] = {
+    "Mathlib": "Mathlib",
+    "afp-2026": "A.F.P. twenty twenty-six",
+    "erdosproblems.com": "erdos problems dot com",
+    "palomar-registry.org": "palomar dash registry dot org",
+    "formal-conjectures": "formal conjectures",
+    "miniF2F": "mini F-two-F",
+    "free(x)": "free of x",
+    "malloc": "mal-lock",
+    "sorry": "sorry",
+}
+
+
+def load_phonetic_locks(path: Path = DEFAULT_LOCKS_PATH) -> List[Tuple[str, str]]:
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return [(pat, repl) for pat, repl in data["ordered_replacements"]]
+
+
+def apply_phonetic_locks(text: str, locks: List[Tuple[str, str]]) -> str:
+    out = text
+    for pat, repl in locks:
+        out = re.sub(pat, repl, out)
+    out = out.replace("%", " percent")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Balanced LaTeX Macro Utilities
+# ---------------------------------------------------------------------------
+
+def read_braced_arg(s: str, open_brace_idx: int) -> Tuple[str, int]:
+    assert s[open_brace_idx] == "{", f"Expected '{{' at {open_brace_idx}"
+    depth = 1
+    i = open_brace_idx + 1
+    while i < len(s) and depth > 0:
+        ch = s[i]
+        if ch == "\\" and i + 1 < len(s) and s[i + 1] in ("{", "}"):
+            i += 2
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+        i += 1
+    if depth != 0:
+        raise ValueError(f"Unbalanced brace near {s[open_brace_idx:open_brace_idx+40]!r}")
+    return s[open_brace_idx + 1 : i - 1], i
+
+
+def unwrap_macro(s: str, cmd: str, transform=None) -> str:
+    token = "\\" + cmd + "{"
+    out = []
+    pos = 0
+    while True:
+        idx = s.find(token, pos)
+        if idx == -1:
+            out.append(s[pos:])
+            break
+        if idx > 0 and s[idx - 1] == "\\":
+            out.append(s[pos : idx + len(token)])
+            pos = idx + len(token)
+            continue
+        out.append(s[pos:idx])
+        inner, end_idx = read_braced_arg(s, idx + len(cmd) + 1)
+        out.append(transform(inner) if transform else inner)
+        pos = end_idx
+    return "".join(out)
+
+
+def unwrap_two_arg_macro(s: str, cmd: str, choose_arg: int = 1) -> str:
+    token = "\\" + cmd + "{"
+    out = []
+    pos = 0
+    while True:
+        idx = s.find(token, pos)
+        if idx == -1:
+            out.append(s[pos:])
+            break
+        out.append(s[pos:idx])
+        arg1, p = read_braced_arg(s, idx + len(cmd) + 1)
+        arg2, end_idx = read_braced_arg(s, p)
+        out.append(arg1 if choose_arg == 1 else arg2)
+        pos = end_idx
+    return "".join(out)
+
+
+def strip_macro(s: str, cmd: str) -> str:
+    return unwrap_macro(s, cmd, lambda _: "")
+
+
+def decode_accents(s: str) -> str:
+    for tex, utf in ACCENT_MAP:
+        s = s.replace(tex, utf)
+    s = re.sub(r"\\l(?![A-Za-z])", "ł", s)
+    s = re.sub(r"\\L(?![A-Za-z])", "Ł", s)
+    return s
+
+
+def convert_texttt(inner: str) -> str:
+    norm = re.sub(r"\s+", " ", inner.strip()).replace(r"\_", "_")
+    if norm in TEXTTT_MAP:
+        return TEXTTT_MAP[norm]
+    return norm.replace("-", " ").replace("_", " ")
+
+
+# ---------------------------------------------------------------------------
+# Converters: LaTeX & Markdown -> Clean Spoken Prose
+# ---------------------------------------------------------------------------
+
+def convert_tex_fragment(raw: str) -> str:
+    s = raw
+    s = re.sub(r"(?m)(?<!\\)%.*$", "", s)
+    s = unwrap_two_arg_macro(s, "texorpdfstring", choose_arg=1)
+
+    for m in ("label", "chaptermark", "index", "metaphoranchor", "metaphorcallback"):
+        s = strip_macro(s, m)
+
+    s = re.sub(r"\\\$(\d[\d{,}.]*)", lambda m: m.group(1).replace("{,}", ",") + " dollars", s)
+
+    s = re.sub(r"(?<!\\)\\\[(.*?)(?<!\\)\\\]", lambda m: " " + verbalize_display_math(m.group(1)) + " ", s, flags=re.S)
+    s = re.sub(
+        r"\\begin\{(align\*?|gather\*?|multline\*?|equation\*?)\}(.*?)\\end\{\1\}",
+        lambda m: " " + verbalize_display_math(m.group(2)) + " ",
+        s,
+        flags=re.S,
+    )
+    s = re.sub(r"(?<!\\)\$(.*?)(?<!\\)\$", lambda m: verbalize_inline_math(m.group(1)), s, flags=re.S)
+    s = re.sub(r"[~\s]*\\cite(?:\[[^\]]*\])?\{[^}]+\}", "", s)
+
+    s = unwrap_macro(s, "texttt", convert_texttt)
+    for _ in range(3):
+        for cmd in ("term", "emph", "textsc", "textbf", "textit", "noindent"):
+            s = unwrap_macro(s, cmd)
+    s = s.replace(r"\noindent", "").replace(r"\itshape", "")
+
+    s = s.replace(r"\LaTeX{}", "Lay-tech").replace(r"\LaTeX", "Lay-tech")
+    s = s.replace(r"\TeX{}", "Tech").replace(r"\TeX", "Tech")
+    s = s.replace(r"\emdash{}", " — ").replace(r"\emdash", " — ")
+    s = s.replace(r"\$", "$").replace(r"\%", " percent").replace(r"\&", "and")
+    s = s.replace(r"\,", " ").replace(r"\ ", " ")
+
+    s = decode_accents(s)
+    s = s.replace("~", " ").replace("---", " — ")
+    s = re.sub(r"\b(\d+)--(\d+)\b", r"\1–\2", s)
+    s = s.replace("--", "-")
+    s = s.replace("``", '"').replace("''", '"')
+    s = re.sub(r"`([^'\n]+)'", r"'\1'", s)
+
+    return _polish_spoken_punctuation(s)
+
+
+def convert_markdown_fragment(raw: str) -> str:
+    s = raw
+    # Display math $$...$$
+    s = re.sub(r"\$\$(.*?)\$\$", lambda m: " " + verbalize_display_math(m.group(1)) + " ", s, flags=re.S)
+    # Inline math $...$ (avoid matching escaped \$)
+    s = re.sub(r"(?<!\\)\$([^$\n]+?)(?<!\\)\$", lambda m: verbalize_inline_math(m.group(1)), s)
+    # Escaped currency \$
+    s = re.sub(r"\\\$(\d[\d,.]*)", r"\1 dollars", s)
+    # Markdown links [text](url) -> text
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+    # Inline code `...`
+    s = re.sub(r"`([^`]+)`", lambda m: convert_texttt(m.group(1)), s)
+    # Bold / italic markers
+    s = re.sub(r"\*\*\*([^*]+)\*\*\*", r"\1", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
+    s = re.sub(r"\*([^*\n]+)\*", r"\1", s)
+    s = re.sub(r"_([^_\n]+)_", r"\1", s)
+    # HTML break tags if any
+    s = re.sub(r"<br\s*/?>", " ", s, flags=re.IGNORECASE)
+    return _polish_spoken_punctuation(s)
+
+
+def _polish_spoken_punctuation(s: str) -> str:
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\s+([,.;:?!)])", r"\1", s)
+    s = re.sub(r"\(\s+", "(", s)
+    s = re.sub(r"\s+—\s+", " — ", s)
+    s = s.replace("..", ".").replace(",.", ".").replace(".,", ",")
+    return s
+
+
+# ---------------------------------------------------------------------------
+# Full Unit Parsers (.tex and .md)
+# ---------------------------------------------------------------------------
+
+def preprocess_text(raw: str, is_tex: bool, locks: List[Tuple[str, str]], audit: Optional[List[Dict[str, str]]] = None) -> Tuple[str, str, str]:
+    """Return (clean_text, normalized_text, tts_text) for any LaTeX or Markdown prose fragment."""
+    clean = convert_tex_fragment(raw) if is_tex else convert_markdown_fragment(raw)
+    norm = normalize_for_tts(clean, audit=audit)
+    tts = apply_phonetic_locks(norm, locks)
+    return clean, norm, tts
+
+
+def parse_tex_unit(index: int, filepath: str, locks: List[Tuple[str, str]]) -> Tuple[dict, List[Dict[str, str]]]:
+    with open(filepath, "r", encoding="utf-8") as f:
+        raw_tex = f.read()
+    slug = Path(filepath).stem
+    ch_audit: List[Dict[str, str]] = []
+    segments: List[dict] = []
+
+    def add_seg(seg_type: str, text: str):
+        clean, norm, tts = preprocess_text(text, is_tex=True, locks=locks, audit=ch_audit)
+        if clean:
+            segments.append({"type": seg_type, "text": clean, "normalized_text": norm, "tts_text": tts})
+
+    ch_m = re.search(r"\\chapter\*?\{([^}]+)\}", raw_tex)
+    m4b_title = convert_tex_fragment(ch_m.group(1)) if ch_m else slug
+    add_seg("chapter_title", m4b_title + ".")
+
+    s = raw_tex
+    epi_idx = s.find(r"\epigraph{")
+    if epi_idx != -1:
+        q_raw, p = read_braced_arg(s, epi_idx + len(r"\epigraph"))
+        a_raw, p2 = read_braced_arg(s, p)
+        add_seg("epigraph_quote", q_raw.replace(r"\itshape", "").strip())
+        add_seg("epigraph_attribution", "Epigraph from " + a_raw.strip().lstrip("-").strip() + ".")
+        s = s[:epi_idx] + s[p2:]
+
+    aepi_idx = s.find(r"\authorialepigram{")
+    if aepi_idx != -1:
+        ae_raw, p2 = read_braced_arg(s, aepi_idx + len(r"\authorialepigram"))
+        add_seg("authorial_epigram", ae_raw)
+        s = s[:aepi_idx] + s[p2:]
+
+    for cmd in ("chapter*", "chapter", "chaptermark", "label"):
+        s = strip_macro(s, cmd)
+    for multi, n_args in ((r"\addcontentsline{", 3), (r"\markboth{", 2)):
+        while multi in s:
+            i = s.find(multi)
+            p = i + len(multi) - 1
+            for _ in range(n_args):
+                _, p = read_braced_arg(s, p)
+            s = s[:i] + s[p:]
+
+    lines = [re.sub(r"(?<!\\)%.*$", "", ln) for ln in s.splitlines() if not re.match(r"^\s*%", ln)]
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", "\n".join(lines)) if b.strip()]
+    for b in blocks:
+        if b.startswith(r"\secwithmark{"):
+            _, p = read_braced_arg(b, len(r"\secwithmark"))
+            title, end_p = read_braced_arg(b, p)
+            add_seg("section_title", title)
+            if b[end_p:].strip():
+                add_seg("paragraph", b[end_p:].strip())
+        elif re.match(r"^\\section\*?\{", b):
+            title, end_p = read_braced_arg(b, b.find("{"))
+            add_seg("section_title", title)
+            if b[end_p:].strip():
+                add_seg("paragraph", b[end_p:].strip())
+        elif re.match(r"^\\subsection\*?\{", b):
+            title, end_p = read_braced_arg(b, b.find("{"))
+            add_seg("subsection_title", title)
+            if b[end_p:].strip():
+                add_seg("paragraph", b[end_p:].strip())
+        else:
+            add_seg("paragraph", b)
+
+    word_count = sum(len(seg["tts_text"].split()) for seg in segments)
+    return {
+        "index": index,
+        "source_file": os.path.basename(filepath),
+        "slug": slug,
+        "m4b_title": m4b_title,
+        "word_count": word_count,
+        "segment_count": len(segments),
+        "segments": segments,
+    }, ch_audit
+
+
+def parse_markdown_unit(index: int, filepath: str, locks: List[Tuple[str, str]]) -> Tuple[dict, List[Dict[str, str]]]:
+    with open(filepath, "r", encoding="utf-8") as f:
+        raw_md = f.read()
+    slug = Path(filepath).stem
+    ch_audit: List[Dict[str, str]] = []
+    segments: List[dict] = []
+
+    def add_seg(seg_type: str, text: str):
+        clean, norm, tts = preprocess_text(text, is_tex=False, locks=locks, audit=ch_audit)
+        if clean:
+            segments.append({"type": seg_type, "text": clean, "normalized_text": norm, "tts_text": tts})
+
+    m4b_title = slug
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", raw_md) if b.strip()]
+    for b in blocks:
+        if re.fullmatch(r"[-*_]{3,}", b):
+            continue
+        if b.startswith("# "):
+            m4b_title = convert_markdown_fragment(b[2:].strip())
+            add_seg("chapter_title", m4b_title + ".")
+        elif b.startswith("## "):
+            add_seg("section_title", b[3:].strip())
+        elif b.startswith("### "):
+            add_seg("subsection_title", b[4:].strip())
+        elif b.startswith(">"):
+            quote_body = " ".join(ln.lstrip("> ").strip() for ln in b.splitlines())
+            add_seg("blockquote", quote_body)
+        else:
+            add_seg("paragraph", b)
+
+    word_count = sum(len(seg["tts_text"].split()) for seg in segments)
+    return {
+        "index": index,
+        "source_file": os.path.basename(filepath),
+        "slug": slug,
+        "m4b_title": m4b_title,
+        "word_count": word_count,
+        "segment_count": len(segments),
+        "segments": segments,
+    }, ch_audit
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Tetralogy Audio-Hardened TTS Preprocessor (.tex & .md)")
+    parser.add_argument("--input-dir", required=True, help="Directory of chapter .tex or .md files")
+    parser.add_argument("--out-dir", required=True, help="Output directory for speech_scripts JSON/TXT")
+    parser.add_argument("--locks", default=str(DEFAULT_LOCKS_PATH), help="Path to phonetic_locks.json")
+    parser.add_argument("--strict-digits", action="store_true", help="Exit non-zero if any [0-9] digit leaks into tts_text")
+    args = parser.parse_args()
+
+    locks = load_phonetic_locks(Path(args.locks))
+    os.makedirs(args.out_dir, exist_ok=True)
+    reset_inventory()
+
+    candidates = sorted(
+        p for p in glob.glob(os.path.join(args.input_dir, "*"))
+        if os.path.isfile(p)
+        and (p.endswith(".tex") or p.endswith(".md"))
+        and os.path.basename(p) not in ("main.tex", "references.tex", "README.md")
+    )
+    if not candidates:
+        print(f"No chapter .tex or .md files found in {args.input_dir}", file=sys.stderr)
+        return 2
+
+    total_words = 0
+    leaked_digits = 0
+    for idx, fpath in enumerate(candidates):
+        if fpath.endswith(".tex"):
+            chap, ch_audit = parse_tex_unit(idx, fpath, locks)
+        else:
+            chap, ch_audit = parse_markdown_unit(idx, fpath, locks)
+
+        for seg in chap["segments"]:
+            if re.search(r"\d", seg["tts_text"]):
+                leaked_digits += 1
+
+        total_words += chap["word_count"]
+        json_path = os.path.join(args.out_dir, f"{chap['slug']}.json")
+        txt_path = os.path.join(args.out_dir, f"{chap['slug']}.txt")
+        with open(json_path, "w", encoding="utf-8") as jf:
+            json.dump(chap, jf, indent=2, ensure_ascii=False)
+        with open(txt_path, "w", encoding="utf-8") as tf:
+            tf.write(f"=== {chap['m4b_title']} ({chap['word_count']} spoken words) ===\n\n")
+            for seg in chap["segments"]:
+                tf.write(seg["tts_text"] + "\n\n")
+        print(
+            f"[{idx:02d}] {chap['slug']:42s} | segments={chap['segment_count']:3d} | "
+            f"words={chap['word_count']:5d} | norm_hits={len(ch_audit):3d}"
+        )
+
+    save_inventory(os.path.join(args.out_dir, "math_inventory.json"))
+    print(f"Total spoken words across {len(candidates)} units: {total_words:,} | digit_leak_segments={leaked_digits}")
+    if args.strict_digits and leaked_digits > 0:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

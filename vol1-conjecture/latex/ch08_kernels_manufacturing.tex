@@ -1,0 +1,537 @@
+% =============================================================================
+% ch08_kernels_manufacturing.tex -- Chapter 8: Formal Kernels and Proof
+% Manufacturing
+% Part IV: The 2026 Inflection Point -- Verification Without Comprehension
+% Target length: ~4,500 words | Pure 7-bit ASCII
+% =============================================================================
+
+\chapter{Formal Kernels and Proof Manufacturing}
+\label{ch:kernels-manufacturing}
+
+\epigraph{\itshape ``At the moment, every AI-generated proof is born an unsolved exposition problem.''}{---Grant Sanderson, ``If Math Is More Than Proof, We Need
+to Better Celebrate the Rest of It'' (2026)}
+
+\section{Small Kernels and Human Blueprints}
+
+Across the first three parts of this book, every stage in the lifecycle of a
+conjecture rested on an unspoken unity between two acts: verifying that a
+mathematical statement holds and understanding why it holds. Even when
+late-twentieth- and early-twenty-first-century proofs stretched human
+surveyability through machine computation---from Kenneth Appel and Wolfgang
+Haken's $1{,}936$ (soon trimmed to $1{,}476$) reducible configurations in
+1976--1977 and Thomas Hales's linear programs for sphere packing in 1998
+(Chapter~5) to the $200$-gigabyte Boolean unsatisfiability log closing
+Ott-Heinrich Keller's seventh dimension in 2019 (Chapter~6)---human
+mathematicians designed the overarching reductions, knew precisely which finite
+subcases the machine was checking, and treated formal computer verification as a
+laborious retrospective archive compiled years after intellectual discovery had
+ended~\cite{AppelHaken1977,Hales2017,Brakensiek2020}. Between 2022 and 2026,
+that chronological and epistemological order inverted.
+
+To understand how formal verification moved from a retrospective audit to an
+autonomous instrument of proof production, we must isolate the software
+architecture that made machine trust independent of human referees. An
+\term{interactive theorem prover} (ITP)---such as \textsc{Automath}, Mizar, HOL
+Light, Isabelle, Coq (now Rocq), or Lean---is a specialized programming
+environment in which mathematical definitions, conjectures, theorems, and
+inference steps are written in a strict formal logic so that a computer checks
+every grammatical and deductive step for
+validity~\cite{Avigad2024,DeMouraUllrich2021}. Most modern provers rely on
+higher-order logic or \term{dependent type theory}, a logical foundation in
+which every mathematical proposition is represented as a data ``type'' and a
+valid proof is a computational object inhabiting that type, reducing logical
+verification to mechanical type-checking.
+
+At first glance, trusting a complex piece of modern software to certify
+mathematical truth appears merely to relocate human fallibility: if an
+interactive theorem prover contains hundreds of thousands of lines of parser
+code, shorthand-expansion (``elaboration'') heuristics, and automated
+proof-search tactics, why should its verdict be any freer from software bugs
+than Hales's original unverified C++ programs? In the late 1960s, the Dutch mathematician Nicolaas Govert de Bruijn
+answered that objection while designing \textsc{Automath} by formulating a
+structural safeguard now known as the \term{de Bruijn
+criterion}~\cite{DeBruijn1970}. An interactive theorem prover satisfies the de
+Bruijn criterion if every proof constructed inside its rich, complex user
+environment compiles down to an explicit low-level derivation checkable by a
+\term{formal kernel}: a tiny, standalone, auditable type-checking program---%
+often only a few thousand lines of code, inspectable line by line by independent
+specialists and re-implementable from scratch in multiple programming
+languages---through which every theorem must pass before acceptance~\cite{DeBruijn1970,DeMouraUllrich2021}.
+
+Under the de Bruijn architecture, the surrounding proof assistant can employ
+untrusted search heuristics, external algebra systems, or statistical neural
+models without ever endangering logical soundness. If an automated tactic
+proposes an invalid algebraic identity or drops a positivity hypothesis, the
+formal kernel rejects the compiled proof term deterministically. Once a
+derivation passes the kernel without invoking unproved assumptions beyond the
+foundational axioms of the logic, the resulting digital artifact constitutes a
+\term{proof certificate}: a machine-checkable witness guaranteeing formal
+deductive validity from the axioms regardless of whether any human reader has
+inspected the intermediate steps~\cite{Avigad2024}.
+
+For half a century after \textsc{Automath}, formalization lagged decades behind
+front-line pure mathematics because each project had to build undergraduate
+algebra, topology, and analysis nearly from scratch; Georges Gonthier's Coq
+proof of the Four Color Theorem (completed in December 2004 and published in
+2008) and Hales's \textsc{Flyspeck} proof of the Kepler Conjecture (2014)
+remained solitary monuments over classical statements whose definitions required
+minimal modern machinery~\cite{Gonthier2008,Hales2017}. That bottleneck eased
+decisively following Leonardo de Moura's creation of the Lean theorem prover at
+Microsoft Research in 2013 (and its redesign with Sebastian Ullrich as Lean~4 in
+2021, combining a general-purpose programming language written in itself with a
+theorem prover) paired with the growth of \texttt{Mathlib}: a single,
+monolithic, coherently engineered open-source mathematical library maintained by
+hundreds of mathematicians worldwide~\cite{DeMouraUllrich2021,Buzzard2022}.
+Because \texttt{Mathlib} enforced uniform categorical and algebraic
+interfaces---so that a ring, a scheme, a measure space, and a topological group
+meant the exact same type across every file---contemporary research definitions
+could finally be stated without rebuilding nineteenth-century preliminaries.
+
+Two milestones between 2020 and 2023 demonstrated that formal kernels could keep
+pace with active human research. In December 2020, Peter Scholze challenged the
+formalization community to verify the central analytic theorem of his and Dustin
+Clausen's condensed mathematics (the very categorical framework that resolved
+Whitehead's condensed extension problem in Chapter~7)---a technical estimate
+proving that certain algebraic obstruction groups (homological invariants)
+vanish above a threshold, a calculation Scholze himself regarded as his most
+treacherous~\cite{CommelinScholze2022}. Led by Johan Commelin in Lean, the
+Liquid Tensor Experiment verified the key analytic reduction within six months.
+On July~7, 2022, at the International Congress of Mathematicians, Kevin Buzzard
+delivered a plenary address titled \emph{The Rise of Formalism in Mathematics}
+(published in the Congress proceedings as \emph{What Is the Point of
+Computers?}), reporting that roughly ten lemmas still remained while arguing
+that interactive theorem provers were crossing from computer-science curiosities
+into routine instruments of pure mathematics, much as \TeX{} had replaced
+departmental manuscript typists forty years earlier~\cite{Buzzard2022}. One week
+later, on July~14, 2022, Commelin's team completed the entire
+formalization~\cite{CommelinScholze2022}.
+
+Even more revealing for the collaboration between human comprehension and
+machine checking was the November 2023 formalization of Katalin Marton's
+Polynomial Freiman--Ruzsa (PFR) Conjecture~\cite{GowersGreenMannersTao2025}. In
+additive combinatorics, Gregory Freiman's theorem states that if a finite subset
+$A$ of an abelian group has small ``doubling''---meaning its sumset
+$A + A = \{a_{1} + a_{2} : a_{1}, a_{2} \in A\}$ has cardinality at most
+$K|A|$---then $A$ is efficiently covered by structured algebraic cosets or
+generalized arithmetic progressions. Over the vector space $\mathbb{F}_{2}^{n}$
+of binary $n$-tuples, Imre Ruzsa had proved in 1999 that $|A + A| \le K|A|$
+implies $A$ lies inside a single linear subspace of size at most
+$K^{2} 2^{K^{4}} |A|$---and can therefore be covered by at most
+$f(K) = 2 K^{2} 2^{K^{4}}$ shifted copies (translates) of a subspace of size at
+most $|A|$, a super-exponential bound in~$K$. Marton conjectured that the true
+number of translates grows only as a polynomial
+$O(K^{C})$~\cite{GowersGreenMannersTao2025}.
+
+On November~9, 2023, William Timothy Gowers, Ben Green, Freddie Manners, and
+Terence Tao posted a twenty-three-page preprint proving Marton's PFR Conjecture
+over $\mathbb{F}_{2}^{n}$ with $2K^{12}$ translates (soon sharpened to
+$2K^{11}$). They translated set addition into probability by representing a
+subset~$A$ through a uniformly chosen random element $X \in A$, measuring how
+far two distributions lie from sharing a common subspace via ``Ruzsa distance,''
+and tracking contractions of that distance through Shannon information entropy
+$H(X) = -\sum_{x} p(x)\log_{2} p(x)$, which records a distribution's effective
+logarithmic size~\cite{GowersGreenMannersTao2025}. Five days after posting the
+preprint, Tao launched an open Lean~4 formalization using Patrick Massot's
+\texttt{leanblueprint} software, inaugurating a workflow of
+\term{blueprint-driven formalization}: a human architect decomposes a proof into
+a fine-grained, non-circular dependency web (a directed acyclic graph) of
+intermediate lemmas written in clear \LaTeX{} prose, linked node by node to
+formal Lean type declarations whose dependencies turn visually green as
+contributors supply kernel-verified proofs~\cite{GowersGreenMannersTao2025}.
+
+Working asynchronously via the Lean Zulip chat, roughly twenty-five
+collaborators---many of whom did not even need to master the global
+information-theoretic motivation in order to prove an isolated local inequality
+node---completed the entire formalization in twenty-one days, uncovering minor
+boundary oversights in the human preprint that were repaired immediately~\cite{GowersGreenMannersTao2025}.
+In both the Liquid Tensor Experiment and PFR, formal verification \emph{deepened}
+human understanding: human minds supplied the \emph{architectural
+blueprint}\metaphorcallback{architectural-blueprint}, and the formal kernel
+disciplined every joint.
+
+\section{Search in a Type-Checked Arena and Sarnak's Test}
+
+Yet the very property that made Lean's kernel an incorruptible copy-editor for
+human blueprints simultaneously solved the central obstacle blocking autonomous
+machine deduction. When large language models first attempted to write
+mathematical proofs in informal English and \LaTeX{} around 2022--2023, they
+routinely failed through subtle confabulation: slipping an unjustified limit
+interchange into the middle of a plausible paragraph, misquoting a theorem with
+a dropped hypothesis, or asserting ``by symmetry'' across asymmetric cases.
+Without a human expert reading every line, informal machine prose could not be
+trusted.
+
+Coupling neural sequence models with a formal kernel transformed deduction into
+a closed environment with exact binary feedback. Inside Lean~4, a search agent
+need never guess whether a proposed tactic step is valid; the kernel immediately
+returns either an updated list of remaining proof obligations or a deterministic
+type error. Proof search thereby acquired the exact verification structure of a
+board game like chess or Go, albeit over an infinite action space of definitions
+and algebraic rewrites.
+
+In July 2024, Google DeepMind demonstrated the reach of that closed loop at the
+International Mathematical Olympiad (IMO) in Bath~\cite{AlphaProof2024}. Pairing
+\textsc{AlphaProof}---a reinforcement-learning system trained via self-play tree
+search (modeled on DeepMind's game-playing AlphaZero) inside Lean~4 across
+millions of competition problems automatically translated (``autoformalized'')
+from English into formal code---with \textsc{AlphaGeometry~2}---a hybrid solver
+combining language-model proposals of auxiliary geometric points with symbolic
+deduction databases---DeepMind's combined system solved four of the six Olympiad
+problems, including Problem~$6$, the hardest problem on the paper (solved by
+only five of $609$ human contestants), achieving $28$ out of $42$ points, one
+point shy of a gold medal~\cite{AlphaProof2024}. Equally diagnostic were its
+boundaries: both combinatorics problems on the 2024 paper went completely
+unsolved, human specialists had to translate the informal English problems into
+Lean beforehand, and \textsc{AlphaProof} needed up to three days of compute on
+Problem~$6$ to generate candidate answers, eliminate false guesses with
+counterexamples, and prove that~$2$ was optimal~\cite{AlphaProof2024}.
+
+Over the next twenty-six months, industrial investment in formal and semi-formal
+reasoning scaled by orders of magnitude, culminating in a September 2026
+announcement that compelled the mathematical community to confront autonomous
+proof manufacturing head-on---requiring strict separation between corporate
+headlines, verified mathematical facts, and contested
+interpretation~\cite{Gamburd2026,Tao2026AfterMath}.
+
+The mathematical setting was the regularity versus finite-time singularity
+problem for partial differential equations of fluid flow in three spatial
+dimensions: the Euler equations (modeling idealized inviscid fluid velocity) and
+the Navier--Stokes equations (adding internal viscosity, or resistance to
+shearing flow), alongside related systems for buoyancy-driven (Boussinesq) and porous-medium flow. Given a
+smooth initial three-dimensional velocity field, must solutions remain smooth
+for all positive time~$t > 0$, or can velocity gradients grow without bound at a
+finite singularity (``blowup'') time $T^{\star} < \infty$? Crucially, analysts
+distinguish between an \emph{unforced} fluid evolving purely from its initial
+state ($f \equiv 0$) and a \emph{forced} (inhomogeneous) equation incorporating
+a smooth external source term~$f(x,t)$, which allows the analyst to push the
+fluid continuously with a tailored external force to help drive derivatives to
+infinity. For decades, human analysts had steadily narrowed the gap. In
+particular, Diego C\'ordoba and Luis Mart\'inez-Zoroa had pioneered a
+pencil-and-paper analytic multiscale construction building singular solutions by
+iterating a delicate gluing mechanism across shrinking spatial scales infinitely
+many times. Following an August~15, 2026 breakthrough, Levent Alp\"oge and
+Tristan Buckmaster posted AI-assisted, Lean-formalized preprints (developed with
+Claude and Codex) on September~7--8, 2026, extending that program to establish
+finite-time singularity formation with smooth right-hand-side source terms for
+the Boussinesq and incompressible three-dimensional Euler equations, alongside
+parallel incompressible porous-media advances with Matei
+Coiculescu~\cite{AlpogeBuckmaster2026,Gamburd2026}.
+
+Three weeks after that August breakthrough, on September~8, 2026, OpenAI
+announced that an internal orchestration of roughly $10{,}000$ software agents
+running for eighty-eight hours---seeded with access to the open mathematical
+literature and existing research repositories---had produced a $166$-page
+natural-language manuscript accompanied by approximately $616{,}000$ lines of
+kernel-checked Lean~4 code establishing finite-time singularity formation for a
+smooth-source formulation of the three-dimensional Navier--Stokes
+equations~\cite{Gamburd2026,Tao2026AfterMath}. Popular press outlets immediately
+ran headlines proclaiming that artificial intelligence had solved a million-dollar
+Clay Millennium Prize Problem outright~\cite{Gamburd2026}. Although Charles
+Fefferman's official Clay Millennium specification does permit smooth, rapidly
+decaying external forcing under its finite-time breakdown clauses~(C) and~(D),
+press accounts glossed over three decisive facts: the physically central
+unforced ($f \equiv 0$) Navier--Stokes equation remained untouched, OpenAI
+itself declined to claim the prize pending full scholarly review, and at the
+moment of announcement not a single human mathematician had read the $166$-page
+derivation or its $616{,}000$-line Lean file from beginning to
+end~\cite{Gamburd2026}.
+
+How should philosophy of mathematics classify such an artifact? A month before
+the September~8 announcement---building on a January 2025 lecture in
+Bangalore---the number theorist Peter Sarnak had published a sharp diagnostic in
+the \emph{Notices of the American Mathematical Society} that he called the
+\emph{AlphaZero Test}~\cite{Sarnak2026,Gamburd2026}. Sarnak contrasted two
+fundamentally different kinds of game-playing and theorem-proving machines. A
+\emph{Stockfish}-type system ingests centuries of human-built theory, openings,
+and evaluation heuristics from existing databases and computes tactical
+derivatives of those theories far deeper and faster than unassisted human
+calculators. An \emph{AlphaZero}-type system, by contrast, starts \emph{tabula
+rasa} from bare rules with zero access to outside literature and invents its own
+conceptual abstractions~\cite{Sarnak2026}.
+
+To test whether a machine performs genuine conceptual invention, Sarnak
+proposed handing a prover bare foundational axioms with \emph{zero} access to
+twentieth-century algebraic geometry or automorphic libraries, giving it
+Srinivasa Ramanujan's 1916 inequality $|\tau(p)| \le 2p^{11/2}$ for every
+prime~$p$ on the power-series coefficients of the modular discriminant
+$\Delta(q) = q\prod_{n=1}^{\infty}(1-q^{n})^{24} = \sum_{n=1}^{\infty} \tau(n)q^{n}$,
+and asking for a proof~\cite{Sarnak2026,Gamburd2026}. As we saw in Chapters~2
+and~3, humans proved Ramanujan's inequality (completed by Pierre Deligne in
+1973) only by inventing schemes, \'etale cohomology, and Galois representations
+(abstract geometric and symmetry frameworks far removed from elementary power
+series)---entire conceptual worlds nowhere visible in the elementary statement
+of the problem~\cite{Deligne1974,Sarnak2026}. Sarnak postulated that any prover
+cut off from human theory libraries will fail on such problems, succeeding
+instead at generating ``elementary statistical derivatives'' of existing human
+theories---adding pointedly that if his postulate ever failed, mathematics would
+confront statements proved true whose reasons humans could not comprehend at
+all, compelling the discipline to rethink what mathematics is~\cite{Sarnak2026}.
+
+As Alexander Gamburd observed in a penetrating September 2026 philosophical
+essay (\emph{The Siren Call of Silicon Leviathan}), Sarnak's taxonomy diagnosed
+the September~8 singularity run with analytical precision---and exposed an
+uncomfortable twist~\cite{Gamburd2026}. By Sarnak's criterion, the
+eighty-eight-hour run was unmistakably \emph{Stockfish}, not \emph{AlphaZero}:
+it did not invent multiscale PDE analysis from Zermelo--Fraenkel axioms; it
+started directly atop the human theoretical edifice built by C\'ordoba,
+Mart\'inez-Zoroa, Alp\"oge, and Buckmaster~\cite{Gamburd2026}. Yet that
+classification offered cold comfort for two reasons. First, as Sarnak himself
+acknowledged, pushing technical derivatives of established theories is what the
+vast majority of working human mathematicians spend most of their careers
+doing~\cite{Sarnak2026,Gamburd2026}. Second, the epistemological break Sarnak
+foresaw had arrived through the other door: even a ``mere'' derivative of a
+human theory, when executed across $10{,}000$ parallel agents, emerged as $166$
+dense pages and $616{,}000$ lines of formal syntax that outstripped immediate
+human reading~\cite{Gamburd2026}. Sarnak's test asked where a proof comes from;
+the question confronting mathematicians in late 2026 was where a proof
+goes---into a human mind, or only into a software kernel~\cite{Gamburd2026}.
+Given how long undetected human fallacies persisted in proofs by Max Dehn and
+Henri Dulac (Chapter~5), it is tempting to conclude that a gap-free de Bruijn
+certificate confers certainty of title vastly superior to fallible human
+consensus. Closer inspection shows why even certainty of title is not so simple.
+
+\section{The Correspondence Problem and Verification Without Comprehension}
+
+Even judged strictly by certainty of title, a formal kernel never speaks for
+itself; closer logical inspection exposes two distinct gaps that mechanical
+type-checking alone cannot close. The first is what the philosophers and
+cognitive scientists Simon DeDeo and Eamon Duede identified in early 2026 as the
+\term{correspondence problem} for mathematical proof~\cite{DeDeoDuede2026}.
+Traditional philosophy of mathematics often assumed a ``Standard View'' holding
+that an informal human proof~$\pi$ justifies a theorem~$\theta$ simply because a
+corresponding formal derivation~$\delta$ exists in the
+background~\cite{DeDeoDuede2026}. DeDeo and Duede showed that bare existence of
+\emph{some} formal derivation~$\delta$ delivers only a ``thin'' guarantee unless
+two substantive correspondence conditions hold jointly:
+
+\begin{enumerate}
+\item \emph{Adequate Representation.} The formal statement~$\theta_{\mathrm{formal}}$
+at the bottom of the Lean file must faithfully express the intended
+mathematical conjecture~$\theta_{\mathrm{informal}}$~\cite{DeDeoDuede2026}. A
+formal kernel checks only that deductions inside its syntax obey typing rules;
+it has no semantic access to whether a definition in the header file
+accidentally restricts a function space, omits a boundary condition, divides
+by zero under a convention where $x / 0 = 0$ is forced (``totalized'') in Lean's
+library rather than left undefined, or proves a vacuously satisfied implication
+because two hypotheses quietly contradict each other. Even on high-school
+Olympiad benchmarks such as \texttt{miniF2F}, a 2025 audit by Azim Ospanov,
+Farzan Farnia, and Roozbeh Yousefzadeh uncovered discrepancies between
+natural-language problem statements and formal specifications in more than half
+of the entries~\cite{Ospanov2025}. Guaranteeing that the statement proved in
+Lean is logically equivalent to what mathematicians actually asked remains an
+irreducibly human audit of definitions~\cite{Gamburd2026}.
+
+\item \emph{Inferential Tracking.} Whenever an automated system emits both an
+informal natural-language PDF~$\pi$ for human readers and a formal Lean
+repository~$\delta$ for kernel verification, the steps of~$\delta$ must
+genuinely track the dependency structure of~$\pi$~\cite{DeDeoDuede2026}. In
+human-led blueprint projects like PFR, structural, causal, and explanatory
+links keep prose and code aligned node by node. Under autonomous
+autoformalization and parallel agent search, prose generation and kernel search
+can drift apart. Examining OpenAI's September~8 forced Navier--Stokes release in
+an October 2026 technical audit (\emph{Navier--Stokes Lost in Translation}),
+Alexander Bastounis, Fabian Circelli, and Anders~C. Hansen demonstrated that
+even when the compiled Lean certificate passes kernel verification, automated
+translation can silently repair, substitute, or weaken intermediate arguments---%
+leaving the accompanying $166$-page natural-language manuscript with
+derivative-count mismatches, mistranslated lemmas, and false explanatory claims
+that Lean compilation alone never catches~\cite{Bastounis2026}.
+\end{enumerate}
+
+Even when adequate representation holds---when human experts inspect the short
+top-level theorem specification, confirm every definition in its chain of
+underlying definitions, and run independent kernels to certify beyond doubt that
+Conjecture~$C$ is true---the second, deeper philosophical gap remains:
+\emph{verification without comprehension}.
+
+An automated cryptographic checker can process a billion entries on a corporate
+balance sheet and flash a green light certifying that the books reconcile to the
+exact cent, giving shareholders an unimpeachable guarantee that no arithmetic
+error occurred. Yet without access to the chart of accounts, nobody knows
+\emph{how} the enterprise generates revenue, which divisions carry hidden
+liabilities, or how the business would respond if conditions shifted tomorrow.
+In the same way, a proof certificate can verify that every joint holds while
+leaving the underlying \emph{architectural
+blueprint}\metaphorcallback{architectural-blueprint} unread.
+
+In his foundational essays on formal verification and mathematical understanding,
+the logician and philosopher Jeremy Avigad explained why pure mathematics cannot
+subsist on unread certificates~\cite{Avigad2024}. Mathematical understanding,
+Avigad argued, is neither a subjective warm glow accompanying reading nor bare
+possession of a valid deduction; it is a structured collection of practical
+epistemic capacities~\cite{Avigad2024}. To \emph{understand} a proof of a
+conjecture~$C$ is to be able to answer counterfactual and structural questions
+about it: Which intermediate concept carries the main load of the argument? What
+breaks if a hypothesis is weakened from compact to locally compact, or from
+ordinary numbers (characteristic zero) to modular arithmetic
+(characteristic~$p$)? How can the $200$-page deduction be compressed into two or
+three high-level organizing ideas (Gowers's criterion from Chapter~3) so that a
+graduate student can reconstruct the details independently and adapt the method
+to a neighboring conjecture~$C'$ in the \emph{unproven
+ledger}\metaphorcallback{unproven-ledger}~\cite{Gowers2000,Avigad2024}?
+
+Recall Akshay Venkatesh's observation in his reflections on automation and
+research: traditional mathematical proofs are arguments compelling rational
+consensus, whereas formal statements and certificates without a human reader sit
+inactive until mental effort reconstructs their meaning~\cite{Venkatesh2024,Gamburd2026}.
+Four days after the September~8 announcement, writing a guest essay titled
+\emph{After Math} on Terence Tao's blog, the philosophers Silvia De Toffoli and
+Eamon Duede compared an uncomprehended machine proof of a major conjecture to
+Douglas Adams's fictional supercomputer \emph{Deep Thought} computing for seven
+and a half million years before outputting the verified answer ``$42$'' to an
+audience that still lacked the conceptual framing to grasp what made ``$42$''
+true~\cite{Tao2026AfterMath}. Strictly speaking, the comparison is imperfect in
+a revealing way: whereas Adams's oracle returned a bare number with no
+derivation at all, a $616{,}000$-line Lean file actually contains a complete,
+inspectable proof buried inside unreadable syntax. That difference explains the
+distinction Tao emphasized in his accompanying commentary: mathematicians must
+not conflate a machine-generated proof that \emph{offers no conceptual
+understanding} (because it wins by opaque million-case exhaustion) with a proof
+that \emph{has not yet been understood} because human specialists have not yet
+excavated the ideas hidden inside its syntax~\cite{Tao2026AfterMath}.
+
+\section{Post-Proof Excavation and Human-Steered Big Math}
+
+That distinction introduces a genuinely new downstream phase into the
+institutional lifecycle of conjectures. For twenty-three centuries, the
+lifecycle of a proved conjecture moved in one sequence: conceptual insight led
+to a surveyable proof, which established truth value. Under autonomous proof
+manufacturing, truth value can be certified first, inaugurating a subsequent
+research task of
+\term{post-proof excavation}\metaphorcallback{post-proof-excavation}: the
+deliberate human (or human-AI collaborative) labor of auditing and unbundling a
+verified proof certificate or machine-generated derivation to extract
+intelligible concepts, natural definitions, and transferable proof strategies.
+
+On September~18, 2026, the mathematical expositor Grant Sanderson sharpened
+this inversion in an essay titled \emph{If Math Is More Than Proof, We Need to
+Better Celebrate the Rest of It}, building on an earlier pedagogical concept of
+Timothy Chow~\cite{Sanderson2026}. Writing in 2008 about why Paul Cohen's
+set-theoretic forcing (Chapter~7) remained notoriously hard for newcomers to
+learn decades after its discovery, Chow had proposed recognizing an \term{open
+exposition problem}: a theorem whose formal truth is completely settled in the
+literature, yet for which no transparent, well-motivated explanation showing
+how a human mind could naturally discover the proof has yet been
+found~\cite{Sanderson2026}. Historically, open exposition problems arose
+gradually when terse founders left scaffolding out of print (as Riemann did in
+1859 or Thurston did in his 1970s geometric-topology papers on foliations).
+Under automated search, Sanderson observed, open exposition problems arrive at
+birth: ``At the moment, every AI-generated proof is born an unsolved exposition
+problem''~\cite{Sanderson2026}.
+
+Far from being speculative wishful thinking, post-proof excavation had already
+demonstrated its productive yield earlier in 2026 on a concrete problem from
+Paul Erd\H{o}s's docket: \emph{Erd\H{o}s Problem~$1196$}~\cite{Sanderson2026,Gamburd2026}.
+Recall that a \emph{primitive set} is a set of positive integers in which no
+element divides another. In 1966, Erd\H{o}s, Andr\'as S\'ark\"ozy, and Endre
+Szemer\'edi asked whether every primitive set~$A$ restricted to sufficiently
+large integers ($A \subset [x, \infty)$) obeys the sharp asymptotic
+reciprocal-sum bound $\sum_{a \in A} \frac{1}{a \ln a} \le 1 + o(1)$ as
+$x \to \infty$. In the spring of 2026, Liam Price obtained an initial solution
+through interactive prompting with a frontier reasoning model. Taken raw, the
+machine's derivation settled the binary question while leaving its underlying
+mechanism murky. Rather than archiving the transcript and moving on, Nat
+Sothanaphan and Jared Lichtman excavated the machine argument and isolated its
+conceptual core---bounding the reciprocal sum via Markov chains weighted by the
+von Mangoldt prime-counting function---into a clean, humanly motivated proof.
+Collaborating next with Boris Alexeev, Terence Tao, and colleagues, they
+generalized that excavated method into a broader paper that simultaneously
+yielded a substantially cleaner proof of the classical Erd\H{o}s Primitive Set
+Conjecture (that the primes maximize $\sum_{a \in A} \frac{1}{a \ln a}$ among
+all primitive sets of integers greater than~$1$)~\cite{Sanderson2026,Gamburd2026}.
+The machine transcript had closed one problem; human post-proof excavation
+yielded a reusable tool.
+
+Even more revealing than unguided autonomous manufacturing was what happened
+when human architects steered automated formalization across an already mapped
+monument of twentieth-century mathematics. In Chapter~7, we left the
+Classification of Finite Simple Groups (CFSG)---the $15{,}000$-page ``Enormous
+Theorem''---locked in a forty-year human consolidation audit, with Michael
+Aschbacher warning candidly in 2004--2005 that in any humanly written argument
+of such scale, ``the probability of an error in the proof is
+one''~\cite{AschbacherSmith2004,AxiomCFSG2026}. On October~26, 2026, that
+consolidation saga crossed into the era of large-scale machine-checked proof
+certificates~\cite{AxiomCFSG2026}. Building upon Lean's \texttt{Mathlib}
+library and roughly $1.2$~million lines of prior formalization from
+\texttt{Qiuzhen-CFSG}, mathematicians and engineers at Axiom Math decomposed the
+first-generation proof of CFSG into $108$ milestones and roughly $380$ tasks,
+directing coordinated ensembles of dozens of AI formalization agents over
+twenty-four days to produce the first complete computer-checked proof of CFSG:
+approximately $43.1$~million lines of code verified by the Lean~4
+kernel~\cite{AxiomCFSG2026}.
+
+What the formal kernel uncovered vindicated Aschbacher's probabilistic realism
+in concrete mathematical detail. Translating decades of dispersed journal prose
+into strict dependent type theory exposed thirty-four noteworthy deviations from
+the published record where stated lemmas or intermediate claims failed as
+written~\cite{AxiomCFSG2026}. In Aschbacher and Smith's 2004 quasithin volumes,
+for example, formalization agents discovered an explicit counterexample
+involving the matrix group $\mathrm{SL}_{2}(5)$ to a lemma asserting equality of
+two numerical invariants (one side evaluated to~$1$ where the lemma asserted~$2$);
+replacing equality with an inequality repaired the lemma, but required
+broadening earlier case divisions that had relied on strict equality to rule out
+configurations~\cite{AxiomCFSG2026}.
+
+Still more consequential was an obstruction uncovered in John Walter's 1986
+memoir proving the \emph{Unbalanced Group Theorem} (UGT), a cornerstone
+inductive step that analyzes minimal counterexample groups by inspecting an
+\emph{involution} (a symmetry of order two, which is its own inverse, like a
+reflection) together with its \emph{centralizer} (the subgroup of all group
+elements that commute with it)~\cite{AxiomCFSG2026}. Formalizing Walter's
+argument revealed that an edge-case $2 \times 2$ matrix group over a
+$49$-element finite field slipped through a boundary exclusion tailored for
+Mersenne primes (primes of the form $2^{k} - 1$), breaking a key closure
+assumption in Walter's inductive case split: specifically, for the projective
+group $\mathrm{PSL}_{2}(49)$, its field involution (induced by the order-two
+automorphism of the finite field $\mathbb{F}_{49}$) has centralizer
+$\mathrm{PGL}_{2}(7)$, whose simple core $\mathrm{PSL}_{2}(7)$ had been
+explicitly excluded from Walter's target family because $7 = 2^{3} - 1$ is a
+Mersenne prime~\cite{AxiomCFSG2026}. Consulting directly with CFSG architects
+Richard Lyons and Ronald Solomon to avoid circular dependencies on unformalized
+second-generation volumes, the team drew on Solomon's 1976 theory of maximal
+$2$-components and used \texttt{AxiomProver} to formalize a new group-theoretic
+theorem (Theorem~2.3, ``Preservation of simple tops'') repairing Walter's broken
+step inside the first-generation dependency graph~\cite{AxiomCFSG2026}.
+Remarkably, once the formal kernel had isolated the flaw in full detail, human
+mathematicians inspecting the machine-exposed gap subsequently spotted an even
+shorter first-generation shortcut bypassing that new theorem altogether
+(Remark~9.5 of the Axiom Math report)~\cite{AxiomCFSG2026}. An exhaustive census
+had required forty-three years---and forty-three million lines of formal
+code---for its ledger to balance without a single unverified assumption, yet
+even at that scale, formal audit and human conceptual synthesis sharpened each
+other.
+
+Compare that structured collaboration with Terence Tao's pointed remark on
+September~7--8, 2026, at the height of the Euler and Navier--Stokes singularity
+announcements: after speaking for thirty minutes on the telephone with Tristan
+Buckmaster about Alp\"oge and Buckmaster's blowup proof, Tao noted that a
+half-hour conversation conveying the two or three governing ideas of an argument
+was ``a refreshing change from AI-based communication modalities,'' adding that
+solving famous benchmark problems is merely a proxy for mathematics' primary
+goal of developing human understanding and insight~\cite{Gamburd2026}. Across a
+pair of widely discussed interviews in late October and November 2026---first in
+\emph{The Observer} and then on the November~27, 2026 \emph{Hard Fork} broadcast
+(\emph{How A.I.\ Is Transforming Mathematics})---Tao articulated a constructive
+institutional vision for this new partnership that he termed \emph{Big Math}:
+governed, university- and institute-anchored collaborations in which human
+mathematicians, postdocs, and students partner with formal proof assistants and
+AI search agents across thousands of systematically related problems at
+once~\cite{Tao2026HardFork}. In a Big Math architecture---prefigured by
+Gowers's collaborative Polymath projects, the twenty-one-day PFR blueprint, and
+human-steered formalizations such as Axiom Math's CFSG audit---machines may
+supply ``the first awful solution,'' sweep boundary parameter regimes, or fill
+routine local nodes in a \texttt{leanblueprint} graph, while humans retain
+custodianship of problem selection, modular decomposition, provenance tracking,
+and readable exposition~\cite{GowersGreenMannersTao2025,AxiomCFSG2026,Tao2026HardFork}.
+
+Decoupling formal certification from human comprehension thus splits the end of
+a conjecture into two distinct events: the moment a kernel stamps a proof
+certificate valid, and the moment---days, months, or years later---when
+post-proof excavation integrates \emph{why} it is valid into human mathematical
+culture. Yet even before that excavation can begin, the sheer speed of
+automated proof manufacturing strained the twentieth-century institutions built
+in Chapters~4 and~5. When ten thousand software agents could target open problem
+lists overnight, overwhelm volunteer-run conjecture websites, and preempt human
+graduate students weeks before submission, the profession had to confront a
+stark institutional crisis over who governs the open record and who owns a
+theorem.

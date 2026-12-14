@@ -1,0 +1,453 @@
+% =============================================================================
+% ch09_new_governance.tex -- Chapter 9: The New Governance of Open Problems
+% Part IV: The 2026 Inflection Point -- Verification Without Comprehension
+% Target length: ~4,000 words | Pure 7-bit ASCII
+% =============================================================================
+
+\chapter{The New Governance of Open Problems}
+\label{ch:new-governance}
+
+\epigraph{\itshape ``For Erd\H{o}s, mathematics was a very human activity, best done out loud.''}{---Thomas Bloom, ``Changes to the Erd\H{o}s Problems Web
+Site'' (October 6, 2026)}
+
+\section{Asymmetric Scooping and the End of Unhurried Drafting}
+
+Every institution examined in Part~II of this book---from Hilbert's Paris
+prospectus and the Novosibirsk \emph{Kourovka Notebook} to Mertonian priority,
+journal peer review, and \texttt{arXiv} preprints---rested on an unstated
+temporal premise: human deduction and human exposition travel at roughly the
+same speed. When a mathematician or a small team of collaborators spent three
+years proving a difficult case of an open conjecture, taking an additional four
+months to polish intermediate lemmas, situate the result within prior
+literature, and write motivating prose rarely jeopardized priority. Even when
+two rival mathematicians converged on the same theorem simultaneously---as
+Jacques Hadamard and Charles-Jean de la Vall\'ee Poussin did on the Prime
+Number Theorem in 1896, or Daniel Quillen and Andrei Suslin did on Serre's
+projective module problem in 1976 (Chapter~4)---both parties operated under
+comparable cognitive limits. Neither possessed ten thousand tireless assistants
+running overnight.
+
+In the summer and autumn of 2026, that temporal symmetry broke, exposing
+\term{asymmetric scooping}: the priority disparity that arises when human
+researchers---whose proofs require months of conceptual development and manual
+expository drafting---must share open problem dockets with industrial compute
+clusters capable of deploying thousands of parallel search agents against the
+same targets in days. Alongside it emerged a closely linked institutional
+hazard, \term{benchmark capture}: the repurposing of communal open-problem
+lists, originally curated to guide long-range human understanding, into
+competitive capability scoreboards for commercial artificial intelligence
+laboratories~\cite{Gamburd2026,Tao2026HardFork}.
+
+Early signs of contention appeared in May 2026, when OpenAI announced that a
+generative reasoning model had constructed a counterexample refuting Paul
+Erd\H{o}s's eighty-year-old conjectured asymptotic bound on the planar
+unit-distance problem (1946, asking how many pairs among $n$ points in the plane
+can lie at distance~$1$)~\cite{Gamburd2026}. While combinatorialists welcomed
+the geometric construction itself, historians and mathematicians immediately
+noted breaches in scholarly protocol: as Melanie Matchett Wood observed, the
+announcement omitted citations to closely related human ideas in the prior
+literature; as Rodrigo Ochigame pointed out, essential scientific provenance---%
+human-written prompts, training corpora, failed runs, and computational
+expenditure---remained undisclosed; and as Ursula Martin noted, applying
+industrial compute to finite combinatorial targets concealed the opportunity
+cost that governs scarce human attention.
+
+By September 2026, isolated announcements gave way to an acute clash over
+authorship, credit, and priority across active university research groups. The
+dispute broke into public view on September~7--8, 2026---immediately ahead of
+the smooth-source Navier--Stokes singularity release examined in Chapter~8---%
+when Courant Institute analyst Tristan Buckmaster published a formal statement
+detailing two high-pressure telephone calls from OpenAI executives on
+September~6 regarding proposed publication and credit arrangements, including
+one proposal that would have excluded collaborator Levent Alp\"oge (affiliated
+with rival laboratory Anthropic) from authorship, an account whose
+characterization OpenAI researcher S\'ebastien Bubeck publicly
+disputed~\cite{Gamburd2026,Tao2026AfterMath}.
+
+Three days later, on September~11, 2026, twenty-five Fields Medalists (a roster
+soon growing to twenty-eight signatories) issued a joint public statement titled
+\emph{A Severe Misalignment of AI in Mathematics}, warning that commercial
+laboratories treating open conjectures as proprietary marketing benchmarks
+without delivering humanly intelligible exposition or respecting scholarly
+attribution threatened the intellectual foundations of the
+discipline~\cite{OpenAIBulkRelease2026}. On that very morning, the theoretical
+computer scientist Dor Minzer at the Massachusetts Institute of Technology began
+receiving urgent text messages from colleagues~\cite{Brubaker2026}. Rumors were
+circulating across complexity theory that OpenAI had applied its internal
+reasoning cluster to Subhash Khot's 2002 Unique Games Conjecture (one of the
+premier pieces of \emph{load-bearing
+scaffolding}\metaphorcallback{load-bearing-scaffolding} in computational
+complexity from Chapter~3) and might issue a public press release at any
+moment~\cite{Brubaker2026}.
+
+Minzer had not proved the full Unique Games Conjecture, but he and his doctoral
+students Yumou Fei and Shuo Wang had recently completed a major human
+breakthrough on a decades-old companion bottleneck that had originally
+motivated Khot's program: proving optimal hardness for ``$4$-to-$1$ games''
+with perfect completeness via an intricate algebraic error-correcting
+code~\cite{MinzerFeiWang2026,Brubaker2026}. In complexity theory, Unique Games,
+$2$-to-$1$ games, and $4$-to-$1$ games are constraint-satisfaction puzzles on
+graphs in which assigning a label to one vertex permits $1$, $2$, or $4$
+matching labels on a neighboring vertex; ``perfect completeness'' means every
+constraint can be satisfied simultaneously in valid ``yes'' instances, and
+proving optimal hardness means showing that no efficient algorithm can reliably
+tell a fully satisfiable puzzle from one in which almost no constraints can be
+met. Ordinarily, turning their working notes into a polished ninety-five-page
+monograph with motivating intuition and clean transitions would have occupied
+several quiet months. Confronted with the prospect that two graduate students'
+multi-year thesis milestone might be preempted overnight by an unreviewed
+corporate repository drop, the trio worked around the clock for seventy-two
+hours~\cite{Brubaker2026}.
+
+On September~14, 2026, Minzer, Fei, and Wang uploaded their ninety-five-page
+manuscript to the Electronic Colloquium on Computational Complexity (ECCC)
+beneath a candid front-page disclaimer: ``The current version of the manuscript
+is complete mathematically, but it is not in the shape we wished to share
+in''~\cite{MinzerFeiWang2026,Brubaker2026}. As Minzer explained afterward, from
+Section~6 onward the rushed preprint contained ``literally no connecting
+words''---only an unbroken sequence of formal definitions, lemma statements,
+and austere proofs~\cite{Brubaker2026}. The episode revealed a perverse irony of
+asymmetric scooping: competitive pressure from automated clusters does not
+merely produce opaque machine outputs, but compels human mathematicians to strip
+away exposition as well. Even so, in the altered publishing norms of late 2026,
+colleagues greeted that unvarnished human draft with relief; as Carnegie Mellon
+computer scientist Ryan O'Donnell remarked, ``They solved the problem in the
+old-fashioned way, with their minds, and wrote it with their own
+fingers''~\cite{Brubaker2026}.
+
+Three weeks later, on October~6, 2026, the clash between industrial
+benchmarking and academic governance reached full scale when OpenAI uploaded a
+single bulk GitHub repository containing $722$ machine-generated mathematical
+manuscripts across $372$ topics, claiming $377$ distinct new results across
+combinatorics, number theory, algebraic geometry, and theoretical computer
+science---including a manuscript targeting the Unique Games Conjecture itself, a
+Lean-verified file on $2$-to-$1$ games, a claimed resolution of Erd\H{o}s's
+\$5{,}000 Problem~3 on arithmetic progressions in sets of diverging reciprocal
+sum, and partial claims touching Millennium Prize
+territories~\cite{Brubaker2026,OpenAIBulkRelease2026}. Only roughly half of the
+$722$ manuscripts carried Lean formalizations (several certifying weaker
+statements than their accompanying PDFs claimed), and within twenty-four hours
+OpenAI withdrew $3$ manuscripts and revised $14$
+others~\cite{OpenAIBulkRelease2026}. Because the drop directly targeted Unique
+Games and $2$-to-$1$ games---the stronger relatives of $4$-to-$1$ games---%
+complexity theorists saw immediately how narrowly Minzer, Fei, and Wang had
+protected their human priority, even as the opaque prose of the machine
+manuscripts left their actual scope contested~\cite{Brubaker2026}.
+
+Dubbed in press accounts the ``mathocalypse,'' the October~6 bulk release
+provoked immediate critical pushback across pure
+mathematics~\cite{OpenAIBulkRelease2026}. Complexity theorist Dana Moshkovitz
+described the repository's Unique Games manuscript as ``so horribly written that
+it's impossible to read it without AI help''; probabilist and Fields Medalist
+Hugo Duminil-Copin protested the human cost to young researchers; and a newly
+formed Association for Human Mathematics condemned bulk unreviewed repository
+drops as ``a demonstration of power'' that mathematicians had never asked
+for~\cite{OpenAIBulkRelease2026,Tao2026HardFork}. Across his late-October
+\emph{Observer} interview and November~27, 2026 \emph{Hard Fork} broadcast,
+Terence Tao offered the sharpest structural diagnosis of such uncurated
+releases~\cite{Tao2026HardFork}. Because pure mathematics offers one of the last
+domains where frontier models face objective, un-gameable pass/fail tests,
+commercial AI laboratories increasingly treat famous open conjectures as
+internal training targets; when those training runs emit hundreds of pages of
+unmotivated prose or raw GitHub dumps---replete with non-standard terminology,
+missing literature citations, leaps over hard conceptual steps alongside
+pedantic expansions of trivial algebra, and zero pedagogical framing---Tao
+characterized the resulting unexplained manuscripts bluntly as ``toxic waste'':
+industrial byproducts of benchmark training left on the mathematical community's
+doorstep for volunteer academic ``cleanup crews'' to audit and
+rewrite~\cite{Tao2026HardFork}.
+
+Academic researchers had already begun designing cleaner evaluation protocols to
+counter benchmark capture. Earlier in the year, in February 2026, Mohammed
+Abouzaid and collaborators launched the \emph{First Proof} benchmark, assembling
+ten never-before-published research-level questions whose private proofs were
+held back by active mathematicians prior to release, allowing models to be
+tested on genuine mathematical reasoning free of internet training
+contamination without turning open communal dockets into corporate
+scoreboards~\cite{AbouzaidFirstProof2026}. Viewed through the institutional
+framework of Chapter~4, the broader crisis of September--October 2026 was not
+caused by machines proving theorems; even when individual lemmas inside a bulk
+dump are formally valid, shipping bare answers without teaching undermines the
+three reciprocal obligations of the \emph{social
+compact}\metaphorcallback{social-compact}: upstream restraint, communicative
+accessibility, and scrupulous custodianship of credit.
+
+\section{Genre V: Quarantines, Type-Checked Dockets, and Human-Free Registries}
+
+Nowhere was that volume of automated submissions felt more acutely than in the
+curated problem dockets of Chapter~4. All four historical genres of conjecture
+curation---keynote prospectuses, seminar notebooks, moderated web compendia, and
+computable databases---had been engineered for human bandwidth. A volunteer
+moderator or biennial editorial board could comfortably review a few dozen human
+submissions a year. None could absorb thousands of machine-generated PDFs
+submitted by subscribers pasting open problems into commercial reasoning models.
+Within weeks, mathematical curators responded along two complementary paths:
+fortifying human dockets against unverified automation, and constructing a
+fifth, natively machine-checked genre of conjecture governance.
+
+The most poignant transformation occurred on October~6, 2026---the exact day of
+the $722$-manuscript release---when number theorist Thomas Bloom overhauled
+\texttt{erdosproblems.com}~\cite{Bloom2026}. Launched by Bloom in May 2023 as a
+labor of scholarly affection to index and cross-reference Paul Erd\H{o}s's
+nearly twelve hundred scattered problems (Chapter~2), the website had
+inadvertently become the favorite target list for commercial AI labs and
+amateur prompt-runners~\cite{Bloom2026}. Volunteer forum threads that had once
+hosted collegial human brainstorming were overwhelmed by users pasting raw LLM
+proof transcripts in pursuit of what Bloom called ``an
+\texttt{OPEN->SOLVED} dopamine hit''~\cite{Bloom2026}.
+
+Refusing to let Erd\H{o}s's legacy degenerate into an automated scoreboard,
+Bloom enacted three structural reforms on October~6~\cite{Bloom2026}:
+\begin{enumerate}
+\item \emph{Abolishing Binary Scorekeeping.} Bloom removed aggregate tallies
+and binary \texttt{OPEN}/\texttt{SOLVED} status badges from problem listings,
+observing both that ``rate of solved problems'' metrics misled outsiders and
+that treating an Erd\H{o}s problem as ``closed'' violated Erd\H{o}s's own
+practice, where every answered question immediately generated three deeper
+ones~\cite{Bloom2026}.
+
+\item \emph{Closing Unvetted Claim Intake.} Public comment threads were
+restricted against raw AI-generated PDFs; contributors wishing to report a
+proof were instructed to understand and write out the mathematics in their
+own prose first, or else register a machine-checked Lean formalization on an
+external kernel registry~\cite{Bloom2026}.
+
+\item \emph{Decoupling Exposition from Ownership.} Most strikingly, Bloom
+revised the site's attribution language to strip possessive theorem-ownership
+claims altogether: instead of recording ``X proved that...,'' entries would
+henceforth state ``It is known that... --- an explanation of the proof is
+provided by X,'' rewarding clear human exposition whether X first discovered
+the deduction or excavated it from an earlier source~\cite{Bloom2026}.
+\end{enumerate}
+
+Warning against a grim future reduced to ``a dystopian arcade of
+button-pressing'' in which humans merely type a prompt and toss unread proofs
+into a repository to be read only by other machines, Bloom anchored his reform
+in the epigraph opening this chapter: for Erd\H{o}s, mathematics was a human
+conversation conducted out loud~\cite{Bloom2026}.
+
+Beginning on September~30, 2026---six days before Bloom's overhaul---and updated
+on October~6 and November~2 in the twenty-first edition, Novosibirsk's
+sixty-one-year-old \emph{Kourovka Notebook} (Chapter~4) instituted a parallel
+procedural quarantine~\cite{KhukhroMazurov2026}. Editors Evgeny Khukhro and
+Victor Mazurov introduced an explicit typographical partition across the
+group-theory docket: whenever an AI system proposed a solution or
+counterexample that had not yet been checked and confirmed by human group
+theorists, the problem received a provisional unconfirmed-AI marker and an
+editorial rule stating flatly that \emph{``such a problem should be regarded
+as unsolved''}~\cite{KhukhroMazurov2026}. Specialists were invited to audit
+flagged items---either confirming the argument and promoting it into the
+permanent solved archive, or identifying a flaw and deleting the claim
+outright~\cite{KhukhroMazurov2026}.
+
+Yet human quarantine flags alone could not govern formal proof certificates
+millions of lines long. Alongside fortified human dockets, 2025 and 2026 saw
+the birth of \emph{Genre~V} in the institutional history of conjecture
+collections: \emph{type-checked statement repositories and human-free
+multi-kernel registries}, decoupling upstream specification and syntactic
+verification from downstream journal peer review.
+
+Upstream, Google DeepMind's open-source \texttt{formal-conjectures} repository
+(launched in 2025 and expanded past $5{,}100$ Lean~4 statements built atop
+\texttt{Mathlib} by late 2026) systematically translated problems from Hilbert,
+Clay, \texttt{erdosproblems.com}, Richard Guy's number-theory compendium, Ben
+Green's list, \emph{The Kourovka Notebook}, the Online Encyclopedia of Integer
+Sequences (OEIS), and \textsc{Graffiti}'s \emph{Written on the Wall~II} into
+type-checked target files~\cite{FormalConjectures2026}. Crucially, formalizing
+thousands of open problems \emph{before} any proof existed exposed at scale the
+engineering face of Chapter~8's adequate-representation hazard, which
+formalizers call \term{misformalization}: an unintended semantic discrepancy
+between an informal entry in the \emph{unproven
+ledger}\metaphorcallback{unproven-ledger} and its formal Lean declaration---%
+whether from a dropped hypothesis, a silent numeric conversion (``type
+coercion'') such as truncating subtraction on natural numbers, or Chapter~8's
+dummy $x / 0 = 0$ convention---allowing an automated prover to satisfy the
+literal code while leaving the intended mathematical question
+untouched~\cite{DeDeoDuede2026,FormalConjectures2026}.
+
+To guard against misformalization, \texttt{formal-conjectures} institutionalized
+two Lakatosian safeguards directly in code: first, pairing newly formalized
+definitions with mandatory ``undergraduate-level'' sanity theorems proving that
+known nontrivial examples actually satisfy the definition (preventing vacuously
+empty properties); second, using Lean's built-in \texttt{sorry} placeholder (a
+marker denoting an as-yet-unproved term or unknown value) to wrap open yes-or-no
+questions inside an \texttt{answer(sorry)} construct~\cite{FormalConjectures2026}.
+That syntactic device neatly bridges the Prologue's distinction between
+directional conjectures---where a mathematician commits publicly to a specific
+truth claim---and neutral open problems recorded in an archive without
+presupposing an answer.
+
+Directly downstream from formal statement curation stands the question of public
+certification: if journal referees cannot read a $600{,}000$-line Lean proof
+certificate, where does such a certificate enter the permanent record? In August
+2026, the Lean Focused Research Organization (Lean FRO) and Carnegie Mellon
+University's Institute for Computer-Aided Reasoning in Mathematics (ICARM)---%
+guided by a scientific advisory board including Terence Tao, Jeremy Avigad,
+Bryna Kra, Kim Morrison, Ravi Vakil, and Akshay Venkatesh---opened
+\textsc{Palomar} (\texttt{palomar-registry.org}), a permanent public registry
+of Lean-verified mathematics~\cite{Tao2026Palomar}.
+
+\textsc{Palomar}'s founding charter drew an institutional boundary unmatched in
+scholarly history: \emph{\textsc{Palomar} is a registry, not a journal}. ``No
+person reads an ordinary submission before the outcome, and no person signs it
+off''~\cite{Tao2026Palomar}. Instead of human refereeing, \textsc{Palomar}
+enforces a strict architectural separation between specification and proof.
+Every submission bundles a \texttt{formalization.yaml} metadata manifest with
+a concise ``challenge'' file capped at $1{,}000$ lines of Lean~4 code and
+restricted to importing only whitelisted community libraries---\texttt{Mathlib},
+\texttt{CSlib} (formal computer science), and \texttt{Tau Ceti} (a
+community-roadmapped Lean mathematics library downstream of
+\texttt{Mathlib})~\cite{Tao2026Palomar}. Because arbitrary user-defined axioms
+or exotic custom definitions are barred from the challenge imports, any human
+specialist can inspect the $1{,}000$-line target to verify adequate
+representation, assisted by a non-deterministic LLM semantic-alignment check
+that compares the English abstract against the Lean theorem type strictly as a
+screening aid to flag discrepancies for human reviewers rather than as a binding
+certifier~\cite{Tao2026Palomar}.
+
+The accompanying ``solution'' repository may be arbitrarily large and generated
+by humans, coordinated AI agent fleets, or both, but it must pass Lean's
+\texttt{Comparator} equivalence tool alongside three independent de Bruijn
+proof checkers---Lean's standard C++ kernel and two external Rust checkers,
+\texttt{NanoDa} and \texttt{con-ron}---confirming that the proof establishes a
+theorem type-identical to the challenge file using no \texttt{sorry}
+placeholders and no axioms beyond Lean's three foundational primitives:
+propositional extensionality (that logically equivalent statements are
+interchangeable), quotient soundness (that equivalence-class constructions
+behave consistently), and classical choice (the Axiom of
+Choice)~\cite{Tao2026Palomar}. As advisory board member Kim Morrison bluntly
+reminded early users, acceptance into \textsc{Palomar} is deliberately agnostic
+toward mathematical beauty, importance, or explanatory insight; a registered
+theorem can be syntactically airtight and intellectually
+trivial~\cite{Tao2026Palomar}. Keeping noise and triviality spam at bay
+therefore rests not on human gatekeeping at intake, but on structured namespace
+indexing, submission discipline, and downstream human curation to surface what
+matters. By stripping pure truth-certification out into an automated,
+multi-kernel public notary, \textsc{Palomar} freed traditional mathematics
+journals and human referees to reclaim their proper jurisdiction: judging
+conceptual novelty, structural fertility, and human exposition.
+
+\section{New Charters: Leiden, AGMAI, and the Four-Way Split of Credit}
+
+Rebuilding dockets and registries addressed the mechanics of intake, yet the
+deeper normative questions raised by the 2026 controversies required explicit
+legislation across the profession. For three hundred years since Newton and
+Leibniz, the rules governing mathematical authorship and publication had lived
+chiefly as unwritten gentlemanly and collegiate custom. Between June and
+October 2026, international mathematical bodies wrote that custom down into
+formal charters.
+
+The first constitutional document arrived on June~2, 2026, with the publication
+of the \emph{Leiden Declaration on Artificial Intelligence and
+Mathematics}~\cite{LeidenDeclaration2026}. Originating at a September 2025
+workshop of sixty mathematicians, computer scientists, and historians of
+science at the Lorentz Center in Leiden, drafted by a sixteen-member working
+group convened by Jim Portegies (including Jarod Alper, Michael Barany, Walter
+Dean, Michael Harris, Mateja Jamnik, Bryna Kra, Ursula Martin, and Rodrigo
+Ochigame), endorsed by the International Mathematical Union (IMU), and
+presented at the July 2026 International Congress of Mathematicians in
+Philadelphia, the Leiden Declaration diagnosed five interlocking institutional
+threats posed by uncurated automation: hidden logical or semantic errors buried
+inside complex, unreadable machine outputs; loss of scholarly attribution when
+models synthesize or rework existing human literature without citation;
+concentration of computational infrastructure inside private corporations,
+disadvantaging independent and Global South researchers; promotional
+announcements bypassing peer review; and loss of disciplinary autonomy as
+commercial AI benchmarks steer research agendas toward machine-tractable
+problems~\cite{LeidenDeclaration2026}.
+
+Against those hazards, the Leiden Declaration codified strict \term{authorship
+accountability}: artificial intelligence systems cannot hold scholarly
+authorship or bear ethical responsibility; named human authors must stand behind
+every published claim, verify its correctness and literature citations, and
+disclose the models, prompts, and computational resources
+employed~\cite{LeidenDeclaration2026}. Even sympathetic non-signers sharpened
+the same underlying concern: explaining on July~26, 2026, why he had declined to
+sign the text despite having attended the September 2025 Leiden workshop,
+William Timothy Gowers remarked that he saw no practical way to halt autonomous
+proof generation, feared a state in which ``there is no corresponding community
+of human experts,'' and urged the profession to shift academic prestige
+decisively toward researchers who curate, synthesize, and explain
+machine-generated results~\cite{Gamburd2026}.
+
+Where the Leiden Declaration addressed the responsibilities of individual
+mathematicians and journals, a second body addressed commercial AI laboratories
+directly. In late September 2026, nine independent mathematicians---initially
+approached by OpenAI about establishing an external advisory board, and choosing
+instead to form an independent body hosted at the Institute for Advanced Study
+in Princeton---founded the \emph{Advisory Group on Mathematics and Artificial
+Intelligence} (AGMAI), informed by more than six hundred survey responses from
+the global research community~\cite{AGMAI2026}. Issuing its \emph{General
+Guidelines} on September~29, 2026---followed in October by pointed responses to
+OpenAI's $722$-manuscript release---AGMAI drew a clean two-pathway rule in
+Section~2 of its framework (designated Pathways~2A and~2B) for any laboratory
+releasing AI-generated mathematics~\cite{AGMAI2026}:
+
+\begin{itemize}
+\item \emph{Pathway 2A (Scholarly Articles).} If laboratory researchers wish
+to claim a mathematical advance as a scholarly paper, they must obey standard
+disciplinary norms: write a clear, humanly surveyable exposition, cite prior
+literature scrupulously, and submit to independent peer review rather than
+governing through press releases or privately designated
+endorsers~\cite{AGMAI2026}.
+
+\item \emph{Pathway 2B (Unfinished Raw Outputs).} If a laboratory releases
+raw or partially digested machine outputs that its staff do not intend to
+develop into full scholarly articles, AGMAI stipulated six obligations: (1) a
+good-faith literature search to credit human precursors; (2) deposit on an
+independent, versioned scholarly repository not controlled by the lab; (3)
+full process transparency disclosing model versions, prompts, intermediate
+reasoning traces (``chains of thought''), number of failed attempts, compute
+consumed, and monetary cost; (4) accompanying formalization in a proof assistant
+meeting community specification standards wherever feasible; (5) disclosure of
+how target problems were selected and how many open conjectures were attempted
+in total; and (6) financial support---administered not by the AI company itself,
+but by independent non-profit mathematical institutions---funding academic
+workshops and working groups dedicated to human \emph{post-proof
+excavation}\metaphorcallback{post-proof-excavation}~\cite{AGMAI2026}.
+\end{itemize}
+
+Of course, an academic advisory panel holds no statutory authority to compel
+multi-billion-dollar corporations to disclose proprietary prompts or fund
+external workshops. AGMAI's real enforcement leverage rests on the institutional
+currencies pure mathematics still controls: scholarly legitimacy, journal
+refereeing standards, academic hiring and collaboration pipelines, and the
+collective verdict of leading specialists on whether a laboratory's claims enter
+the mathematical record or remain unverified publicity.
+
+Taken together, the reforms at \texttt{erdosproblems.com}, \emph{Kourovka},
+\textsc{Palomar}, Leiden, and AGMAI have quietly retired the classical two-person
+credit ledger of pure mathematics. For centuries, Mertonian eponymy recognized
+essentially two seats of honor in the life of a problem: the Conjecture Poser
+who framed the question (Fermat, Riemann, Poincar\'e, Erd\H{o}s) and the Theorem
+Prover who supplied the surveyable deduction (Wiles, Hadamard, Perelman,
+Szemer\'edi). When deduction, formal verification, and conceptual explanation
+separate across humans and machines, credit reorganizes around what we may call
+the \term{Four-Way Split Model} of mathematical attribution:
+
+\begin{enumerate}
+\item \emph{The Conjecture Poser}, who identifies a structurally fertile
+boundary question or cross-domain blueprint in the \emph{unproven
+ledger}\metaphorcallback{unproven-ledger};
+\item \emph{The Search Architect and Compute Provider}, whose model design,
+heuristic steering, and computational search uncover a raw deductive path;
+\item \emph{The Formalizer}, who crafts an accurate, non-vacuous type
+specification and certifies a gap-free proof certificate through independent
+kernels; and
+\item \emph{The Human Excavator and Expositor}, who unbundles and analyzes an
+opaque derivation, isolates its two or three governing ideas, repairs its
+conceptual definitions, and integrates \emph{why} the theorem holds into the
+shared repertoire of human mathematical thought~\cite{Sanderson2026,Bloom2026}.
+\end{enumerate}
+
+As computer scientist Daniel Spielman remarked during the September 2026
+debates, ``It's hard for me to consider something solved if no person has
+understood it''~\cite{Gamburd2026}. Every institutional invention of 2026---%
+from Bloom stripping \texttt{SOLVED} badges off Erd\H{o}s's docket and
+\textsc{Palomar} declaring itself a registry rather than a journal, to AGMAI
+taxing raw proof dumps to fund human comprehension workshops---points back to
+that single insight. Mechanizing deductive search did not render the human
+craft of mathematics obsolete; by making raw deduction cheap to manufacture, it
+stripped away the illusion that mathematics was ever merely a pile of certified
+deductions. What remains irreducible, upstream and downstream alike, is the
+subject of our Epilogue.

@@ -1,0 +1,223 @@
+% =============================================================================
+% ch10_epilogue.tex -- Epilogue: The Upstream Craft
+% Back Matter -- Closing Synthesis
+% Target length: ~2,000 words | Pure 7-bit ASCII
+% =============================================================================
+
+\chapter*{Epilogue: The Upstream Craft}
+\addcontentsline{toc}{chapter}{Epilogue: The Upstream Craft}
+\markboth{Epilogue}{The Upstream Craft}
+
+\epigraph{\itshape ``The product of mathematics is clarity and understanding.
+Not theorems, by themselves.''}{---William P. Thurston (2010)}
+
+\section*{The Unenterable Deed}
+
+Suppose a scholar or a municipality acquires an unassailable legal deed to a
+vast stone building. Every signature and boundary survey on the title has been
+checked by three independent clerks; no rival claimant can contest ownership in
+any court. Yet the deed is recorded in an austere machine cipher, every doorway
+of the structure is sealed shut, and no living person can walk its corridors,
+inspect how its vaults carry the upper stories, or adapt its plan to erect a
+neighboring hall. Possessing an unassailable deed to an unenterable building
+confers legal title, not architectural knowledge.
+
+We began this book in the Prologue with Yehuda Rav's imaginary decision oracle
+\textsc{Pythiagora}, a machine capable of answering ``true'' or ``false'' to any
+formally stated mathematical conjecture while withholding all trace of
+argument~\cite{Rav1999}. Rav proposed that fiction in 1999 to show why the
+substance of mathematics resides inside proofs rather than inside isolated
+truth values. A quarter of a century later, interactive theorem provers paired
+with parallel search agents brought a structural cousin of Rav's oracle into
+working existence~\cite{Tao2026AfterMath,Tao2026Palomar}. Modern proof
+manufacturing does not return a bare binary bit; it deposits a gap-free proof
+certificate verified down to foundational axioms by independent formal kernels.
+Yet when such a certificate spans hundreds of thousands or tens of millions of
+lines of machine-generated syntax, it confronts the discipline with the exact
+condition of the sealed building: certainty of title detached from human entry.
+
+For more than two millennia, the scarcity of deductive verification hid that
+distinction from view. From Euclid's Alexandria through late-twentieth-century
+seminar rooms, assembling a valid chain of logical inferences by hand was
+arduous enough that finite minds could rarely certify a deep theorem without
+compressing complexity along the way. To keep track of an intricate argument
+without losing one's footing, a mathematician had to isolate natural
+definitions, factor out modular lemmas, and recognize cross-domain analogies.
+Human comprehension was the practical price of admission to formal validity, so
+philosophers and textbook authors could treat the deductivist ledger of proved
+theorems as though it captured the whole of mathematical knowledge~\cite{Lakatos1963,Thurston1994}.
+
+Between 2022 and 2026, formal kernels and automated search separated those two
+goods~\cite{Avigad2024,Gamburd2026}. Once deductive validity can in significant
+part be manufactured ahead of human reading, the question that opened our
+inquiry returns in inverted form. When proof search is partially automated, what
+becomes the primary craft of the human mathematician?
+
+\section*{Scarcity Inverted: From Answers to Questions}
+
+Every technological shift in scholarship alters which intellectual resource is
+scarce and which is abundant. Throughout the nineteenth and twentieth centuries,
+verified answers were scarce relative to plausible questions. A single two-line
+assertion in a private letter, a caf\'e notebook, or an International Congress
+keynote could absorb thousands of researcher-years of deductive effort before
+yielding a proof or a counterexample. After 2026, raw deductive derivations---%
+and combinatorially generated candidate assertions---are increasingly abundant.
+Left running over a weekend, an automated system hooked to a formal library can
+emit thousands of valid lemmas and syntactically novel inequalities without
+fatigue.
+
+Yet as William Thurston observed in 1994, measuring mathematical progress in
+units of standard theorems deduced commits the same category mistake as equating
+number theory with a computer printout of the first ten thousand prime
+numbers~\cite{Thurston1994,Thurston2010MO}. In the vocabulary of Chapter~4, an
+unfiltered accumulation of machine-certified tautologies is merely the deductive
+counterpart of a \emph{hazard of conjectures}. Without a criterion of
+significance, valid derivations multiply syntactic volume while leaving
+comprehension unchanged---precisely as Siemion Fajtlowicz recognized in the
+1980s when \textsc{Graffiti}'s raw enumeration of $7{,}500$ database-consistent
+graph conjectures remained unusable until the Dalmatian heuristic pruned every
+candidate that failed to say something strictly sharper on a concrete
+example~\cite{LarsonVanCleemput2016}.
+
+When raw deduction grows cheap to manufacture, scarcity migrates upstream to the
+judgment that selects, frames, and connects worthwhile questions~\cite{Kontorovich2025}.
+Across the historical episodes of this monograph, that upstream craft has never
+been reducible to listing grammatically well-formed formulas and polling an
+oracle for their truth values.
+
+First, choosing \emph{how} to state an unproven proposition governs what
+evidence can be gathered and what theories can be built before a proof exists.
+As George P\'olya and Barry Mazur showed in Chapter~1, logical equivalence does
+not preserve heuristic plausibility~\cite{Polya1954,Mazur2012}. To a formal
+kernel, the Riemann Hypothesis and its contrapositive---or Helge von Koch's
+equivalent bound on how tightly prime counts track the logarithmic integral---%
+are interchangeable propositions; to a working mathematician, each equivalent
+phrasing opens a distinct line of empirical testing and carries its own
+vulnerability to small-number illusion.
+
+Second, extracting a sharp conjecture from data requires isolating the exact
+invariant responsible for a phenomenon. When Marc Lackenby, Andr\'as Juh\'asz,
+and Geordie Williamson used neural saliency maps in Chapter~1 to study
+hyperbolic knots and Kazhdan--Lusztig polynomials, a high-accuracy predictive
+network was not yet mathematics; mathematics began when human judgment distilled
+seventeen geometric measurements of hyperbolic knots into a single explanatory
+invariant---natural slope---and refined the resulting bound against boundary
+counterexamples~\cite{Davies2021}.
+
+Third, upstream judgment distinguishes an isolated curiosity from a proposition
+capable of organizing a field. As Lothar Collatz's $3n+1$ problem illustrated in
+Chapter~3, elementary simplicity of statement and extreme deductive difficulty
+do not by themselves make a conjecture fertile~\cite{Lagarias2010}. Enduring
+entries in the \emph{unproven ledger}\metaphorcallback{unproven-ledger} earn
+generational labor either by serving as \emph{load-bearing
+scaffolding}\metaphorcallback{load-bearing-scaffolding} for conditional theorem
+networks, by building general-purpose algebraic and analytic tools through
+productive failure, or by projecting an \emph{architectural
+blueprint}\metaphorcallback{architectural-blueprint} across two distant domains
+whose shared foundation has not yet been constructed~\cite{Gowers2000,Kontorovich2025}.
+No syntactic filter inside a proof checker can tell an isolated puzzle apart
+from a Weil or Langlands charter; recognizing when two seemingly unrelated
+provinces of thought obey the same hidden architecture remains an act of
+comparative mathematical imagination~\cite{Kontorovich2025}. Yet the rapid rise
+of iterative program searchers discovering extremal constructions, numerical
+search programs proposing continued-fraction identities, and formal refactoring
+tools extracting recurring proof-step patterns into reusable helper lemmas
+forces one deeper test: how far can syntactic library compression carry
+automated concept formation?
+
+\section*{Conceptual Rooms and Re-Invention}
+
+Syntactic refactoring can compress derivations within a fixed formal language,
+yet a helper lemma extracted by shortening proof trees remains confined to the
+local domain vocabulary and ambient mathematical category imported for the
+problem. Deeper than selecting or compressing statements inside an established
+vocabulary is judging whether that vocabulary itself is sound. In the
+deductivist style analyzed by Imre Lakatos, definitions and ambient categories
+appear fixed prior to inquiry~\cite{Lakatos1963}. Working inside an interactive
+theorem prover reinforces that appearance: a formal kernel---and any compression
+algorithm operating over its tactic trees---operates faithfully inside the type
+definitions specified in its import header, without ever asking whether those
+definitions frame mathematical structure along its true
+seams~\cite{DeDeoDuede2026}.
+
+Yet as our study of extinction and reframing in Part~III demonstrated, some of
+the sharpest advances in mathematics occur when an undecidable conjecture
+exposes a defective ambient setting while leaving the underlying foundational
+axioms untouched. When Saharon Shelah proved in 1974 that J.~H.~C. Whitehead's
+group-extension question is independent of standard Zermelo--Fraenkel set theory
+with Choice ($\mathsf{ZFC}$), Dustin Clausen and Peter Scholze---followed by
+Jeffrey Bergfalk, Chris Lambie-Hanson, and Jan \v{S}aroch---showed that once
+bare point-sets were replaced by condensed objects probed by continuous test
+spaces, Whitehead's condensed extension question resolved affirmatively within
+ordinary $\mathsf{ZFC}$ (even though restricting to smaller ``light'' condensed
+abelian groups restores $\mathsf{ZFC}$-independence)~\cite{ClausenScholze2020,Bergfalk2026}.
+The barrier was never axiomatic inexpressibility inside $\mathsf{ZFC}$, but the
+absence of any local syntactic objective telling a formal search program to
+abandon the discrete category and redesign the room in which the question was
+asked---a classic Lakatosian judgment of natural mathematical setting rather
+than a mere change of subject.
+
+What holds upstream before specification holds equally downstream during
+\emph{post-proof excavation}\metaphorcallback{post-proof-excavation}. At first
+glance, excavating a machine-generated proof certificate might sound like
+secondary editorial tidy-up---translating dense formal tactics into smoother
+classroom prose after the real creative work has ended. Philosophical inspection
+reveals the opposite: post-proof excavation exercises the exact same conceptual
+judgment as conjecture formation.
+
+More than a century ago, in \emph{The Value of Science} (1905), Henri Poincar\'e
+asked why a student can verify every syllogism of a long demonstration one line
+at a time and still feel that nothing has been understood~\cite{Poincare1905,Gamburd2026}.
+A reader who checks only local transitions resembles a bystander watching a
+chess game who confirms that every knight and bishop moves legally according to
+the rules while remaining blind to the player's plan~\cite{Poincare1905}. To
+\emph{understand} a proof, Poincar\'e argued, is to perceive the unifying thread
+that orders its parts into a coherent whole---reaching the point where, as Grant
+Sanderson phrased the expositor's standard in 2026, a reader sees how a mind
+could naturally have discovered the argument for itself~\cite{Poincare1905,Sanderson2026}.
+
+In Jeremy Avigad's practical terms from Chapter~8, that comprehension consists
+in knowing which intermediate construction carries the deductive load, what
+generalizes when hypotheses are relaxed, and where the method breaks~\cite{Avigad2024}.
+Notice what happens the moment a human excavator extracts such an organizing
+idea from an opaque machine derivation---as occurred when researchers distilled
+and generalized the core lemma behind Erd\H{o}s Problem~$1196$ in the spring of
+2026~\cite{Sanderson2026,Gamburd2026}. Isolating the hidden invariant that made
+a mysterious proof work immediately prompts a new question: \emph{What other
+structures admit this invariant?} Downstream excavation feeds directly back into
+upstream conjecturing.
+
+That feedback loop explains why the 2026 charters, type-checked registries, and
+attribution reforms examined in Chapter~9 were not defensive guild reactions,
+but structural repairs preserving the \emph{social
+compact}\metaphorcallback{social-compact} on which mathematical knowledge
+depends~\cite{Granville2023}. A theorem registered solely as an unread file
+inside a verification server closes a line item without enlarging what anyone
+knows how to think; only when human excavation translates that certificate into
+shared concepts does a proved conjecture become shared mathematical knowledge.
+
+\section*{The Sheaf Remains Open}
+
+Across the full arc of this book---from hand-tallied prime tables and
+cross-domain blueprints, through conditional scaffolding and strained peer
+audits, to scale counterexamples, reframed theorems on convex polyhedra,
+categorical resolutions, and machine-checked certificates awaiting human
+exposition---official treatises have always displayed pure mathematics as a
+closed archive of definitions, axioms, and proved theorems. Yet daily inquiry
+was organized at every stage by the second record introduced in the Prologue:
+the \emph{unproven ledger}\metaphorcallback{unproven-ledger}, gathering local
+hunches, boundary tests, and cross-domain analogies into a \emph{sheaf of
+conjectures}---a geometric structure for patching local observations together
+toward a global synthesis~\cite{Mazur1997}.
+
+Partial automation of deductive search leaves that sheaf open. By clearing
+routine technical derivatives and verifying intricate case splits faster than
+unassisted hand calculation could manage, formal provers carry researchers more
+rapidly to the frontier where definitions themselves remain unsettled, where
+plausible heuristics silently conflict, and where no established concept yet
+glues neighboring domains together. Axioms record where deduction begins, and
+formal kernels certify where a chain of inference has validly arrived. Between
+those two fixed markers lies the craft of judging which questions merit asking
+and rendering what is proved intelligible. As long as mathematics seeks
+understanding rather than a mere catalogue of verified tautologies, the
+conjecture will remain its primary instrument of judgment.

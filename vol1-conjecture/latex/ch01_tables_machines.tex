@@ -1,0 +1,683 @@
+% =============================================================================
+% ch01_tables_machines.tex -- Chapter 1: Tables, Machines, and Plausible Reasoning
+% Part I: Genesis -- How Conjectures Begin
+% Target length: ~4,600 words | Pure 7-bit ASCII
+% =============================================================================
+
+\chapter{Tables, Machines, and Plausible Reasoning}
+\label{ch:tables-machines}
+
+\epigraph{\itshape ``Mathematics is regarded as a demonstrative science. Yet this
+is only one of its aspects. Finished mathematics presented in a finished form
+appears as purely demonstrative, consisting of proofs only. Yet mathematics in
+the making resembles any other human knowledge in the making.''}{---George P\'olya,
+\emph{Mathematics and Plausible Reasoning} (1954)}
+
+\section{The Clerical Eye: Prime Tables and Hidden Calculation}
+
+Entries do not arrive in the \emph{unproven ledger}\metaphorcallback{unproven-ledger}
+bearing certificates of deductive necessity. Many of the most durable
+propositions in modern mathematics began instead as clerical observations:
+patterns noticed by someone auditing columns of numbers long before any
+conceptual apparatus existed to explain why those columns behaved as they did.
+In this empirical mode of genesis, calculation precedes theory. The
+mathematician acts first as an archivist and bookkeeper of finite cases, and
+only afterward as a logician seeking a universal demonstration.
+
+On Christmas Eve of 1849, Carl Friedrich Gauss described this practice in a
+four-page letter to his former student, the astronomer Johann Franz
+Encke~\cite{Tschinkel2006}. Encke had written with remarks on the frequency of
+\term{prime numbers}---integers greater than~$1$ divisible only by~$1$ and
+themselves---and Gauss replied by recalling a boyhood project begun nearly
+sixty years earlier. In 1791, at age fourteen, Gauss had received Johann Carl
+Schulze's collection of logarithm tables as a gift from the Duke of Brunswick;
+a year or two later, after acquiring Johann Heinrich Lambert's supplements
+listing primes, he set out to tally how rapidly prime numbers thin out among
+the positive integers~\cite{Tschinkel2006}.
+
+Viewed locally, primes appear erratic: twin pairs such as~$29$ and~$31$ sit
+beside stretches of composite numbers of arbitrary length, and no simple
+algebraic formula outputs the $n$-th prime. Lacking a deductive foothold, Gauss
+counted primes by hand inside successive ``chiliads''---blocks of one thousand
+consecutive integers---and recorded the totals on blank pages bound into his
+tables~\cite{Tschinkel2006}. As larger printed tables appeared, including Georg
+von Vega's compilation in 1796 and Ladislaus Chernac's \emph{Cribrum
+Arithmeticum} in 1811, Gauss returned to the ledger whenever he had an idle
+quarter of an hour, eventually extending the audit to three million with
+assistance from his student Benjamin Goldschmidt~\cite{Tschinkel2006}.
+
+Manual accounting at that scale was not free of clerical error. Between
+$1{,}910{,}000$ and $1{,}920{,}000$, for example, Gauss recorded $697$ primes
+where the exact count is $696$, and across the twentieth hundred-thousand he
+tallied $6{,}902$ primes rather than $6{,}904$~\cite{Tschinkel2006}. Yet those
+minor discrepancies did not obscure the large-scale regularity emerging from
+his columns. Gauss observed that despite persistent local fluctuations, the
+\term{asymptotic density} of primes---the average proportion of integers near a
+large bound~$x$ that are prime---decreases in inverse proportion to the natural
+logarithm $\ln x$. Writing $\pi(x)$ for the number of primes less than or equal
+to~$x$, Gauss proposed that $\pi(x)$ is closely approximated by the
+\term{logarithmic integral}
+\[
+\operatorname{Li}(x) = \int_{2}^{x} \frac{dt}{\ln t},
+\]
+a continuous sum accumulating density $1/\ln t$ across the interval from~$2$
+to~$x$~\cite{Mazur2012,Tschinkel2006}. Gauss possessed no proof that the ratio
+$\pi(x)/\operatorname{Li}(x)$ approaches~$1$ as $x$ grows without bound---a
+proposition that entered the literature as the Prime Number Theorem and waited
+until 1896 for independent proofs by Jacques Hadamard and Charles-Jean de la
+Vall\'ee Poussin~\cite{Krantz2011}. What Gauss possessed in 1793 was an
+empirical regularity sturdy enough to survive expansion from ten thousand
+entries to three million.
+
+Readers of Gauss's private letter to Encke could inspect the numerical columns
+behind his conjecture only because the text was personal correspondence.
+Published memoirs in nineteenth-century mathematics obeyed a stricter decorum:
+in keeping with Gauss's own maxim that an architect does not leave timber
+scaffolding standing once a building is finished, authors routinely stripped
+away heuristic scratch work before going to press. Historical caution therefore
+requires recognizing that an apparent act of pure theoretical prophecy may
+conceal an extensive empirical calculation omitted from print.
+
+No episode illustrates that concealment more sharply than Bernhard Riemann's
+November 1859 report to the Berlin Academy of Sciences, \emph{Ueber die Anzahl
+der Primzahlen unter einer gegebenen Gr\"osse} (``On the Number of Primes Less
+Than a Given Magnitude'')~\cite{Riemann1859,Siegel1932}. Appointed to succeed
+Peter Gustav Lejeune Dirichlet at G\"ottingen earlier that year and newly
+elected as a corresponding member of the Academy, Riemann submitted a six-page
+handwritten manuscript---nine pages in print---that remained the only paper he
+ever published on number theory~\cite{Riemann1859,Siegel1932}. Where Gauss had
+studied the prime-counting staircase $\pi(x)$ empirically through chiliads of
+integers, Riemann recast the discrete distribution of primes as a problem in
+complex analysis.
+
+Riemann's starting point was the series studied a century earlier by Leonhard
+Euler,
+\[
+\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^{s}}
+= \prod_{p} \left(1 - p^{-s}\right)^{-1},
+\]
+whose equality with an infinite product over all primes~$p$ encodes unique
+prime factorization. Written as an infinite sum, Euler's formula converges only
+when the real part of the complex variable~$s$ exceeds~$1$. Riemann overcame
+that restriction by applying \term{analytic continuation}: a principle of
+complex function theory whereby a function initially defined on a restricted
+region of the complex plane can be extended uniquely to a much wider domain
+while preserving its local complex differentiability. Extending $\zeta(s)$
+across the entire complex plane---apart from a single pole (an isolated blow-up
+point) at $s = 1$---Riemann established a symmetric functional equation
+relating $\zeta(s)$ to $\zeta(1-s)$ and derived an exact explicit formula
+expressing a weighted prime-counting step function as the smooth logarithmic
+integral $\operatorname{Li}(x)$ minus an infinite sum of oscillatory correction
+terms indexed by the complex zeros~$\rho$ of $\zeta(s)$~\cite{Riemann1859}.
+
+Apart from straightforward ``trivial'' zeros at the negative even integers
+$-2, -4, -6, \dots$, all remaining zeros of $\zeta(s)$ lie inside the critical
+strip $0 \le \operatorname{Re}(s) \le 1$, arranged symmetrically about both the
+real axis and the vertical critical line $\operatorname{Re}(s) = 1/2$. Rotating
+coordinates so that the critical line became the real axis of a modified
+function $\xi(t)$, Riemann stated an estimate for the number of roots in
+$0 < t < T$ and remarked in passing that it was ``very probable'' that all such
+roots are real---equivalently, that every nontrivial zero of $\zeta(s)$ has
+real part equal to $1/2$~\cite{Riemann1859}. He immediately declined to pursue
+the point:
+\begin{quote}
+A rigorous proof of this would certainly be desirable; I have however for the
+time being, after some fleeting futile attempts, provisionally put aside the
+search for this, as it appeared dispensable for the immediate objective of my
+investigation~\cite{Riemann1859}.
+\end{quote}
+
+For more than seventy years after Riemann's death at age thirty-nine in 1866,
+that single paragraph shaped the mythology of modern mathematics. Because the
+printed paper contained no numerical examples of complex zeros and moved with
+compressed assurance from contour integrals (integrals along paths in the
+complex plane) to prime counts, generations of mathematicians---including Felix
+Klein---celebrated the Riemann Hypothesis as a monument of pure conceptual
+intuition, divined from global symmetry principles without recourse to
+calculation~\cite{Siegel1932}.
+
+In 1932, the number theorist Carl Ludwig Siegel dismantled that legend in the
+archives of the G\"ottingen University Library~\cite{Siegel1932}. Following up
+a passing remark in an 1859 letter from Riemann to Karl Weierstrass (published
+by Heinrich Weber in 1876) mentioning an unprinted expansion of the zeta
+function, Siegel examined folder \texttt{Cod.\ Ms.\ B.\ Riemann 3}, catalogued
+under the label \emph{Primzahlen}~\cite{Siegel1932}. Inside lay disordered,
+fragmentary working sheets---pages with disconnected equations, omitted
+remainder bounds, and letter drafts surrounded by dense columns of manual
+arithmetic.
+
+Deciphering and reconstructing those fragments in \emph{\"Uber Riemanns
+Nachla\ss{} zur analytischen Zahlentheorie} (``On Riemann's Unpublished Estate
+in Analytic Number Theory''), Siegel uncovered two major analytical results
+that seventy years of subsequent research had not yet caught up
+with~\cite{Siegel1932}. First, Riemann had derived a saddle-point asymptotic
+expansion---an approximation isolating where an oscillating integral
+concentrates its main contribution---for evaluating $\zeta(1/2 + it)$ rapidly
+along the critical line. Now known as the Riemann--Siegel formula, its leading
+term had been independently rediscovered by G.~H. Hardy and J.~E. Littlewood
+only in 1920, and its higher-order correction terms remained unknown until
+Siegel published them~\cite{Siegel1932}. Second, Riemann's working sheets
+contained a previously unknown integral representation of $\zeta(s)$ that no
+subsequent analyst had rediscovered~\cite{Siegel1932}.
+
+Just as startling historically---overturning Klein's legend of pure
+prophecy---Riemann had put his unpublished formula to direct numerical work,
+computing the lowest nontrivial zeros of $\zeta(s)$ by hand before ever
+submitting his 1859 report. For the imaginary part of the first zero above the
+real axis, modern computation gives $14.134725\dots$; Riemann's handwritten
+sheets recorded $14.1386$, accurate to within three parts in ten
+thousand~\cite{Siegel1932}. He had likewise approximated higher zeros, such as
+$25.31$ for the third zero ($25.0108\dots$), and checked those critical-line
+sign changes against his analytic estimate for the total number of zeros in the
+critical strip up to that height to confirm that no early off-line zeros were
+missing~\cite{Siegel1932}. Siegel concluded pointedly that the legend that
+Riemann discovered his theorems through ``highly general'' ideas without formal
+analytic calculation could no longer stand~\cite{Siegel1932}. The Riemann
+Hypothesis was neither a raw table extrapolation nor an ungrounded
+philosophical guess; it was a structural symmetry claim privately stress-tested
+against hidden hand computation.
+
+\section{The Calculus of Plausibility}
+
+Whether compiled by candlelight up to three million or scratched onto Riemann's
+working sheets to verify early zeros of $\zeta(s)$, any empirical calculation
+inspects only a finite initial segment of an infinite domain. In relation to
+all positive integers, three million is no closer to infinity than three. Why
+should finite agreement carry epistemic standing in a discipline that rejects
+inductive generalization as a valid rule of inference? And how does a working
+mathematician separate a conjecture worth decades of effort from an accidental
+numerical pattern?
+
+In 1954, the analyst George P\'olya addressed this question systematically in
+his two-volume treatise \emph{Mathematics and Plausible Reasoning}~\cite{Polya1954}.
+P\'olya argued that mathematics relies on two distinct modes of thought.
+Demonstrative reasoning belongs to the finished monograph: it is impersonal,
+deductively airtight, and incapable of introducing uncertainty once its axioms
+are granted. \term{Plausible reasoning}, by contrast, governs mathematics in
+the making: it is provisional, context-dependent, and directional, supplying
+the reasoned grounds on which mathematicians decide which unproven assertions
+deserve serious investigation~\cite{Polya1954,Mazur2012}.
+
+P\'olya modeled the elementary step of plausible reasoning as an inversion of
+deductive implication. Suppose a mathematician formulates a conjecture~$A$ and
+deduces by strict logic that $A$ implies a concrete, checkable consequence~$B$.
+If direct calculation shows that $B$ is false, classical modus tollens settles
+the matter permanently: $A$ is refuted. If calculation confirms that $B$ is
+true, formal logic permits no deduction whatever regarding~$A$; affirming the
+consequent is a textbook fallacy. Yet in working inquiry, P\'olya observed,
+verifying~$B$ legitimately increases rational confidence in~$A$, and increases
+it most sharply when $B$ would have seemed unexpected apart from assuming~$A$,
+or when $B$ belongs to a domain qualitatively distinct from prior
+tests~\cite{Polya1954}.
+
+In a 2012 lecture titled \emph{Is It Plausible?}, Barry Mazur extended P\'olya's
+analysis by distinguishing two directions in which this \term{reasoning from
+consequence} operates~\cite{Mazur2012}. In its \emph{top-down} form, a
+researcher already holds an explicit conjecture~$A$ and tests a sequence of
+verifiable consequences $B_{1}, B_{2}, \dots$ deduced from it. Consider an open
+conjecture of Leonhard Euler discussed by both P\'olya and Mazur: every integer
+of the form $8n + 3$ (for $n \ge 1$) can be written as the sum of a square and
+twice a prime, $8n + 3 = a^{2} + 2p$~\cite{Mazur2012}. Testing small values
+top-down yields immediate corroborations:
+\begin{gather*}
+11 = 1^{2} + 2 \cdot 5, \qquad
+19 = 3^{2} + 2 \cdot 5, \qquad
+27 = 1^{2} + 2 \cdot 13, \\
+35 = 1^{2} + 2 \cdot 17 = 3^{2} + 2 \cdot 13 = 5^{2} + 2 \cdot 5.
+\end{gather*}
+Each verified equation removes a potential falsifier and modestly strengthens
+confidence that no elementary parity or congruence obstruction blocks the claim.
+Even proved structural consequences, however, remain fallible guides:
+confirming a simplified continuous version of a discrete claim can sustain
+confidence for decades while concealing discrete obstructions that only emerge
+at larger scale (a hazard we will examine in Chapter~6).
+
+Euler's own interest in $8n + 3 = a^{2} + 2p$, moreover, arose through what
+Mazur calls \emph{bottom-up} reasoning from consequence~\cite{Mazur2012}. Euler
+wished to prove a statement~$B$ earlier asserted by Pierre de Fermat: every
+positive integer is a sum of three triangular numbers $x(x+1)/2$. Unable to
+prove~$B$ directly from accepted axioms, Euler noticed that if he assumed the
+stronger auxiliary hypothesis~$A$ ($8n + 3 = a^{2} + 2p$), Fermat's triangular
+number claim followed cleanly. Here plausibility travels backward across an
+implication: because Euler already had independent grounds to believe~$B$,
+discovering that $A$ organized a proof of~$B$ lent credibility to~$A$ as a
+candidate truth---even though Gauss subsequently proved the triangular-number
+theorem unconditionally in 1796 while Euler's hypothesis~$A$ remains unproven
+more than two centuries later~\cite{Mazur2012}.
+
+Mazur underscored a further philosophical subtlety that separates the
+\emph{unproven ledger}\metaphorcallback{unproven-ledger} from the closed ledger
+of proved theorems: logical equivalence does not preserve heuristic
+evidence~\cite{Mazur2012}. In the philosophy of science, Carl Gustav Hempel
+famously observed that the universal law ``All ravens are black'' is logically
+equivalent to its contrapositive, ``All non-black objects are non-ravens.''
+Deductively, the two sentences have identical content; epistemically, sighting
+a black raven supports the hypothesis in ordinary inquiry whereas sighting a
+white shoe provides negligible confirmation.
+
+Pure mathematics exhibits the exact same asymmetry~\cite{Mazur2012}. Consider
+the Riemann Hypothesis just introduced in the opening section of this chapter:
+every nontrivial zero of $\zeta(s)$ has real part equal to $1/2$. Its
+contrapositive asserts that every complex number~$s$ outside the critical line
+(and distinct from the trivial negative even integers) satisfies
+$\zeta(s) \neq 0$. Evaluating $\zeta(3 + 7i)$ and confirming that it is nonzero
+instantiates the contrapositive---indeed, because $\operatorname{Re}(3 + 7i) =
+3 > 1$, Euler's prime product already guarantees $\zeta(s) \neq 0$ there---so
+no number theorist regards such a check as meaningful evidence, whereas
+verifying that the first several billion nontrivial zeros lie exactly on
+$\operatorname{Re}(s) = 1/2$ commands serious attention. Moreover, a 1901
+theorem of Helge von Koch proves that the Riemann Hypothesis is logically
+equivalent to the prime-counting error bound
+$|\operatorname{Li}(x) - \pi(x)| = O(\sqrt{x}\ln x)$---meaning the discrepancy
+grows no faster than a constant multiple of $\sqrt{x}\ln x$, a condition
+likewise equivalent to $O(x^{1/2 + \varepsilon})$ for every $\varepsilon > 0$%
+~\cite{Mazur2012}. Comparing $\pi(10^{n})$ against $\operatorname{Li}(10^{n})$
+tests the very same logical proposition through an entirely different empirical
+register. Inside a formal proof kernel, logically equivalent propositions are
+interchangeable; prior to proof, each formulation carries its own network of
+prior expectations and its own vulnerability to illusion. Testing consequences
+one case at a time, however, cannot by itself predict the asymptotic scale of
+rare arithmetic extremes such as the widest gaps between consecutive primes;
+for those questions, number theorists turn from single-case checks to
+probabilistic models.
+
+\section{Coin Flips and Structural Editing}
+
+To answer quantitative questions where deterministic estimates stall, number
+theorists frequently adopt a counterintuitive heuristic: assuming that once all
+known algebraic and congruence constraints are taken into account, deterministic
+numbers behave at random~\cite{Mazur2012}. As the analytic number theorist
+R.~C. Vaughan remarked in 1990, ``It is evident that the primes are randomly
+distributed but, unfortunately, we don't know what `random'
+means''~\cite{Granville1995}. Strictly speaking, as Andrew Granville notes,
+asserting that a specific integer~$n$ near~$x$ is prime with ``probability''
+$1/\ln x$ is literal nonsense: $n$ is deterministically either prime or
+composite, with no chance mechanism involved~\cite{Granville1995}. Yet encoding
+Gauss's empirical density $1/\ln n$ inside a \term{heuristic probabilistic
+model}---a mathematical probability space constructed to mimic the statistical
+distribution of a deterministic sequence---allows researchers to calculate
+which rare configurations ought to occur infinitely often and which ought never
+to occur at all.
+
+In 1936, the Swedish probabilist and number theorist Harald Cram\'er introduced
+the prototype of such models to study gaps between consecutive
+primes~\cite{Cramer1936}. Deductive methods left (and still leave) an enormous
+gulf between what can be proved unconditionally about the largest prime gap
+$G(x) = \max_{p_{n+1} \le x} (p_{n+1} - p_{n})$ below~$x$ and what numerical
+tables suggest~\cite{Ford2020}. Even assuming the Riemann Hypothesis, Cram\'er
+had shown deductively in 1920 only that $G(x)$ grows no faster than a constant
+multiple of $\sqrt{x}\ln x$. To guess the true order of magnitude, Cram\'er
+modeled the integers $n \ge 3$ in 1936 as a sequence of independent biased
+coins $X_{3}, X_{4}, X_{5}, \dots$, where each $X_{n}$ takes the value~$1$
+(``random prime'') with probability $1/\ln n$ and~$0$
+otherwise~\cite{Cramer1936,Visser2022}. Applying standard probability theorems
+(specifically the Borel--Cantelli lemma, which converts sums of event
+probabilities into almost-certain bounds on recurring outcomes) to this
+sequence of independent trials yields a remarkably crisp prediction: with
+probability one, the longest run of consecutive ``composites'' below~$x$ scales
+as $(\ln x)^{2}$, leading to Cram\'er's Conjecture that
+\[
+\limsup_{x \to \infty} \frac{G(x)}{(\ln x)^{2}} = 1 \text{~\cite{Cramer1936,Visser2022},}
+\]
+where $\limsup$ (the limit superior) tracks the asymptotic ceiling of the
+highest recurring spikes rather than an ordinary steady limit.
+
+The probabilistic ledger immediately runs up against arithmetic reality. Coins
+have no memory and obey no divisibility laws; integers do. In Cram\'er's
+independent model, two consecutive integers $n$ and $n+1$ can both come up
+``prime'' with probability roughly $1/(\ln n)^{2}$. In actual arithmetic, if
+$n > 2$ is prime, $n + 1$ is an even integer greater than~$2$ and is
+deterministically barred from primality~\cite{Granville1995}. Likewise, every
+third integer is divisible by~$3$, every fifth by~$5$, and so on across every
+prime modulus. Mazur noted a parallel hazard in Emil Artin's 1927 heuristic for
+the density of primes having a fixed integer~$a$ as a primitive root (a number
+whose powers modulo~$p$ cycle through every nonzero remainder
+$1, 2, \dots, p-1$)~\cite{Mazur2012}: Artin initially multiplied local
+probabilities across distinct primes as if they were independent events, only
+for the conjecture to require a correction factor after 1957 machine
+computations by Derrick Henry and Emma Lehmer exposed subtle parity
+dependencies tied to quadratic reciprocity (the law governing when one prime is
+a perfect square modulo another). The question hovering over every randomness
+heuristic, Mazur observed, is whether all relevant structural constraints have
+been accounted for~\cite{Mazur2012}.
+
+For nearly fifty years, many number theorists assumed that local divisibility
+correlations washed out over intervals large enough to produce record prime
+gaps. In 1985, Helmut Maier proved unconditionally that this assumption is
+false in short intervals~\cite{Maier1985}. Examining intervals of length
+$(\ln x)^{C}$ for any fixed power $C > 1$, where Cram\'er's independent model
+predicts with overwhelming certainty that the prime count is asymptotically
+$(\ln x)^{C-1}$, Maier constructed deterministic chains of divisibility
+conditions---arranging consecutive integers into a rectangular matrix whose
+columns share fixed remainders modulo a product of small primes, producing rows
+unusually dense or sparse in primes---and proved that the true number of primes
+oscillates persistently above and below the Cram\'er expectation by a fixed
+percentage as $x \to \infty$~\cite{Granville1995,Visser2022}. Pure statistical
+independence had misread the fine grain of the integers.
+
+Building on Maier's theorem, Andrew Granville demonstrated in 1995 that
+Cram\'er's conjecture itself requires what amounts to structural editing of the
+probabilistic ledger~\cite{Granville1995}. Rather than tossing a coin for every
+integer~$n$, Granville incorporated \term{sieve theory}---the quantitative
+study of what remains of an integer interval after systematically crossing out
+multiples of all primes up to a chosen threshold~$y$, a method descending from
+the ancient Sieve of Eratosthenes~\cite{Granville1995,Krantz2011}. Under a
+\term{sieve refinement} of Cram\'er's model, integers divisible by small primes
+$p \le y$ are deterministically assigned probability zero of being prime, while
+surviving integers have their primality probability rescaled upward by the
+compensating factor $\prod_{p \le y} (1 - 1/p)^{-1}$ so that the overall prime
+density near~$x$ still matches $1/\ln x$~\cite{Granville1995}.
+
+Evaluating extreme gaps inside this sieve-edited space changes the asymptotic
+constant. By a classical theorem of Franz Mertens, the product of $(1 - 1/p)$
+over small primes introduces $e^{-\gamma}$, where $\gamma \approx 0.5772$ is
+the Euler--Mascheroni constant; optimizing the sieve threshold against
+Maier-type shifts in unusually dense and sparse residue classes supplies an
+additional factor of~$2$, leading Granville to conjecture that the normalized
+maximal prime gap does not stop at~$1$, but satisfies
+\[
+\limsup_{x \to \infty} \frac{G(x)}{(\ln x)^{2}} \ge 2e^{-\gamma} \approx 1.1229
+\text{~\cite{Granville1995,Ford2020}.}
+\]
+Subsequent interval-sieve models developed by William Banks, Kevin Ford, and
+Terence Tao refined the picture still further, showing that hypothetical
+``exceptional zeros'' of Dirichlet $L$-functions---generalizations of Riemann's
+$\zeta(s)$ tracking primes in arithmetic progressions, whose putative anomalous
+real zeros extremely close to $s = 1$ would violate the Generalized Riemann
+Hypothesis---could push model gaps past any constant multiple of
+$(\ln x)^{2}$~\cite{Ford2020}.
+
+Even more tellingly, competing heuristics can place entries into the unproven
+ledger that silently contradict one another. In their celebrated 1923 memoir
+\emph{Partitio Numerorum~III}, G.~H. Hardy and J.~E. Littlewood formulated two
+distinct conjectures on prime distribution~\cite{HardyLittlewood1923}. Their
+First Conjecture---the prime $k$-tuple conjecture---used local sieve factors to
+predict that every \term{admissible prime constellation} (a finite shift
+pattern $n + b_{1}, \dots, n + b_{k}$ not blocked by any fixed prime divisor)
+occurs infinitely often at a calculable asymptotic rate. Later in the same
+paper, guided by the average-density intuition that prime density $1/\ln x$
+decreases steadily, they stated their Second Conjecture: no shifted interval
+$(y, y+x]$ of length~$x$ contains more primes than the initial interval
+$[1, x]$, or in symbols, $\pi(x+y) \le \pi(x) + \pi(y)$ for all integers
+$x, y \ge 2$~\cite{HardyLittlewood1923}. For fifty years both statements
+coexisted peacefully as standard entries in analytic number theory. Then in
+1974, Douglas Hensley and Ian Richards proved unconditionally that the two
+conjectures are logically incompatible~\cite{HensleyRichards1974}: if the prime
+$k$-tuple conjecture holds, then narrow admissible constellations of width such
+as $x = 48{,}098$ eventually pack strictly more primes into a distant shifted
+interval $(y, y+x]$ than exist below~$x$ itself, refuting the Second
+Conjecture. That finite numerical tables up to $10^{18}$ still favor naive
+bounds---concealing both Granville's larger gaps and Hensley--Richards
+clusters---exemplifies a systematic hazard of finite evidence, the treachery of
+small numbers, whose decisive refutations we will examine in Chapter~6. For the
+genesis of conjectures, the lesson is foundational: empirical data and global
+averages propose rough regularities, but only explicit arithmetic structure
+prevents heuristics from harboring hidden contradictions.
+
+\section{From Punched Tape to Automated Conjecturing}
+
+A century and a half after Gauss's chiliads and Riemann's working sheets, the
+clerical ledger moved from bound paper tables to electronic hardware without
+losing its inductive character. At the University of Cambridge Mathematical
+Laboratory in the early 1960s, Bryan Birch and Peter Swinnerton-Dyer turned the
+room-sized EDSAC-2 computer onto a classical problem in arithmetic
+geometry~\cite{BirchSwinnertonDyer1965}. They wished to understand the
+solutions of cubic equations defining an \term{elliptic curve}, which in
+standard algebraic form may be written as
+\[
+y^{2} = x^{3} + Ax + B
+\]
+for integers $A$ and~$B$ chosen so that the curve is smooth, with no sharp
+cusps or self-intersections ($4A^{3} + 27B^{2} \neq 0$). Mathematicians seek
+the curve's \term{rational points}: pairs $(x, y)$ of ordinary fractions
+satisfying the equation, together with a single idealized point at infinity
+that serves as the zero (identity) element. Under a geometric chord-and-tangent
+rule for adding two rational points to obtain a third, the set of rational
+points on an elliptic curve~$E$ forms a commutative group $E(\mathbb{Q})$. By a
+1922 theorem of Louis Mordell, that group is always finitely
+generated---isomorphic to $E(\mathbb{Q})_{\mathrm{tors}} \oplus \mathbb{Z}^{r}$,
+combining a finite subgroup of cycling ``torsion'' points of finite order with
+$r \ge 0$ independent rational points of infinite order (points that never
+return to the identity under repeated addition), where $r$ is a structural
+invariant called the \term{rank} of the
+curve~\cite{BirchSwinnertonDyer1965,Harris2020}.
+
+Determining whether a given elliptic curve has rank zero (only finitely many
+rational solutions) or positive rank (infinitely many) by direct numerical
+search is notoriously recalcitrant, because the simplest fractional solution
+may have numerators and denominators hundreds of digits long. Rather than
+hunting for rational points directly, Birch and Swinnerton-Dyer turned to
+\term{modular arithmetic}, the arithmetic of remainders upon division by a
+fixed prime~$p$. Over the finite set of remainders $\{0, 1, \dots, p-1\}$, an
+elliptic curve has only finitely many candidate coordinates, so a machine can
+count the exact number $N_{p}$ of solutions modulo~$p$ together with the
+projective point at infinity (that is, $N_{p} = 1 + \#\{\text{affine solutions
+mod } p\}$).
+
+Guided by a loose analogy with Carl Ludwig Siegel's formulas for quadratic
+forms---which relate global counts of integer solutions to infinite products of
+local counts modulo primes---Birch and Swinnerton-Dyer programmed EDSAC-2 to
+compute $N_{p}$ across thousands of primes for families of curves whose ranks
+they already knew, feeding instructions on punched paper tape and plotting the
+cumulative products $\prod_{p \le X} (N_{p}/p)$~\cite{BirchSwinnertonDyer1965}.
+On average, a cubic modulo~$p$ together with its point at infinity has roughly
+$p + 1$ points, so each factor $N_{p}/p$ hovers near~$1$. Yet the EDSAC-2
+printouts exhibited a striking stratification: for curves of rank~$r$, the
+partial products grew asymptotically like a constant multiple of
+$(\ln X)^{r}$~\cite{BirchSwinnertonDyer1965}. When those local counts $N_{p}$
+are packaged into a single complex-analytic series called the curve's
+\term{L-function}, denoted $L(E, s)$, each prime enters as a \emph{reciprocal}
+factor roughly equal to $(N_{p}/p)^{-1}$ at $s = 1$ (the symmetry center of the
+function's analytic reflection). Because $L(E, s)$ inverts the prime product,
+faster divergence by $(\ln X)^{r}$ forces $L(E, s)$ to shrink to zero
+faster---specifically, to vanish to order~$r$ at $s = 1$, meaning that the
+function and its first $r - 1$ derivatives are all zero there, like
+$(s - 1)^{r}$. Published in \emph{Notes on Elliptic Curves} I and II (1963,
+1965), the Birch and Swinnerton-Dyer Conjecture asserted that for every
+elliptic curve over the rational numbers, the algebraic rank~$r$ equals the
+analytic order of vanishing of $L(E, s)$ at
+$s = 1$~\cite{BirchSwinnertonDyer1965,Harris2020}. Just as with Gauss's
+chiliads, a machine-tabulated numerical ledger had pointed to an exact
+structural identity decades ahead of deductive theory.
+
+Once computers could execute clerical tallying at electronic speed and
+empirical conjecturing was recognized as a two-stage discipline---proposing
+candidate regularities from data and pruning them against structural
+constraints---researchers asked whether software could execute not merely the
+tabulation that EDSAC-2 performed, but the act of conjecturing itself.
+
+Research into \term{automated conjecturing}---algorithms designed to formulate
+unproven mathematical statements from definitions, examples, or numerical
+evaluations---dates back half a century and immediately confronted a problem of
+epistemic yield~\cite{Colton2000,ZhangTan2026}. Generating true mathematical
+sentences by combinatorially combining operations is effortless; almost all
+such sentences, however, are trivial consequences of simple identities or
+redundant weakenings of known bounds. When Douglas Lenat built the heuristic
+program AM in 1976, seeding it with $115$ elementary set-theoretic concepts and
+$242$ heuristic rules, the program rediscovered prime numbers, unique
+factorization, and Goldbach's conjecture (that every even integer above~$2$ is
+a sum of two primes), yet struggled to invent higher-level concepts without
+humanly tuned interest-scoring rules~\cite{Colton2000}. Two decades later,
+Simon Colton's system HR automated concept formation in finite algebra and
+number theory, contributing $17$ previously unlisted sequences (sixteen
+believed newly invented) to the On-Line Encyclopedia of Integer Sequences
+(OEIS) while relying on external theorem provers and human referees to separate
+fertile statements from syntactic clutter~\cite{Colton2000,ZhangTan2026}.
+
+The decisive breakthrough in making machine-generated conjectures genuinely
+useful to working specialists came in the mid-1980s from Siemion Fajtlowicz's
+program \textsc{Graffiti} in graph theory~\cite{Fajtlowicz1988,LarsonVanCleemput2016}.
+Fajtlowicz observed that if a program tests algebraic inequalities among
+numerical invariants of graphs (such as diameter, independence number, average
+distance, or the largest eigenvalue of a graph's adjacency matrix) across a
+small library of stored graphs, raw enumeration produces thousands of
+empirically unrefuted inequalities. In an early run over roughly forty graphs,
+\textsc{Graffiti} generated approximately $7{,}500$ candidate
+conjectures~\cite{LarsonVanCleemput2016}. Handing a human mathematician a
+printout of $7{,}500$ unranked inequalities would have been useless.
+
+To solve the filtering problem without subjective aesthetic scores, Fajtlowicz
+introduced the \term{Dalmatian heuristic}~\cite{Fajtlowicz1988,LarsonVanCleemput2016}.
+Suppose the program seeks upper bounds of the form $\alpha(G) \le f(G)$ for a
+target invariant $\alpha$ across a stored database of reference graphs
+$\mathcal{G}$, and already holds a finite list of accepted conjectures
+$\alpha(G) \le f_{1}(G), \dots, \alpha(G) \le f_{k}(G)$. When a new candidate
+expression $f_{\mathrm{new}}$ is generated, \textsc{Graffiti} subjects it to
+two strict gatekeeping tests:
+\begin{enumerate}
+\item \emph{Empirical Soundness:} Does $\alpha(G) \le f_{\mathrm{new}}(G)$
+hold for every graph $G \in \mathcal{G}$? If even one stored graph violates
+the inequality, the candidate is discarded immediately.
+
+\item \emph{Non-Redundant Informativeness:} Is there at least one graph
+$G^{\star} \in \mathcal{G}$ on which $f_{\mathrm{new}}(G^{\star})$ gives a
+strictly sharper upper bound than every previously accepted bound
+$f_{1}(G^{\star}), \dots, f_{k}(G^{\star})$? If not, the candidate tells the
+community nothing new on the known evidence and is withheld~\cite{LarsonVanCleemput2016}.
+\end{enumerate}
+
+Paired with structural simplification rules, the Dalmatian filter compressed
+\textsc{Graffiti}'s $7{,}500$ raw candidates down to roughly $140$ sharp open
+conjectures circulated in a continuously updated manuscript titled
+\emph{Written on the Wall}~\cite{Fajtlowicz1988,LarsonVanCleemput2016}. More
+importantly, it created a productive feedback loop with human graph theorists.
+Whenever a researcher such as Noga Alon, Fan Chung, or Paul Erd\H{o}s refuted
+one of \textsc{Graffiti}'s conjectures by constructing an exotic counterexample
+graph, Fajtlowicz added that new graph to $\mathcal{G}$. On the next run, the
+enlarged reference library automatically eliminated whole families of naive
+bounds while elevating subtler candidates that said something new on the
+pathological graph. Over three decades, \textsc{Graffiti}'s register prompted
+more than sixty published research papers proving or refuting its
+bounds~\cite{ZhangTan2026}.
+
+Recent twenty-first-century systems scaled symbolic and numerical search to
+orders of magnitude beyond Fajtlowicz's graph library while sharpening the
+question of interpretability. Launched by Gal Raayoni and collaborators in
+2021, the \textsc{Ramanujan Machine} searches for conjectured representations
+of fundamental constants such as~$e$, $\pi$, and $\zeta(3) = \sum_{n=1}^{\infty}
+n^{-3}$ as polynomial \term{continued fractions}---infinite nested fractions
+whose numerators and denominators follow regular integer
+polynomials~\cite{Raayoni2021}. Using meet-in-the-middle matching (comparing
+precomputed half-expressions from both sides) and gradient-based optimization,
+the system validates candidate identities numerically to $2{,}000$ decimal
+places; across an enumeration space of $10^{9}$ candidates, agreement to even
+fifty digits reduces the probability of accidental coincidence below
+$10^{-40}$~\cite{Raayoni2021}. Within months of the initial preprint,
+mathematicians supplied deductive proofs for every new continued-fraction
+conjecture in the original manuscript, while most entries in the project's
+expanded online register remain unproven~\cite{Raayoni2021}. Yet the
+\textsc{Ramanujan Machine} also exposes the epistemic ceiling of pure numerical
+matching: a $2{,}000$-digit match certifies beyond practical doubt \emph{that}
+an equation holds while offering zero structural clue as to \emph{why} it
+holds.
+
+\section{Peeking Inside the Black Box: Neural Saliency and Program Search}
+
+That contrast---between an opaque table of numerical predictions and an
+artifact legible enough to redirect human thought---defines the contemporary
+frontier of empirical conjecture formation. Modern deep neural networks excel
+at fitting complex functions across millions of high-dimensional mathematical
+examples, yet an accurate neural predictor is by itself neither a theorem nor a
+conjecture; it is an inscrutable array of numerical parameters. Between 2021
+and 2023, two landmark collaborations demonstrated ascending strategies for
+opening that black box: first by highlighting which input features a neural
+network relies upon, and then by iteratively synthesizing short, human-readable computer
+programs directly.
+
+In a December 2021 \emph{Nature} study, researchers at DeepMind collaborated
+with Geordie Williamson in representation theory and Marc Lackenby and Andr\'as
+Juh\'asz in knot theory to show how machine learning can assist human
+conjecture formulation without replacing human conceptual agency~\cite{Davies2021}.
+Their workflow hinged on \term{saliency analysis}: a family of
+feature-attribution techniques that compute how sensitively a trained neural
+network's output responds to small changes in each input coordinate,
+highlighting which specific mathematical invariants the network relies upon to
+make its predictions~\cite{Davies2021}.
+
+In knot theory, two central subfields had long studied knots through separate
+vocabularies. Hyperbolic geometry drills a thin tube around a knot out of
+three-dimensional space, leaving a hollowed-out \emph{knot complement} whose
+tubular boundary stretches into a geometric \emph{cusp} measured by its volume
+and cross-sectional meridional and longitudinal lengths; algebraic topology, by
+contrast, computes discrete invariants such as the knot signature $\sigma(K)$
+from surfaces spanning the knot. Lackenby, Juh\'asz, and the DeepMind team
+generated a dataset of millions of knots and trained a supervised network to
+predict the algebraic signature $\sigma(K)$ solely from seventeen geometric
+invariants~\cite{Davies2021}. When the network achieved high predictive
+accuracy, proving that a deterministic relationship likely existed was only
+half the task. Applying gradient-based saliency analysis revealed that out of
+those seventeen geometric invariants, three measurements describing the
+geometry of the knot's cusp boundary dominated the network's predictions while
+the remaining features contributed almost nothing~\cite{Davies2021}.
+
+Guided by those three highlighted coordinates, Lackenby and Juh\'asz defined a
+new geometric invariant---the \emph{natural slope} of a hyperbolic knot---and
+drafted an initial linear conjecture bounding $\sigma(K)$ in terms of natural
+slope and hyperbolic volume. Testing that first human draft against massive
+computational knot tables uncovered subtle counterexamples among knots whose
+complements contained very short closed loops, prompting a textbook Lakatosian
+refinement incorporating the injectivity radius $\operatorname{inj}(K)$ of the
+knot complement (measuring half the length of its shortest closed geodesic)
+that Lackenby and Juh\'asz then proved unconditionally for all hyperbolic
+knots~\cite{Davies2021}.
+
+A parallel dynamic unfolded in Williamson's investigation of the forty-year-old
+combinatorial invariance conjecture for Kazhdan--Lusztig polynomials, algebraic
+polynomials encoding intricate symmetries in infinite-dimensional
+representation theory~\cite{Davies2021}. Each polynomial is attached to a pair
+of permutations---think of two orderings of a deck of cards---linked by a
+\emph{Bruhat interval graph}, a directed network recording all step-by-step
+pathways from one ordering to the other via pairwise swaps. The conjecture
+posits that the polynomial depends solely on the ``unlabeled'' shape of that
+network once the specific swap names on the edges are stripped away, yet even
+moderately sized Bruhat graphs contain tens of thousands of vertices and edges
+that defeat visual inspection. Training a graph neural network to predict
+polynomial coefficients from Bruhat graphs---and inspecting which subgraphs
+carried maximal saliency attribution---repeatedly drew Williamson's eye to
+distinctive cube-shaped clusters of edges anchored by extreme swaps (extremal
+reflection edges and embedded hypercube decompositions) that governed the
+polynomial inductively, leading to a new structural conjecture decomposing
+Kazhdan--Lusztig polynomials into two simpler pieces~\cite{Davies2021}.
+
+Two years later, \textsc{FunSearch}, introduced by Bernardino Romera-Paredes
+and colleagues at Google DeepMind in late 2023, pushed beyond inspecting opaque
+neural weights by shifting search directly into the space of short,
+human-readable computer programs~\cite{RomeraParedes2024}. Rather than asking a
+large language model to state a conjecture outright---a task prone to
+plausible-sounding fabrication---\textsc{FunSearch} pairs the language model
+with a deterministic automated evaluator. On extremal problems in
+combinatorics, such as the cap-set problem (finding the largest subset of the
+$n$-dimensional ternary grid $\mathbb{Z}_{3}^{n}$ containing no three points on
+a straight line), the model proposes edits to a short Python priority function,
+and the evaluator scores the resulting set size, discarding invalid code and
+retaining only verified improvements across roughly $10^{6}$ sampled programs
+per run~\cite{RomeraParedes2024}. In four out of $140$ independent runs in
+dimension $n = 8$, \textsc{FunSearch} discovered a $512$-element cap set in
+$\mathbb{Z}_{3}^{8}$ surpassing the best previously known construction of
+size~$496$---a benchmark guaranteeing that the construction was not retrieved
+from training literature~\cite{RomeraParedes2024}. In a separate experiment
+targeting \emph{admissible sets} (combinatorial building blocks whose Cartesian
+products generate high-dimensional cap sets), \textsc{FunSearch} emitted
+twenty-line Python programs rather than unstructured lists of vectors; by
+reading those programs, human researchers spotted a structural symmetry the
+code exploited, fed it back to narrow the search space, and proved a new
+asymptotic lower bound ($2.2202$) on cap-set capacity---the exponential growth
+rate of the largest cap set as dimension increases~\cite{RomeraParedes2024}.
+
+Across more than two centuries of hand ledgers, statistical heuristics, and
+automated discovery tools, empirical conjecturing has obeyed a consistent
+epistemic architecture. Finite calculation and machine pattern-finding widen
+the horizon of what mathematicians can notice, exposing regularities hidden
+inside primes, cubic curves, graphs, and knots. Yet raw tables and black-box
+predictors never enter the \emph{unproven ledger}\metaphorcallback{unproven-ledger}
+unedited. Turning a pattern into a durable conjecture requires structural
+judgment: checking alternative formulations, editing probabilistic assumptions
+with arithmetic sieves, reconciling competing heuristics, pruning redundant
+bounds, and isolating the exact conceptual invariant doing the work.
+
+Every episode in this chapter, however, relied on an abundant supply of
+computable examples---prime counts, hidden zero calculations, elliptic-curve
+reductions, small graphs, or hyperbolic knots. Chapter~2 turns to domains where
+massive tables are unavailable or even impossible: conjectures born as
+cross-domain architectural blueprints, comprehensive classification censuses,
+or austere margin challenges.

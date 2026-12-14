@@ -1,0 +1,64 @@
+# Philosophy of Mathematics (Tetralogy)
+
+**Author:** James F. Walters
+
+A four-volume analytical monograph series investigating mathematical knowledge, architecture, human intuition, and operational steering across the `0 AM` (*Mathocalypse*, Autumn 2026 CE) watershed—when formal proof manufacturing decoupled from human comprehension.
+
+---
+
+## Volumes
+
+| Volume | Title | Directory | Scope & Role | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Vol. I** | ***Conjecture:** How Unsolved Problems Begin, Endure, and End* | [`vol1-conjecture/`](vol1-conjecture/) | **The Targets** — how open mathematical claims originate, organize research communities, resist or yield to proof, and reshape their surroundings afterward. | v1 Published (199 pp. Royal Octavo PDF + M4B attached to GitHub Releases) |
+| **Vol. II** | ***Theory Building:** Architecture, Sight, and the Craft of Mathematics* | [`vol2-theory-building/`](vol2-theory-building/) | **The Architecture** — the structural grammar of pruning, reifying, gating, evicting ambient axioms, and paying border tariffs that turns scattered proofs into habitable edifices. | 11-unit manuscript + LaTeX (165 pp.); 5-pass audited; queued for Elephant–Goldfish clean-room audit |
+| **Vol. III** | ***Intuition:** One Word, Five Offices* | [`vol3-intuition/`](vol3-intuition/) | **The Navigator** — strictly third-person historical, mathematical, neurocognitive, and formal-methods inquiry into the five distinct offices assigned to *intuition* across four centuries. | 4 Deep Research dossiers + 5 design specs + Prologue & Ch. 1 (`v1.1` patched) |
+| **Vol. IV** | ***Steering*** | [`vol4-steering/`](vol4-steering/) | **Operational Agency** — first-person `0 AM` laboratory chronicles (referencing [`tryggth/incommensurate-cut`](https://github.com/tryggth/incommensurate-cut)), assimilation-speed brakes, pre-flight anti-centipeding vetoes, and adversarial oracle governance. | Charter & upstream source coordinates seeded |
+
+---
+
+## Repository Structure
+
+```text
+philosophy-of-mathematics/
+├── Makefile                              # Build, lint, red-team, PDF, M4B, and manifest targets
+├── shared/
+│   ├── latex/tetralogy-octavo.sty        # Royal Octavo (6.14 x 9.21 in) Palatino style package
+│   ├── editorial/
+│   │   ├── SERIES_REGISTRY.md            # Unified 33-epigraph & Primary-Home case-study ledger
+│   │   ├── LEXICAL_CONTRACT.md           # Unified lexical bans, BM/AM chronology & audio hygiene
+│   │   └── tetralogy_lint.py             # Automated lexical, chronology & audio-hygiene linter
+│   ├── redteam/
+│   │   └── ELEPHANT_GOLDFISH_PROTOCOL.md # Clean-room hostile audit protocol & four-point gate
+│   └── audiobook/
+│       ├── phonetic_locks.json           # Unified pronunciation dictionary (Vols I–III merged)
+│       ├── tts_normalize.py              # Deterministic BM/AM, year, & cardinal normalizer
+│       ├── math_verbalizer.py            # LaTeX-to-spoken-English math verbalizer
+│       ├── tts_preprocess.py             # Unified .tex/.md -> spoken script preprocessor
+│       └── build_m4b.py                  # Kokoro ONNX + ffmpeg chaptered M4B synthesizer
+├── vol1-conjecture/                      # design/, dossiers/, latex/, audits/
+├── vol2-theory-building/                 # design/, dossiers/, manuscript/, latex/, audits/
+├── vol3-intuition/                       # design/, dossiers/, manuscript/, latex/, audits/
+└── vol4-steering/                        # design/, dossiers/, manuscript/, latex/, audits/
+```
+
+---
+
+## Common Commands
+
+```bash
+# Run cross-series lexical, BM/AM chronology, and audio-hygiene linter
+make lint
+
+# Strict zero-error gate on Volume III (Intuition) manuscript
+make lint-strict
+
+# Compile Volume I or Volume II Royal Octavo PDFs into build/
+make pdf-vol1
+make pdf-vol2
+
+# Generate SHA-256 repository inventory manifest
+make manifest
+```
+
+Heavy release masters (`.pdf` and chaptered `.m4b` audiobooks) are intentionally excluded from Git history and distributed via tagged **GitHub Releases**.

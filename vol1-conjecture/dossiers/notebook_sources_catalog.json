@@ -1,0 +1,878 @@
+{
+  "notebook_id": "3679ca0a-c467-4f3c-8bf8-3c146524bdfb",
+  "notebook_title": "Conjecture",
+  "evacuation_date": "2026-12-14",
+  "source_count": 145,
+  "sources": [
+    {
+      "id": "c2ff1407-44de-432e-966a-ac488762a956",
+      "title": "\"AI achieves silver-medal standard solving International Mathematical Olympiad problems\" — LessWrong",
+      "type": "web_page",
+      "url": "https://www.lesswrong.com/posts/TyCdgpCfX7sfiobsH/ai-achieves-silver-medal-standard-solving-international"
+    },
+    {
+      "id": "fb27386b-519f-4127-8341-34ccabc83400",
+      "title": "\"The Four-Color Theorem Solved, Again: Extending the Extended Mind to t\" by Casey M. Rufener - Central Washington University |",
+      "type": "web_page",
+      "url": "https://digitalcommons.cwu.edu/ijurca/vol3/iss2/17/"
+    },
+    {
+      "id": "3bd735b7-9dcd-405d-81bc-af98264e779e",
+      "title": "(PDF) On the proof of the Prime Number Theorem using Order Estimates for the Chebyshev Theta Function - ResearchGate",
+      "type": "web_page",
+      "url": "https://www.researchgate.net/publication/373116749_On_the_proof_of_the_Prime_Number_Theorem_using_Order_Estimates_for_the_Chebyshev_Theta_Function"
+    },
+    {
+      "id": "9cce7224-bc8d-4ccf-9b97-90b75d968e25",
+      "title": "1976 Appel and Haken prove the four- color theorem - Mathematical Association of America",
+      "type": "pdf",
+      "url": "http://sigmaa.maa.org/pom/Slides/Buechner2017JMM-long.pdf"
+    },
+    {
+      "id": "af86cf6b-1a17-4650-81dc-52f39b19a821",
+      "title": "A Programmer's Introduction to Mathematics [Second Edition] 9798625373425 - DOKUMEN.PUB",
+      "type": "web_page",
+      "url": "https://dokumen.pub/a-programmers-introduction-to-mathematics-second-edition-9798625373425.html"
+    },
+    {
+      "id": "d86b63e2-ee2b-4c1a-b84c-2d998a9474c3",
+      "title": "A correspondence problem for mathematical proof - arXiv",
+      "type": "pdf",
+      "url": "https://arxiv.org/pdf/2603.13680"
+    },
+    {
+      "id": "39a5fbf5-db25-42df-9b5d-0c3b6de1f154",
+      "title": "A fully automatic problem solver with human-style output - ResearchGate",
+      "type": "web_page",
+      "url": "https://www.researchgate.net/publication/256703110_A_fully_automatic_problem_solver_with_human-style_output"
+    },
+    {
+      "id": "ef20c51c-ddbb-436a-874d-b7a151205509",
+      "title": "A pictorial proof of the Four Colour Theorem - arXiv",
+      "type": "pdf",
+      "url": "https://arxiv.org/pdf/2110.09718"
+    },
+    {
+      "id": "172d221f-5696-4bf4-b48b-d41d55acb559",
+      "title": "ABC conjecture - Wikipedia",
+      "type": "web_page",
+      "url": "https://en.wikipedia.org/wiki/Abc_conjecture"
+    },
+    {
+      "id": "06c430ed-6b1b-442c-8c52-3aa905774782",
+      "title": "AI In Mathematics: September 12, 2026 : r/math - Reddit",
+      "type": "web_page",
+      "url": "https://www.reddit.com/r/math/comments/1weggq8/ai_in_mathematics_september_12_2026/"
+    },
+    {
+      "id": "573b8067-b30f-4323-93d7-466adb753000",
+      "title": "Additional Comments - Math 372 - Williams College",
+      "type": "web_page",
+      "url": "https://web.williams.edu/Mathematics/sjmiller/public_html/355Sp24/addcomments.htm"
+    },
+    {
+      "id": "0df5fe11-9815-48c2-9870-e2bb346d0db9",
+      "title": "Advisory Group on Mathematics and Artificial Intelligence",
+      "type": "web_page",
+      "url": "https://agmai.org/"
+    },
+    {
+      "id": "13a1353d-a31b-46f3-82e4-9c1444f7d547",
+      "title": "After Math – What's new - Terence Tao - WordPress.com",
+      "type": "web_page",
+      "url": "https://terrytao.wordpress.com/2026/09/12/after-math/"
+    },
+    {
+      "id": "030e6dc4-79de-4d51-8ee3-f7eb7a620e46",
+      "title": "AlphaProof and AlphaGeometry 2 Solve IMO Math Problems - innFactory AI Consulting",
+      "type": "web_page",
+      "url": "https://innfactory.ai/en/blog/breakthrough-in-mathematical-problem-solving-alphaproof-and-alphageometry-2-from-google-deepmind/"
+    },
+    {
+      "id": "6b94acbf-0058-45eb-ba86-9ebb7b599f6e",
+      "title": "An Epsilon of Room, I: Real Analysis: pages from year three of a mathematical blog - mathprofi",
+      "type": "pdf",
+      "url": "https://mathprofi.com/uploads/files/6176_f_41_terence-tao-an-epsilon-of-room.pdf?key=ef39041c9d1479c783b608ef50812fe9/"
+    },
+    {
+      "id": "e5202767-d6ef-4d1c-aa5f-9a9e2cbaaf12",
+      "title": "An epsilon of room: pages from year three of a mathematical blog Terence Tao - metaphor",
+      "type": "pdf",
+      "url": "https://metaphor.ethz.ch/x/2017/hs/401-3370-67L/sc/Tao.pdf"
+    },
+    {
+      "id": "fbe85a1e-367c-4ac2-9c71-4a17e809fd08",
+      "title": "An open record of the Erdős problems - Plasma AI",
+      "type": "web_page",
+      "url": "https://www.plasma.ai/research/erdos"
+    },
+    {
+      "id": "442feb74-ff62-4c40-af68-e749e5af7c9c",
+      "title": "Andrew Ranicki — On the Hauptvermutung (Steinitz-Tietze, Milnor, Kirby-Siebenmann)",
+      "type": "pdf",
+      "url": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/hauptaar.pdf"
+    },
+    {
+      "id": "24de91d1-5346-4cce-9504-52939e4a5883",
+      "title": "Announcing the Advisory Group on Mathematics and Artificial Intelligence - Terence Tao",
+      "type": "web_page",
+      "url": "https://terrytao.wordpress.com/2026/09/21/advisory-group-on-mathematics-and-artificial-intelligence/comment-page-1/"
+    },
+    {
+      "id": "7583202b-060c-46c6-bb95-d427c22ad9f5",
+      "title": "Are interactions between different fields of mathematics always beneficial? - MathOverflow",
+      "type": "web_page",
+      "url": "https://mathoverflow.net/questions/515723/are-interactions-between-different-fields-of-mathematics-always-beneficial"
+    },
+    {
+      "id": "507e60ee-c224-47ce-976b-31ea7c6fc99c",
+      "title": "Auditing the Conjecture Audio Source",
+      "type": "unknown",
+      "url": null
+    },
+    {
+      "id": "bb6bc485-05a1-421f-a63b-0fdbdfb47897",
+      "title": "Bergfalk, Lambie-Hanson, & Saroch (2026) — Whitehead's Problem and Condensed Mathematics (JEMS)",
+      "type": "web_page",
+      "url": "https://arxiv.org/abs/2312.09122"
+    },
+    {
+      "id": "1e176bc0-2069-40ef-936c-f0c86ac0fa04",
+      "title": "Book Concept & Structural Seed: Conjecture",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "7be7c9a4-4572-4ad9-932f-c9bcf1f5ef72",
+      "title": "Brakensiek, Heule, Mackey, & Narvaez (2020) — The Resolution of Keller's Conjecture",
+      "type": "web_page",
+      "url": "https://arxiv.org/abs/1910.03740"
+    },
+    {
+      "id": "c4b2f5a6-d8f3-4ce9-ba02-182b5848c14d",
+      "title": "C. D. Papakyriakopoulos (1957) — On Dehn's Lemma and the Asphericity of Knots",
+      "type": "pdf",
+      "url": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/papa.pdf"
+    },
+    {
+      "id": "dc1f67f0-c6f3-464b-9eff-e022b90ee453",
+      "title": "CENTENARY - Managing Authority of the Operational Programme \"Education and Lifelong Learning\"",
+      "type": "pdf",
+      "url": "http://repository.edulll.gr/edulll/retrieve/11419/3608_1.49_%CE%91%CE%9D_18_6_12.pdf"
+    },
+    {
+      "id": "716f8753-c202-4241-9994-9733f79fa78a",
+      "title": "Changes to the Erdős problems web site - Terence Tao - WordPress.com",
+      "type": "web_page",
+      "url": "https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site/"
+    },
+    {
+      "id": "930802b3-d3dc-4d8b-9d12-754b29ab68cd",
+      "title": "Classification of finite simple groups - Wikipedia",
+      "type": "web_page",
+      "url": "https://en.wikipedia.org/wiki/Classification_of_finite_simple_groups"
+    },
+    {
+      "id": "dc9079ef-8c66-422a-841c-fbce830fffc0",
+      "title": "Computer-Assisted Proofs and Mathematical Understanding: the case of Univalent Foundations - HoTT/UF 2026",
+      "type": "pdf",
+      "url": "https://hott-uf.github.io/2020/HoTTUF_2020_paper_9.pdf"
+    },
+    {
+      "id": "a115dc1b-39f8-4db3-bec4-1b52096aaa92",
+      "title": "Constructing projective modules elements of a social history - arXiv",
+      "type": "web_page",
+      "url": "https://arxiv.org/html/2412.05250v1"
+    },
+    {
+      "id": "0ea3a422-8599-4b03-b0df-90a1000775d2",
+      "title": "Corollary 4.15 — existence of a rank-one NAE-satisfying bilinear",
+      "type": "web_page",
+      "url": "https://prove2.me/theorems/5a15f1c9-26dc-465f-9d5d-e5dff3efff81"
+    },
+    {
+      "id": "750c5d44-4525-48e7-872f-ac5903f671be",
+      "title": "David Hilbert — Mathematical Problems (1900 ICM Lecture)",
+      "type": "pdf",
+      "url": "https://www.aemea.org/math/Hilbert_23_Mathematical_Problems_1900.pdf"
+    },
+    {
+      "id": "a8f7d5ad-75ab-413d-aa94-fb8c18bc889f",
+      "title": "DeepMind & Mathematicians Use AI To Solve The Knot Problem - Analytics India Magazine",
+      "type": "web_page",
+      "url": "https://analyticsindiamag.com/ai-features/deepmind-mathematicians-use-ai-to-solve-the-knot-problem"
+    },
+    {
+      "id": "1d6acb65-a38d-41bd-be91-55ca26b219fa",
+      "title": "DeepMind AlphaProof | VIPS Learn",
+      "type": "web_page",
+      "url": "https://learn.engineering.vips.edu/ai-models/deepmind-alphaproof"
+    },
+    {
+      "id": "fadf3f3f-10a2-4c57-b982-5e934f016a2a",
+      "title": "DeepMind cracks 'knot' conjecture that bedeviled mathematicians for decades | Space",
+      "type": "web_page",
+      "url": "https://www.space.com/deepmind-artificial-intelligence-pure-math"
+    },
+    {
+      "id": "7af87a68-c964-456c-919b-7b47bebd82fe",
+      "title": "Erdős Problems Explained: What AI Has Actually Solved - Effortless Math",
+      "type": "web_page",
+      "url": "https://www.effortlessmath.com/blog/erdos-problems-explained/"
+    },
+    {
+      "id": "4e0abd5f-41fb-418f-86bc-d3ee9cf1bed9",
+      "title": "Erdős Problems Solved by AI: What's Really New? - Effortless Math",
+      "type": "web_page",
+      "url": "https://www.effortlessmath.com/blog/how-ai-solved-erdos-problems/"
+    },
+    {
+      "id": "d72cc1e3-fa6b-428f-b9d7-d6ceb0e32c36",
+      "title": "Final Report on the Mochizuki-Scholze-Stix Controversy | alphaXiv",
+      "type": "web_page",
+      "url": "https://www.alphaxiv.org/abs/2505.10568"
+    },
+    {
+      "id": "ea82364d-acc6-40be-a29d-7841645ac34c",
+      "title": "Formalizing the Enormous Theorem - Axiom Math",
+      "type": "web_page",
+      "url": "https://axiommath.ai/research/the-enormous-theorem-formalized/"
+    },
+    {
+      "id": "462391a7-5946-4471-8104-e2839c577555",
+      "title": "From Solvers to Research: Large Language Model-Driven Formal Mathematics at the Research Frontier - arXiv",
+      "type": "web_page",
+      "url": "https://arxiv.org/html/2607.07779v1"
+    },
+    {
+      "id": "5364a6ee-25fe-48a9-a4bd-d58f090ea271",
+      "title": "Full text of \"CRC Encyclopedia Of Mathematics\" - Internet Archive",
+      "type": "web_page",
+      "url": "https://archive.org/stream/CrcEncyclopediaOfMathematics/Weisstein__Eric_W_-_CRC_Concise_Encyclopedia_Mathematics_Vol_3__CRC_1999__4AH_djvu.txt"
+    },
+    {
+      "id": "6613c324-e67a-4c3a-b2ee-66dba01041cb",
+      "title": "Geordie Williamson's papers - School of Mathematics and Statistics, University of Sydney",
+      "type": "web_page",
+      "url": "https://www.maths.usyd.edu.au/u/geordie/papers.html"
+    },
+    {
+      "id": "4e9a8245-81d7-4652-8244-147f434bbeeb",
+      "title": "Google DeepMind formal-conjectures (Lean 4 Repository)",
+      "type": "web_page",
+      "url": "https://google-deepmind.github.io/formal-conjectures/"
+    },
+    {
+      "id": "07739132-2319-416e-a9b2-e5074018f187",
+      "title": "Hensley & Richards (1974) — Primes in Intervals (Hardy-Littlewood Incompatibility)",
+      "type": "pdf",
+      "url": "https://matwbn.icm.edu.pl/ksiazki/aa/aa25/aa2548.pdf"
+    },
+    {
+      "id": "8ce6544b-0e0b-4874-a9b0-ee20d7384e36",
+      "title": "How Far Have AIs Solved Difficult Mathematical Problems? 2026 Achievements and Controversies in the Mathematical Community｜IT navi - note",
+      "type": "web_page",
+      "url": "https://note.com/it_navi/n/n5cabd0b35450?hl=en"
+    },
+    {
+      "id": "17b07968-1175-4447-ad09-8c926cfdd951",
+      "title": "How to work on an Erdős problem with your AI subscription",
+      "type": "web_page",
+      "url": "https://erdosproblemaday.com/guide"
+    },
+    {
+      "id": "68152ecb-1231-4369-a088-e9f31fd05f27",
+      "title": "How would future mathematicians embrace digital literacy? An TAM model-based analysis",
+      "type": "web_page",
+      "url": "https://www.researchgate.net/publication/384204373_How_would_future_mathematicians_embrace_digital_literacy_An_TAM_model-based_analysis"
+    },
+    {
+      "id": "ea60bc93-3bf7-4738-a906-1c7ae3bd6dea",
+      "title": "ICM 2022. Kevin Buzzard: The Rise of Formalism in Mathematics - Gil Kalai's blog",
+      "type": "web_page",
+      "url": "https://gilkalai.wordpress.com/2022/07/17/icm-2022-kevin-buzzard-the-rise-of-formalism-in-mathematics/"
+    },
+    {
+      "id": "7787b4a2-e3ee-437f-91d9-9e03d05f0e15",
+      "title": "Imre Lakatos — Proofs and Refutations (1963–64)",
+      "type": "pdf",
+      "url": "https://e.math.cornell.edu/people/mann/classes/chicago/Lakatos.pdf"
+    },
+    {
+      "id": "005781e8-fb65-432b-a669-7897402f6333",
+      "title": "Is deep learning a useful tool for the pure mathematician? - ResearchGate",
+      "type": "web_page",
+      "url": "https://www.researchgate.net/publication/378247591_Is_deep_learning_a_useful_tool_for_the_pure_mathematician"
+    },
+    {
+      "id": "7c2c8532-f4c5-437e-8d6b-371d21920c09",
+      "title": "Is it Plausible? | The Inference Project",
+      "type": "pdf",
+      "url": "https://inferenceproject.yale.edu/sites/default/files/is_it_plausible.pdf"
+    },
+    {
+      "id": "5dd60b87-960e-48ac-98c7-457009d9905e",
+      "title": "Jeremy Avigad's Home Page - andrew.cmu.ed",
+      "type": "web_page",
+      "url": "https://www.andrew.cmu.edu/user/avigad/papers.html"
+    },
+    {
+      "id": "f2b20fbc-37a4-4a80-b135-48d143b4d700",
+      "title": "June 2, 2026 - International Mathematical Union",
+      "type": "pdf",
+      "url": "https://www.mathunion.org/fileadmin/documents/2026-06/IMU_AO_CL_8_2026.pdf"
+    },
+    {
+      "id": "75f275ed-fd80-413f-8ac0-87a2fb297410",
+      "title": "Kevin Buzzard | About | Imperial College London",
+      "type": "web_page",
+      "url": "https://profiles.imperial.ac.uk/k.buzzard"
+    },
+    {
+      "id": "facfc529-95dc-4940-aa95-54e0a05eba8b",
+      "title": "Kevin Buzzard: The rise of formalism in mathematics",
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=SEID4XYFN7o"
+    },
+    {
+      "id": "1be4e0a0-c7f4-4c97-99f2-afe3a8f7e192",
+      "title": "Kourovka Notebook — Collection of Unsolved Problems in Group Theory",
+      "type": "web_page",
+      "url": "https://kourovkanotebookorg.wordpress.com/"
+    },
+    {
+      "id": "a43a6832-42fc-4244-b91f-97ee4a012611",
+      "title": "LARGE PRIME GAPS AND PROGRESSIONS WITH FEW PRIMES 1. Introduction Estimation of the largest gap, G(x), between consecutive prime",
+      "type": "pdf",
+      "url": "https://www.ford126.web.illinois.edu/wwwpapers/gaps_siegel_note.pdf"
+    },
+    {
+      "id": "b0e2b985-e98b-4c82-91e2-d8b3c0832fc6",
+      "title": "LaTeX 00: Master Monograph Shell & Macro Architecture (main.tex)",
+      "type": "pasted_text",
+      "url": null
+    },
+    {
+      "id": "f2e0a077-b627-4300-a403-e6ae5d8618b1",
+      "title": "LaTeX 01: Prologue — The Unproven Ledger (ch00_prologue.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "7c25ee2c-c1ee-4bf2-9f5a-cb9df5ce4a69",
+      "title": "LaTeX 02: Chapter 1 — Tables, Machines, and Plausible Reasoning (ch01_tables_machines.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "9321f470-8912-4cbe-8b1e-4604d4138d97",
+      "title": "LaTeX 03: Chapter 2 — Analogies, Classifications, and Margins (ch02_analogies_margins.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "4559384a-9935-4d39-9598-af5207ae417a",
+      "title": "LaTeX 04: Chapter 3 — Load-Bearing Scaffolding and Productive Failure (ch03_scaffolding_failure.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "8abaa08f-ef97-47fc-b23c-d0389a22bd45",
+      "title": "LaTeX 05: Chapter 4 — Lists, Names, and the Social Compact (ch04_lists_names_compact.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "03f11df1-35c6-4140-8fc0-b7ce096c0650",
+      "title": "LaTeX 06: Chapter 5 — Disputes, Exhaustion, and Deadlocks (ch05_disputes_deadlocks.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "264abf04-ae49-4eae-a937-3bfcadcdacae",
+      "title": "LaTeX 07: Chapter 6 — Counterexamples and the Treachery of Small Numbers (ch06_counterexamples_small_numbers.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "5e01000e-cc30-4faa-a65a-530e1aca064d",
+      "title": "LaTeX 08: Chapter 7 — Reframing, Independence, and the Morning After (ch07_independence_aftermath.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "7194671a-2f9c-4192-ba08-0668a4cc7521",
+      "title": "LaTeX 09: Chapter 8 — Formal Kernels and Proof Manufacturing (ch08_kernels_manufacturing.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "9def1d2a-4b16-450e-9c6b-0b7edc686b85",
+      "title": "LaTeX 10: Chapter 9 — The New Governance of Open Problems (ch09_new_governance.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "260b918f-bebc-42e8-96ca-a45e1cae9a96",
+      "title": "LaTeX 11: Epilogue — The Upstream Craft (ch10_epilogue.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "0a727632-93f1-44df-8459-b3b70b42b9e2",
+      "title": "LaTeX 99: Master Bibliography Ledger (references.tex)",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "e018e6b6-c27d-4127-8bb6-8f110aacab11",
+      "title": "Large Gaps Between Primes - University of Warwick",
+      "type": "pdf",
+      "url": "https://warwick.ac.uk/fac/sci/maths/people/staff/visser/large_gaps_between_primes.pdf"
+    },
+    {
+      "id": "b54f6360-67d2-4728-ab8f-2c672dcff4ac",
+      "title": "Lean in nLab",
+      "type": "web_page",
+      "url": "https://ncatlab.org/nlab/show/Lean"
+    },
+    {
+      "id": "89054c43-0a24-4965-b7e9-ca793ad2be94",
+      "title": "Leiden Declaration on Artificial Intelligence and Mathematics",
+      "type": "web_page",
+      "url": "https://www.lms.ac.uk/news/leiden-declaration-on-ai-and-mathematics"
+    },
+    {
+      "id": "a3e19cf8-3b54-4698-b359-af8175d7aece",
+      "title": "Leiden Declaration on Artificial Intelligence and Mathematics - Scholar Inbox",
+      "type": "web_page",
+      "url": "https://www.scholar-inbox.com/paper/Alper2026ARXIV_Leiden_Declaration_on_Artificial"
+    },
+    {
+      "id": "622becf0-6127-40e2-b20e-e9c3feff0d47",
+      "title": "Leiden Declaration on Artificial Intelligence and Mathematics - Wikipedia",
+      "type": "web_page",
+      "url": "https://en.wikipedia.org/wiki/Leiden_Declaration_on_Artificial_Intelligence_and_Mathematics"
+    },
+    {
+      "id": "4b49e77c-4a78-436b-bed6-647473f16a21",
+      "title": "Leiden Declaration: AI is challenging the core values of mathematics",
+      "type": "web_page",
+      "url": "https://www.universiteitleiden.nl/en/news/2026/06/leiden-declaration-warns-ai-is-challenging-the-core-values-of-mathematics"
+    },
+    {
+      "id": "fb0e9533-e898-438c-9525-8dfa1b7b000c",
+      "title": "Longest Math Proof Ever: 15,000 Pages to 2 Petabytes",
+      "type": "web_page",
+      "url": "https://www.effortlessmath.com/blog/longest-proofs/"
+    },
+    {
+      "id": "505afe72-f702-4636-abd3-a13fe14702fe",
+      "title": "MathOverflow — Examples of Eventual Counterexamples",
+      "type": "web_page",
+      "url": "https://mathoverflow.net/questions/15444/examples-of-eventual-counterexamples"
+    },
+    {
+      "id": "f27248e1-9c80-4762-9f44-a9993de27727",
+      "title": "Mathematical Understanding | PhilSci-Archive",
+      "type": "web_page",
+      "url": "https://philsci-archive.pitt.edu/27708/1/mathematical_understanding.pdf"
+    },
+    {
+      "id": "d5508021-5852-473c-9a53-abee79acd08b",
+      "title": "Mathematical_Conjectures_Versus_Machine_Verified_Proofs.m4a",
+      "type": "audio",
+      "url": null
+    },
+    {
+      "id": "68f630de-a3a3-499d-afca-43c98d6619ef",
+      "title": "Mathematicians at Sydney and Oxford use DeepMind AI to develop new methods in problem-solving",
+      "type": "web_page",
+      "url": "https://www.sydney.edu.au/news-opinion/news/2021/12/02/mathematicians-use-deepmind-ai-develop-new-methods-problem-solving-proofs-conjectures.html"
+    },
+    {
+      "id": "d085fde9-3924-4540-b4b6-edef7661465c",
+      "title": "Mathematics in the Age of the Reproduction of Intelligence Aura, Proof, and Artificial Intelligence - arXiv",
+      "type": "web_page",
+      "url": "https://arxiv.org/html/2608.16378v1"
+    },
+    {
+      "id": "69d2b993-3d85-41a5-86e2-2db0ce84885b",
+      "title": "Maths and machine learning - Sydney Mathematical Research Institute",
+      "type": "web_page",
+      "url": "https://mathematical-research-institute.sydney.edu.au/maths-and-machine-learning/"
+    },
+    {
+      "id": "9b069ec2-5cea-4c1b-ac11-acb520d38ddd",
+      "title": "Measuring which discovery heuristics work: yield, novelty ... - Sci-Bot",
+      "type": "web_page",
+      "url": "https://sci-bot.ru/measuring-which-discovery-heuristics-work-d5b58431"
+    },
+    {
+      "id": "9b3274f0-5f0f-41ae-b667-544b7804f59b",
+      "title": "Measuring which discovery heuristics work: yield, novelty ... - Sci-Bot",
+      "type": "web_page",
+      "url": "https://sci-bot.ru/measuring-which-discovery-heuristics-work-06cffd0a"
+    },
+    {
+      "id": "e98fc105-60ab-4a24-ae77-01cb8ccbdfb1",
+      "title": "Mechanizing Proof: Computing, Risk, and Trust (Inside Technology) | BookPeople",
+      "type": "web_page",
+      "url": "https://bookpeople.com/book/9780262632959"
+    },
+    {
+      "id": "198ae7b0-1500-4ef7-9568-16afe9978024",
+      "title": "Monograph Design 01: Chapter-by-Chapter Outline & Narrative Architecture",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "faa2d2fa-e970-4d50-b462-f0cd0ae4f8d3",
+      "title": "Monograph Design 02: Editorial Style Sheet & Lexical Contract",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "447fa297-86d7-4313-a788-1b9661d858ee",
+      "title": "Monograph Design 03: Master Case-Study Matrix & Source Map",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "c8d50422-1f35-4671-bb3b-d7b7fbb210b0",
+      "title": "Monograph Design 04: Taxonomy & History of Curated Conjecture Collections",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "d7d96f58-8a6f-4e3e-a896-4dd397380b44",
+      "title": "News | Leiden Declaration on Artificial Intelligence and Mathematics",
+      "type": "web_page",
+      "url": "https://leidendeclaration.ai/news"
+    },
+    {
+      "id": "86fc23db-1380-4543-8184-481ab637bcaa",
+      "title": "Nir Lev & Mate Matolcsi (2022) — The Fuglede Conjecture for Convex Domains (Acta Math)",
+      "type": "web_page",
+      "url": "https://arxiv.org/abs/1904.12262"
+    },
+    {
+      "id": "5c821a44-ff57-4352-a7bc-80dde419d244",
+      "title": "Non-surveyable proof - Wikipedia",
+      "type": "web_page",
+      "url": "https://en.wikipedia.org/wiki/Non-surveyable_proof"
+    },
+    {
+      "id": "b303c992-b3a4-47f3-b3c0-66840f42a8b0",
+      "title": "Number theory | Mathematics without Apologies, by Michael Harris",
+      "type": "web_page",
+      "url": "https://mathematicswithoutapologies.wordpress.com/category/number-theory/"
+    },
+    {
+      "id": "e061f2e3-74b3-435a-838b-9e5dc9823489",
+      "title": "On Proof and Progress in Mathematics - Semantic Scholar",
+      "type": "web_page",
+      "url": "https://www.semanticscholar.org/paper/On-Proof-and-Progress-in-Mathematics-Thurston/69518ee561d39c71e18aec7743840c1497304b4b"
+    },
+    {
+      "id": "aabc0e72-598d-439e-9a26-cc206a33efff",
+      "title": "On Riemann's Nachlass for Analytic Number Theory - arXiv",
+      "type": "web_page",
+      "url": "https://arxiv.org/html/1810.05198v1"
+    },
+    {
+      "id": "daaebd19-a0a1-4b82-b682-8f807f8a99f7",
+      "title": "On Riemanns Nachlass for Analytic Number Theory: A translation of Siegel's Uber - arXiv",
+      "type": "web_page",
+      "url": "https://arxiv.org/abs/1810.05198"
+    },
+    {
+      "id": "91ea1db2-d0be-49bb-9f19-89c9f93ae04a",
+      "title": "One of the greatest minds of all time is lost to Cancer. Prove theorems prolifically, William Thurston. : r/math - Reddit",
+      "type": "web_page",
+      "url": "https://www.reddit.com/r/math/comments/ymunu/one_of_the_greatest_minds_of_all_time_is_lost_to/"
+    },
+    {
+      "id": "07ed0128-cea1-433a-a0f6-ef2fc4454d78",
+      "title": "OpenAI bulk release of mathematical papers - Wikipedia",
+      "type": "web_page",
+      "url": "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers"
+    },
+    {
+      "id": "f0dca35a-f604-42c3-9cf9-797da2a3194f",
+      "title": "Our Top 5 Australian Science Stories for 2021",
+      "type": "web_page",
+      "url": "https://pintofscience.com.au/news/our-top-5-aussie-science-stories-2021/"
+    },
+    {
+      "id": "7097e809-710f-4500-ac06-756b453d0357",
+      "title": "Overture - arXiv",
+      "type": "web_page",
+      "url": "https://arxiv.org/html/2609.28591v2"
+    },
+    {
+      "id": "4c122e97-ced2-45bd-843e-3360f1ceb552",
+      "title": "Overview of AlphaProof and AlphaGeometry 2｜npaka - note",
+      "type": "web_page",
+      "url": "https://note.com/npaka/n/ncc9d22ca8866?hl=en"
+    },
+    {
+      "id": "5dc322d8-9236-44df-ae44-488e032a5971",
+      "title": "PROOF-CARRYING HYPOTHESIS TESTING: CERTIFIED STATISTICAL INFERENCE BY AI - OpenReview",
+      "type": "web_page",
+      "url": "https://openreview.net/pdf?id=ZTW19Z6hby"
+    },
+    {
+      "id": "549a5801-b224-4348-ba92-8e5daf39e7e1",
+      "title": "Palomar — A Registry of Lean-Verified Mathematics (Terence Tao, Aug 2026)",
+      "type": "web_page",
+      "url": "https://terrytao.wordpress.com/2026/08/18/palomar-a-registry-of-lean-verified-mathematics/"
+    },
+    {
+      "id": "2ac57c86-35d7-4391-807b-08c2aa130f15",
+      "title": "Paul Erdős's mathematics as a social activity - University of St Andrews",
+      "type": "pdf",
+      "url": "https://mathshistory.st-andrews.ac.uk/BSHM/Rekvenyi_Erdos.pdf"
+    },
+    {
+      "id": "f268f8cc-be30-4e25-9fe9-588431539c6d",
+      "title": "Prologue Architecture for Conjecture",
+      "type": "unknown",
+      "url": null
+    },
+    {
+      "id": "59dc58a1-64be-47c2-ba12-7fae3b94e8d8",
+      "title": "Quanta Magazine (Oct 2026) — Unique Games Proof & Racing AI",
+      "type": "web_page",
+      "url": "https://www.quantamagazine.org/as-ai-closed-in-on-unique-games-proof-researchers-raced-to-beat-the-machines-20261007/"
+    },
+    {
+      "id": "879d6556-0e55-4ba8-9a3e-7211a7287522",
+      "title": "Riemann 1859: The Six Pages That Turned the Prime Numbers Into Music - and Left Behind the Greatest Unsolved Problem in Mathematics | Jerry Cards",
+      "type": "web_page",
+      "url": "https://www.jerrycards.com/news/riemann-1859-on-the-number-of-primes-birth-of-analytic-number-theory"
+    },
+    {
+      "id": "e1c276ba-03fd-4428-88d5-6e9e368057c5",
+      "title": "Sharing AI progress in mathematics - Hacker News",
+      "type": "web_page",
+      "url": "https://news.ycombinator.com/item?id=49984923"
+    },
+    {
+      "id": "55c28fc3-a7f9-485f-80cc-bcc0d84481a5",
+      "title": "Sharing AI progress in mathematics | OpenAI",
+      "type": "web_page",
+      "url": "https://openai.com/index/sharing-ai-progress-in-mathematics/"
+    },
+    {
+      "id": "67427cb3-7dfc-4051-aacd-992a0088083c",
+      "title": "Sociology of science: introduction - UNESCO Digital Library",
+      "type": "web_page",
+      "url": "https://unesdoc.unesco.org/ark:/48223/pf0000262169"
+    },
+    {
+      "id": "6e4b83ac-470b-4f79-8b07-f0ecc3cf9f8f",
+      "title": "Teaching and \"The Two Cultures\" - Mathematics Educators Stack Exchange",
+      "type": "web_page",
+      "url": "https://matheducators.stackexchange.com/questions/2213/teaching-and-the-two-cultures"
+    },
+    {
+      "id": "587a8a3d-b345-4521-8265-d800fc205c2f",
+      "title": "Terence Tao on Hard Fork (Nov 2026) — Big Math vs. AI Proofs as Toxic Waste",
+      "type": "web_page",
+      "url": "https://explainx.ai/blog/terence-tao-big-math-toxic-waste-hard-fork-november-2026"
+    },
+    {
+      "id": "3047ef8f-c889-46d4-96c5-e63ebe84fe02",
+      "title": "The Classification of Finite Simple Groups An enormous theorem",
+      "type": "pdf",
+      "url": "https://e.math.cornell.edu/people/mann/classes/chicago/Classification.pdf"
+    },
+    {
+      "id": "499fae82-0a1b-4a4a-bf67-23bf8fb39e8f",
+      "title": "The Epistemic Economy of Mathematical Conjectures: Credit, Priority Disputes, Institutional Governance, and the AI Sociological Shock",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "45836578-e95c-4d25-b63c-6c94cc4607b9",
+      "title": "The Epistemology, Life Cycle, and Sociology of Mathematical Conjectures",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "e3016453-d787-4149-b086-878d2fd817d2",
+      "title": "The Four-Color Problem and Its Philosophical Significance Thomas Tymoczko The Journal of Philosophy, Vol. 76, No. 2. (Feb., 1979 - That Marcus Family",
+      "type": "pdf",
+      "url": "http://www.thatmarcusfamily.org/philosophy/Course_Websites/Math_S08/Readings/tymoczko.pdf"
+    },
+    {
+      "id": "39b4a105-0210-47fc-a703-b73084bfaafe",
+      "title": "The Prime Glossary — Richard Guy's Strong Law of Small Numbers",
+      "type": "web_page",
+      "url": "https://t5k.org/glossary/page.php?sort=LawOfSmall"
+    },
+    {
+      "id": "4a5dbf2e-62c3-43e2-9cff-d2cfb8568757",
+      "title": "The Problem Isn't AI Getting Math Wrong",
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=HLbguHK2nek"
+    },
+    {
+      "id": "d2c72372-f446-44cf-a766-b20c9e013f59",
+      "title": "The Proof is in the Pudding",
+      "type": "pdf",
+      "url": "https://www.math.wustl.edu/~sk/books/proof.pdf"
+    },
+    {
+      "id": "95b2519d-067a-4083-8f69-ade358bbf725",
+      "title": "The Role of Axioms in Mathematics - Kenny Easwaran",
+      "type": "pdf",
+      "url": "https://www.kennyeaswaran.org/papers/role-of-axioms.pdf"
+    },
+    {
+      "id": "e02bd654-4ba0-4f5c-a793-db3d8ad673a1",
+      "title": "The Taniyama, Shimura, Weil controversy in Herts. | Mathematics without Apologies, by Michael Harris",
+      "type": "web_page",
+      "url": "https://mathematicswithoutapologies.wordpress.com/2016/05/21/the-taniyama-shimura-weil-controversy-in-herts/"
+    },
+    {
+      "id": "28388774-4ef5-4036-b280-ad1ff49d6992",
+      "title": "The Two Cultures of Mathematics. W. T. Gowers In his famous Rede lecture of 1959, entitled “The Two Cultures”, C. P. Snow ar",
+      "type": "pdf",
+      "url": "https://www.dpmms.cam.ac.uk/~wtg10/2cultures.pdf"
+    },
+    {
+      "id": "09159f78-b06c-475c-bd26-9b4ed0352ced",
+      "title": "The Two Cultures of Mathematics: A Rebuttal - Persiflage",
+      "type": "web_page",
+      "url": "https://galoisrepresentations.org/2012/12/12/the-two-cultures-of-mathematics-a-rebuttal/"
+    },
+    {
+      "id": "d55c87ed-dabd-46ef-bde1-70a07ee9f245",
+      "title": "The calculation sheets, room 3 of 9 | Riemann, Room by Room - Run Data Run",
+      "type": "web_page",
+      "url": "https://ai.rundatarun.io/riemann/calculation-sheets"
+    },
+    {
+      "id": "37fb3b1b-88e2-4d7b-9fc9-aa65de05f7fb",
+      "title": "The work of Barry Mazur - EMS Press",
+      "type": "pdf",
+      "url": "https://ems.press/content/book-chapter-files/33116"
+    },
+    {
+      "id": "f01b5ccd-d955-41ec-8945-a8ccc97fcefa",
+      "title": "This Week's Finds in Mathematical Physics - UCR Math Department",
+      "type": "pdf",
+      "url": "https://math.ucr.edu/home/baez/twf_latex/TWF_201-250.pdf"
+    },
+    {
+      "id": "9bb40318-2bad-4492-8411-f7b5e9d6ed97",
+      "title": "Thoughts on \"The Two Cultures of Mathematics\" : r/math - Reddit",
+      "type": "web_page",
+      "url": "https://www.reddit.com/r/math/comments/5mq4fw/thoughts_on_the_two_cultures_of_mathematics/"
+    },
+    {
+      "id": "f1322ad7-e0fe-47a2-a0e7-c22f27177db6",
+      "title": "Towards compositional game theory - University of Oxford Department of Computer Science",
+      "type": "pdf",
+      "url": "https://www.cs.ox.ac.uk/people/julian.hedges/papers/Thesis.pdf"
+    },
+    {
+      "id": "cca59d12-38df-434c-bba1-96bcb1cf150f",
+      "title": "Understanding, formal verification, and the philosophy of mathematics - andrew.cmu.ed",
+      "type": "pdf",
+      "url": "https://www.andrew.cmu.edu/user/avigad/Papers/understanding2.pdf"
+    },
+    {
+      "id": "644fa6bc-54cd-45ee-ab2d-049215f6da80",
+      "title": "Virtues of Priority - arXiv",
+      "type": "web_page",
+      "url": "https://arxiv.org/html/2003.08242v1"
+    },
+    {
+      "id": "c5c0eefe-edfe-4638-9d25-2e6e3464b746",
+      "title": "Volume I, number 2, 2023 - Annals of Mathematics and Philosophy",
+      "type": "web_page",
+      "url": "https://www.mxphi.com/all-issues/volume-i-number-2-2023/"
+    },
+    {
+      "id": "cd1bd980-3a95-4eaf-84a2-f3323c446a75",
+      "title": "W.T. Gowers | math.e",
+      "type": "web_page",
+      "url": "http://mathe.math.hr/aggregator/sources/2?mini=calendar%2F2026-04"
+    },
+    {
+      "id": "601ca933-5eea-455d-9f61-6de759323c19",
+      "title": "When were mathematical conjectures first formulated and communicated?",
+      "type": "web_page",
+      "url": "https://hsm.stackexchange.com/questions/6957/when-were-mathematical-conjectures-first-formulated-and-communicated"
+    },
+    {
+      "id": "7f72d4fd-43b5-4256-9ea1-e72773c1fe5a",
+      "title": "Whose Problems? - Recipes for Pi - WordPress.com",
+      "type": "web_page",
+      "url": "https://recipesforpi.wordpress.com/2018/08/20/whose-problems/"
+    },
+    {
+      "id": "30b725d5-f7c0-481d-86cc-7334e74c091a",
+      "title": "Why Mathematical Proof Is a Social Compact | Quanta Magazine",
+      "type": "web_page",
+      "url": "https://www.quantamagazine.org/why-mathematical-proof-is-a-social-compact-20230831/"
+    },
+    {
+      "id": "93040a75-147c-4d67-b918-2097485de229",
+      "title": "Why the Legendary Erdős Problems Are Falling to AI - Quanta Magazine",
+      "type": "web_page",
+      "url": "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/"
+    },
+    {
+      "id": "fcee80b1-b163-4dc4-af38-8980ae342bb0",
+      "title": "William P. Thurston — On Proof and Progress in Mathematics (1994)",
+      "type": "pdf",
+      "url": "https://www.math.toronto.edu/mccann/199/thurston.pdf"
+    },
+    {
+      "id": "9897b2aa-a9bd-4ba9-8016-4fdfd7b7339b",
+      "title": "William Thurston - Wikipedia",
+      "type": "web_page",
+      "url": "https://en.wikipedia.org/wiki/William_Thurston"
+    },
+    {
+      "id": "d3885ff1-96a7-481e-adb0-34b6b366177c",
+      "title": "Yaroslav Shitov (2019) — Counterexamples to Hedetniemi's Conjecture (Annals of Math)",
+      "type": "pdf",
+      "url": "https://annals.math.princeton.edu/wp-content/uploads/annals-v190-n2-p06-s.pdf"
+    },
+    {
+      "id": "11fb3aaf-3fef-47c3-b3fb-4fc84a873750",
+      "title": "Zulip Chat Archive - Lean community",
+      "type": "web_page",
+      "url": "https://leanprover-community.github.io/archive/stream/113488-general/topic/Lean.20in.20the.20wild.html"
+    },
+    {
+      "id": "a3abaa37-a368-4baa-9409-d8c432529ac6",
+      "title": "[2609.35334] Leiden Declaration on Artificial Intelligence and Mathematics - arXiv",
+      "type": "web_page",
+      "url": "https://arxiv.org/abs/2609.35334"
+    },
+    {
+      "id": "30143136-fb56-495d-9fe0-934e1368c72d",
+      "title": "arXiv:1010.1399v2 [math.NT] 10 Oct 2010",
+      "type": "pdf",
+      "url": "https://arxiv.org/pdf/1010.1399"
+    },
+    {
+      "id": "849e426c-7256-4e11-8963-9ff2c7997e1c",
+      "title": "gm.general mathematics - Demonstrating that rigour is important - MathOverflow",
+      "type": "web_page",
+      "url": "https://mathoverflow.net/questions/37610/demonstrating-that-rigour-is-important/37630"
+    },
+    {
+      "id": "2c9ad1e3-070c-4ddf-8432-89464a864849",
+      "title": "neukirch.pdf - UCSB Mathematics Department",
+      "type": "pdf",
+      "url": "https://web.math.ucsb.edu/~agboola/teaching/2021/fall/225A/neukirch.pdf"
+    }
+  ]
+}

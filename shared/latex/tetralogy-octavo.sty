@@ -1,0 +1,155 @@
+% =============================================================================
+% tetralogy-octavo.sty -- Shared Royal Octavo Monograph Style
+% Philosophy of Mathematics Tetralogy (Conjecture, Theory Building, Intuition, Steering)
+% Geometry: Royal Octavo (6.14in x 9.21in), Palatino (newpx / mathpazo)
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tetralogy-octavo}[2026/12/14 v1.0 Shared Royal Octavo style for Philosophy of Mathematics Tetralogy]
+
+% -----------------------------------------------------------------------------
+% Package Options
+% -----------------------------------------------------------------------------
+\newif\iftetralogy@newpx
+\tetralogy@newpxfalse
+\newif\iftetralogy@noexpansion
+\tetralogy@noexpansionfalse
+\newif\iftetralogy@loose
+\tetralogy@loosefalse
+\newif\iftetralogy@mathtools
+\tetralogy@mathtoolsfalse
+
+\DeclareOption{newpx}{\tetralogy@newpxtrue}
+\DeclareOption{mathpazo}{\tetralogy@newpxfalse}
+\DeclareOption{noexpansion}{\tetralogy@noexpansiontrue}
+\DeclareOption{loose}{\tetralogy@loosetrue}
+\DeclareOption{mathtools}{\tetralogy@mathtoolstrue}
+\ProcessOptions\relax
+
+% -----------------------------------------------------------------------------
+% Encoding, Typography & Page Geometry (Royal Octavo: 6.14in x 9.21in)
+% -----------------------------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+
+% Palatino font stack: use newpxtext/newpxmath when requested and available,
+% otherwise fall back cleanly to classic mathpazo (preserving Conjecture v1 parity).
+\iftetralogy@newpx
+  \IfFileExists{newpxtext.sty}{%
+    \RequirePackage{newpxtext}%
+    \IfFileExists{newpxmath.sty}{\RequirePackage{newpxmath}}{}%
+  }{%
+    \PackageWarningNoLine{tetralogy-octavo}{newpxtext.sty not found; falling back to mathpazo}%
+    \RequirePackage{mathpazo}%
+  }%
+\else
+  \RequirePackage{mathpazo}
+\fi
+\linespread{1.06}
+
+\iftetralogy@noexpansion
+  \RequirePackage[expansion=false]{microtype}
+\else
+  \RequirePackage{microtype}
+\fi
+
+\RequirePackage[
+  paperwidth=6.14in,
+  paperheight=9.21in,
+  inner=0.85in,
+  outer=0.75in,
+  top=0.85in,
+  bottom=0.90in,
+  headheight=14pt
+]{geometry}
+
+% -----------------------------------------------------------------------------
+% Mathematics, Headers, Epigraphs, Index & Links
+% -----------------------------------------------------------------------------
+\RequirePackage{amsmath,amssymb}
+\iftetralogy@mathtools
+  \RequirePackage{mathtools}
+\fi
+\RequirePackage{fancyhdr}
+\RequirePackage{epigraph}
+\RequirePackage{makeidx}
+\RequirePackage[hidelinks]{hyperref}
+
+\makeindex
+
+% Epigraph & Authorial Epigram styling (0.78\textwidth right-aligned measure)
+\setlength{\epigraphwidth}{0.78\textwidth}
+\setlength{\epigraphrule}{0pt}
+\renewcommand{\textflush}{flushepinormal}
+
+\newcommand{\authorialepigram}[1]{%
+  \vspace{-0.35\baselineskip}%
+  \begin{flushright}%
+    \begin{minipage}{0.78\textwidth}%
+      \raggedleft\itshape #1\par%
+    \end{minipage}%
+  \end{flushright}%
+  \vspace{0.85\baselineskip}%
+}
+
+% Running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\scshape\leftmark}
+\fancyhead[RO]{\small\scshape\rightmark}
+\fancyfoot[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Gentle Royal Octavo line-breaking and ragged-right display section headings
+\iftetralogy@loose
+  \tolerance=800
+  \setlength{\emergencystretch}{3.2em}
+  \hyphenation{gen-er-al-iza-tions}
+\else
+  \setlength{\emergencystretch}{2em}
+\fi
+
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+
+\iftetralogy@loose
+  \renewcommand\subsection{\@startsection {subsection}{2}{\z@}%
+    {-2.8ex \@plus -0.8ex \@minus -.2ex}%
+    {1.4ex \@plus.2ex}%
+    {\normalfont\large\bfseries\raggedright}}
+\fi
+
+% -----------------------------------------------------------------------------
+% Semantic, Linguistic & Verification Macros
+% -----------------------------------------------------------------------------
+% \term{...}: Marks first-appearance plain-language definition of a key concept
+\newcommand{\term}[1]{\emph{#1}\index{#1}}
+
+% Clean unspaced em-dash allowing safe line-breaks after the dash
+\newcommand{\emdash}{\nobreak\hspace{0pt}---\hspace{0pt}}
+
+% Hook-above accent for Vietnamese "Bao" in T1 fontenc without extra packages
+\newcommand{\hookabove}[1]{\leavevmode\vbox{\offinterlineskip\ialign{\hfil##\hfil\cr\tiny\raisebox{-0.2ex}{?}\cr\noalign{\vskip -0.35ex}#1\cr}}}
+
+% Section with compact running header (sets \firstmark cleanly without altering TOC)
+\newcommand{\secwithmark}[2]{%
+  \begingroup
+    \renewcommand{\sectionmark}[1]{}%
+    \section{#2}%
+  \endgroup
+  \sectionmark{#1}%
+}
+
+% Pedagogically load-bearing metaphor hooks (toggleable in draft audit mode)
+\newif\ifauditmargin
+\auditmarginfalse % Set \auditmargintrue to print margin audit tags
+
+\newcommand{\metaphoranchor}[1]{%
+  \ifauditmargin\marginpar{\tiny\ttfamily [ANCHOR:#1]}\fi%
+}
+\newcommand{\metaphorcallback}[1]{%
+  \ifauditmargin\marginpar{\tiny\ttfamily [CALL:#1]}\fi%
+}
+
+\endinput

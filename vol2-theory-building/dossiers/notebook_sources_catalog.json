@@ -1,0 +1,116 @@
+{
+  "notebook_id": "f2426f5a-f2f1-4492-a0a6-84acce68e02c",
+  "notebook_title": "Theory building",
+  "evacuation_date": "2026-12-14",
+  "source_count": 18,
+  "sources": [
+    {
+      "id": "2052ca0a-8d4d-438d-a58e-f36296445cf5",
+      "title": "Chapter 1: More Than a List of Axioms.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "024ac79f-e07c-4ad2-a5a1-d399f20e1404",
+      "title": "Chapter 2: Rooms, Entrances, and Centipedes.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "4ac1ebd9-b070-42d0-91b8-10402d265248",
+      "title": "Chapter 3: Chiseling the Stone and Naming the Ghost.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "2ca1701d-f3c7-4e84-bc10-4db6379dffcd",
+      "title": "Chapter 4: Algorithms in Search of a Law.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "5f2f4938-a810-450f-b8be-12b621ac1c22",
+      "title": "Chapter 5: Premature Quotients and Collapse Swindles.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "3920659a-8f7c-4d39-b49a-a2e5ada001db",
+      "title": "Chapter 6: The Rising Sea and the Unfinished Vault.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "b522dccd-6561-46fd-b2cd-c72bc1187321",
+      "title": "Chapter 7: Evicting the Landlord and Paying the Tariff.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "15e32eca-4a18-4100-883e-7b6ef698cbe6",
+      "title": "Chapter 8: The Unquarried Mountain.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "a22cfdcc-a0bd-4358-a1dd-a1c851154819",
+      "title": "Chapter 9: A Calculus of Sight.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "bfad07ce-912e-479e-9be6-d9701adad35c",
+      "title": "Epilogue: The Disappearing Scaffold.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "bb19ae2c-3359-4f0e-9e32-df9f30ef677b",
+      "title": "Mathematical Theory Calculus",
+      "type": "unknown",
+      "url": null
+    },
+    {
+      "id": "a9d11ea1-a595-47c4-928c-580194c7c3c7",
+      "title": "Monograph Design 03: Single-Home Case-Study Matrix.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "4088038b-e60b-416f-810f-06eec4bcad1b",
+      "title": "Monograph_Design_00_Cross_Book_Continuity_Memo_for_Conjecture.md",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "d39d29ac-b396-4167-8d43-1d0fa57ba590",
+      "title": "Monograph_Design_01_Outline_Anchor_Cast_and_Epigrams.md",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "2870257d-e2f2-49b4-a612-d813e6589b22",
+      "title": "Monograph_Design_02_Editorial_Style_Sheet_and_BM_AM_Chronology.md",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "9b47ea8d-fa61-4ff4-a155-edfdc12985c0",
+      "title": "Project_Roadmap_and_Web_Spec_The_Theory_Atlas.md",
+      "type": "generated_text",
+      "url": null
+    },
+    {
+      "id": "11398038-40c8-4207-a604-96a82d5c6ea5",
+      "title": "Prologue: After the Proof.md",
+      "type": "word_doc",
+      "url": null
+    },
+    {
+      "id": "ee66c636-8c04-4a5d-956a-9b3af03386f0",
+      "title": "Technical_Reference_01_The_Formal_Calculus_TB.md",
+      "type": "generated_text",
+      "url": null
+    }
+  ]
+}

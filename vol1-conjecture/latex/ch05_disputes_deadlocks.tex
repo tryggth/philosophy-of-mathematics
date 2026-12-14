@@ -1,0 +1,698 @@
+% =============================================================================
+% ch05_disputes_deadlocks.tex -- Chapter 5: Disputes, Exhaustion, and Deadlocks
+% Part II: Endurance and Sociology -- Why Some Conjectures Survive
+% Target length: ~4,500 words | Pure 7-bit ASCII
+% =============================================================================
+
+\chapter{Disputes, Exhaustion, and Deadlocks}
+\label{ch:disputes-deadlocks}
+
+\epigraph{\itshape ``Reliability does not primarily come from mathematicians
+formally checking formal arguments; it comes from mathematicians thinking
+carefully and critically about mathematical ideas.''}{%
+---William P. Thurston, ``On Proof and Progress in Mathematics'' (1994)}
+
+\section{Communal versus Solitary Priority: Erd\H{o}s, Selberg, and Perelman}
+
+In ordinary seasons, the \emph{social compact}\metaphorcallback{social-compact}
+described in Chapter~4 operates quietly enough to pass for an unwritten statute.
+Mathematicians circulate partial ideas at blackboards, cite predecessors in
+preprints, referee one another's manuscripts without pay, and transfer proven
+entries from the \emph{unproven ledger}\metaphorcallback{unproven-ledger} into
+the permanent archive by consensus~\cite{Thurston1994,Granville2023}. Yet every
+human institution reveals its hidden joints most clearly when placed under
+unusual load, and when rival norms of credit, human error, finite reading spans,
+or private formalisms intervene, consensus ceases to be automatic.
+
+The earliest procedural strain appears at the moment of resolution, when rival
+conceptions of mathematical labor and institutional gatekeeping clash over who
+solved an open problem and who bears the burden of verifying it. In Chapter~4
+we saw how the Taniyama--Shimura--Weil dispute divided opinion over what counts
+as authoring a conjecture. Equally sharp disputes arise over what counts as
+authoring a proof---especially when communal, open-network habits meet solitary
+architectural ones~\cite{Rekvenyi2020}.
+
+Consider the 1948 priority conflict between Paul Erd\H{o}s and Atle Selberg
+over the elementary proof of the Prime Number Theorem~\cite{Rekvenyi2020,Goldfeld2004}.
+Recall from Chapter~1 that Carl Friedrich Gauss conjectured around 1793 that
+the number of primes $\pi(x)$ up to~$x$ satisfies $\pi(x) \sim x/\ln x$, and
+that Jacques Hadamard and Charles-Jean de la Vall\'ee Poussin proved the
+theorem independently in 1896 by applying Cauchy's residue calculus (complex
+contour integration) to show that Riemann's zeta function $\zeta(s)$ has no
+zeros on the vertical line $\operatorname{Re}(s) = 1$~\cite{Krantz2011}. For
+the next half-century, number theorists wondered whether a statement purely
+about whole numbers genuinely required a detour through complex analysis. In a
+widely quoted 1921 lecture in Copenhagen, G.~H. Hardy wagered that no
+``elementary'' proof---meaning one conducted entirely through real inequalities
+and finite sums over integers, without complex contour integration or Fourier
+transforms---would quickly be found, remarking that if anyone succeeded, it
+would compel mathematicians to rethink the structure of analytic number
+theory~\cite{Goldfeld2004}.
+
+In the spring of 1948, working in solitude at the Institute for Advanced Study
+(IAS) in Princeton, the Norwegian mathematician Atle Selberg discovered an
+unexpected real-variable identity governing prime distribution: the fundamental
+asymptotic symmetry formula
+\[
+\sum_{p \le x} (\ln p)^{2}
++ \sum_{pq \le x} (\ln p)(\ln q)
+= 2x \ln x + O(x) \text{~\cite{Selberg1949,Goldfeld2004},}
+\]
+where $p$ and~$q$ range over primes (with the double sum taken over ordered
+prime pairs $(p, q)$ satisfying $pq \le x$) and $O(x)$ denotes an error term
+bounded by a constant multiple of~$x$. Derived through ingenious sieve weights,
+Selberg's formula captured inside real arithmetic much of the analytic
+cancellation previously accessible only near the pole of $\zeta'(s)/\zeta(s)$
+at $s = 1$ (whose behavior encodes prime counts). Selberg had already used
+partial forms of his sieve to study primes in arithmetic progressions, yet he
+did not immediately possess the final Tauberian-style step---the delicate
+asymptotic extraction converting an averaged prime identity directly into a
+count $\pi(x) \sim x/\ln x$~\cite{Goldfeld2004}.
+
+In July 1948, Erd\H{o}s visited Princeton. Briefed on Selberg's identity by
+Paul Tur\'an (with Selberg's permission) and in direct conversation with
+Selberg, Erd\H{o}s immediately put his combinatorial instincts to work: within
+a few days he proved from Selberg's symmetry formula that for every
+$\varepsilon > 0$, primes occur in short intervals $(x, (1+\varepsilon)x)$ in
+positive proportion to $x/\ln x$~\cite{Rekvenyi2020,Goldfeld2004}. Armed with
+Erd\H{o}s's short-interval lemma, Selberg deduced the full Prime Number Theorem
+within forty-eight hours, and over the ensuing days the two simplified the
+argument together at Princeton seminars~\cite{Goldfeld2004}.
+
+What followed exposed two incompatible social models of mathematical credit.
+For Erd\H{o}s, mathematics was an open-door collective enterprise: if one
+mathematician built a foundational identity and a second supplied a crucial
+bridging lemma in real time, the natural outcome was joint credit and immediate
+circulation. Departing on a European lecture tour, Erd\H{o}s mailed dozens of
+postcards and gave seminar talks announcing the breakthrough, phrasing his
+updates in terms of Selberg's fundamental formula and his own short-interval
+theorem~\cite{Rekvenyi2020,Goldfeld2004}. To listeners unfamiliar with the
+delicate chronology in Princeton, however, word traveled rapidly through
+mathematical corridors that ``Erd\H{o}s and Selberg'' had jointly proved the
+Prime Number Theorem.
+
+Selberg, raised in a solitary European scholarly tradition where an author
+guarded an unfinished theory until every corollary was polished under a single
+name, viewed the situation quite differently. In Selberg's eyes, his symmetry
+formula was the indispensable conceptual cornerstone of the proof, whereas
+Erd\H{o}s's short-interval step was a technical deduction that Selberg himself
+soon learned how to bypass entirely using an alternative argument of his
+own~\cite{Selberg1949,Goldfeld2004}. Offended by reports reducing him to junior
+or equal partner on his own edifice, Selberg rejected Erd\H{o}s's proposal of a
+joint paper despite mediation at Princeton by Hermann Weyl~\cite{Rekvenyi2020,Goldfeld2004}.
+Selberg published his standalone elementary proof in the \emph{Annals of
+Mathematics} in 1949; Erd\H{o}s published his version separately in the
+\emph{Proceedings of the National Academy of Sciences} (after withdrawing an
+earlier joint-style submission from the \emph{Bulletin of the American
+Mathematical Society}); Selberg received the Fields Medal in 1950 while
+Erd\H{o}s received the Cole Prize in 1951; and the two never collaborated
+again~\cite{Rekvenyi2020,Goldfeld2004}. Neither mathematician had fabricated a
+line of deduction. Rather, the unwritten social compact lacked a protocol to
+adjudicate between an open-network problem-solver who shared intermediate rungs
+aloud and a solitary theory-builder who regarded premature broadcast as
+encroachment.
+
+Half a century later, the resolution of the Poincar\'e and Geometrization
+Conjectures tested those priority and gatekeeping norms from the opposite
+direction---ending not in a scramble to claim institutional honors, but in a
+solver walking away from the profession altogether~\cite{Krantz2011,NasarGruber2006}.
+To realize Thurston's Geometrization program from Chapter~2, Richard Hamilton
+had introduced in 1982 the Ricci-flow differential equation, which evolves a
+three-dimensional manifold's curvature continuously so as to smooth out
+geometric irregularities toward standard model pieces~\cite{Thurston1982,Krantz2011}.
+When thin necks threaten to pinch off into infinite curvature, one excises them
+(``topological surgery'') and caps the ends---yet for nearly twenty years
+Hamilton's program stalled at runaway degenerate pinches (``cigar'' solitons)
+that could not be ruled out before surgery proceeded.
+
+Between November 2002 and July 2003, Grigori Perelman of the Steklov Institute
+of Mathematics in St.\ Petersburg posted three terse preprints totaling
+sixty-eight pages directly to the online \texttt{arXiv} preprint server,
+bypassing peer-reviewed journals entirely~\cite{Krantz2011,NasarGruber2006}.
+Introducing entropy-like monotonic functionals and reduced-volume estimates
+that ruled out degenerate collapses and controlled Ricci flow through surgical
+cuts, Perelman's papers supplied the missing analytical architecture for full
+Geometrization and hence for the Poincar\'e Conjecture. After visiting North
+American universities in the spring of 2003 to lecture openly on his methods
+and answer technical questions, Perelman returned to St.\ Petersburg and fell
+silent~\cite{NasarGruber2006}.
+
+Because Perelman wrote in an austere, compressed style tailored for experts and
+declined to submit formal journal versions, the enormous burden of spelling out
+every omitted estimate passed to the wider geometric analysis
+community~\cite{Krantz2011}. Three independent pairs of mathematicians
+undertook multi-year reconstructions totaling roughly a thousand pages: Bruce
+Kleiner and John Lott (posting notes iteratively from 2003 onward, reaching
+roughly $190$ pages in their 2006 preprint and $269$ pages upon journal
+publication in 2008), John Morgan and Gang Tian (publishing a $473$-page
+monograph in 2007 under the auspices of the Clay Mathematics Institute), and
+Huai-Dong Cao and Xi-Ping Zhu (publishing a $328$-page paper in the June 2006
+issue of the \emph{Asian Journal of Mathematics})~\cite{Krantz2011,MorganTian2007}.
+
+All three teams confirmed that Perelman's architecture was sound and contained
+no genuine logical gap; every missing detail yielded to standard geometric
+analysis guided by Perelman's outlines~\cite{MorganTian2007}. Yet in June 2006,
+controversy broke out in Beijing over how credit should be divided. At a
+June~3 press conference at the Morningside Center of Mathematics, Chinese
+mathematician Yang Le announced a much-criticized breakdown attributing over
+half of Geometrization to Hamilton, roughly thirty percent to Chinese
+mathematicians, and only twenty-five percent to Perelman; weeks later, at the
+international string-theory conference in Beijing, Shing-Tung Yau---chief
+editor of the \emph{Asian Journal of Mathematics} and mentor to Cao and Zhu---%
+promoted Cao and Zhu's exposition as ``the first complete and detailed proof''
+of the Poincar\'e Conjecture~\cite{NasarGruber2006}. Scrutinized by specialists
+and documented in August 2006 by Sylvia Nasar and David Gruber, that framing
+unraveled rapidly: Cao and Zhu had introduced no new theorem beyond Perelman's
+blueprint, and in December 2006 they issued an erratum retracting their
+overarching claim and acknowledging uncredited passages copied from Kleiner and
+Lott's earlier online notes~\cite{NasarGruber2006}.
+
+Institutional credit ultimately settled squarely on Perelman, yet the episode
+severed his participation in organized mathematics. In August 2006, Perelman
+declined the Fields Medal at the International Congress of Mathematicians in
+Madrid. In March 2010, after the Clay Mathematics Institute ruled that the
+refereed expositions by Kleiner--Lott, Morgan--Tian, and Cao--Zhu satisfied its
+publication statute, CMI announced the one-million-dollar Millennium Prize for
+Perelman; in July 2010, Perelman formally refused the award as
+well~\cite{Krantz2011}. Explaining his refusal to reporters, Perelman remarked
+both that his contribution was no greater than Hamilton's and that he felt
+alienated from a professional community that tolerated exaggerated
+credit-claiming over work already placed freely in the public archive. Where
+Perelman had treated the \texttt{arXiv} preprint server as sufficient witness
+to deductive truth, institutional prize rules and academic patronage had
+exposed how uneasily pure truth coexists with professional prestige. In both
+the Erd\H{o}s--Selberg and Perelman episodes, however, the underlying
+deductions stood intact once tempers cooled; a far deeper crisis arrives when
+a celebrated manuscript harbors an actual logical fallacy that escapes
+specialist readers for decades.
+
+\section{Referee Gaps and Reverse Ledger Migration}
+
+When a claimed proof contains a substantive logical error rather than a dispute
+over credit, peer review faces its central epistemic test. Human
+mathematicians, however scrupulous, make mistakes in long chains of symbolic
+inference, producing a \term{referee gap}: an unproved assertion, overlooked
+boundary case, or invalid inference uncovered during peer audit of a claimed
+proof that prevents deductive certification until the missing step is supplied
+or bypassed.
+
+When the social compact works at its best, refereeing catches such gaps before
+a premature claim hardens into orthodoxy, turning private error into durable
+repair. The textbook instance unfolded in 1993--1994 during the audit of Andrew
+Wiles's proof of Fermat's Last Theorem~\cite{Wiles1995,Krantz2011}. Having
+worked in near-total secrecy at Princeton for seven years following Kenneth
+Ribet's 1986 modularity reduction (Chapter~3), Wiles announced his proof of the
+Modularity Conjecture for semistable elliptic curves at the Isaac Newton
+Institute in Cambridge on June~23, 1993, to front-page international
+acclaim~\cite{Krantz2011}. Submitted to \emph{Inventiones Mathematicae},
+Wiles's two-hundred-page manuscript was divided by editor Barry Mazur into six
+chapters assigned to six specialist referees, with Chapter~3 entrusted to
+Wiles's Princeton colleague Nicholas Katz, assisted in Paris by Luc
+Illusie~\cite{Krantz2011}.
+
+Throughout July and August 1993, Katz audited Chapter~3 line by line, emailing
+daily queries that Wiles routinely answered within hours~\cite{Krantz2011}. In
+late August, however, Katz questioned a delicate step at the core of Wiles's
+proof. To establish that Mazur's universal Galois deformation ring~$R$ matched
+the modular Hecke algebra~$\mathbb{T}$ (and hence that every curve in the
+family was modular), Wiles needed an upper bound on a finite algebraic
+obstruction group---a \emph{dual Selmer group}---measuring any potential
+discrepancy between the two rings; to obtain that bound, he had built a
+geometric bounding device called an ``Euler system'' (generalizing cohomology
+techniques of Victor Kolyvagin and Matthias Flach)~\cite{Wiles1995,Darmon2022}.
+At first the snag looked like a minor lemma awaiting routine tightening; by
+autumn it became clear that the Euler-system construction as written could not
+seal the required upper bound~\cite{Krantz2011}. In December 1993, Wiles
+released a candid public statement reporting that a calculation in the
+refereeing process remained incomplete.
+
+For ten months Wiles labored under intense public scrutiny---joined in early
+1994 by his former doctoral student Richard Taylor---attempting in vain to
+salvage the flawed Euler system~\cite{Krantz2011}. Finally, in September 1994,
+while re-examining the exact obstruction preventing Flach's bound from working,
+Wiles realized that the very condition blocking the Euler system sufficed to
+make an earlier auxiliary-prime approach (a horizontal Iwasawa-theory method
+Wiles had abandoned in 1991) force $R \cong \mathbb{T}$ directly without
+needing the Euler system at all~\cite{Wiles1995,Krantz2011}. Published across
+two companion papers by Wiles and by Taylor and Wiles in the May 1995
+\emph{Annals of Mathematics}, the repaired Taylor--Wiles ``patching'' method
+proved far simpler and more general than the discarded argument, becoming the
+standard instrument for modularity lifting across the Langlands
+Program~\cite{Wiles1995,Darmon2022}. Here peer review fulfilled its exact
+epistemic promise: an independent reader refused to wave past a technical
+claim, isolated the broken hinge, and prompted a superior proof.
+
+Yet mathematical history records a sobering counter-phenomenon whenever
+referees and readers \emph{miss} a decisive flaw: \term{reverse ledger
+migration}, the demotion of a published, communally accepted ``theorem'' back
+into the \emph{unproven ledger}\metaphorcallback{unproven-ledger} years or
+decades after publication when an unpatchable proof gap comes to light.
+Contrary to the popular image of mathematical theorems as irreversible deposits
+in an eternal vault, human certification is historically provisional.
+
+Sometimes reverse migration occurs within a single decade, as when Alfred Bray
+Kempe published a celebrated proof of the Four Color Conjecture in the
+\emph{American Journal of Mathematics} in 1879; accepted by Arthur Cayley and
+the wider mathematical world for eleven years, Kempe's argument unraveled in
+1890 when Percy John Heawood exhibited an explicit planar map showing that two
+alternating ``Kempe chains'' switched simultaneously around a five-neighbor
+region could entangle one another, salvaging the Five Color Theorem while
+returning Four Colors to open conjecture status for another eighty-six
+years~\cite{Tymoczko1979,Krantz2011}.
+
+Far more revealing for the sociology of mathematics are cases in which
+load-bearing structural results stand unchallenged for multiple generations
+before migrating backward---sometimes leaving permanent terminological relics
+behind. Consider \emph{Dehn's Lemma} in three-dimensional
+topology~\cite{Papakyriakopoulos1957}. In a landmark 1910 paper in
+\emph{Mathematische Annalen} on the topology of three-dimensional space and
+knot groups, Max Dehn stated and purported to prove a foundational geometric
+reduction: if a piecewise-linear map of a two-dimensional disk~$D$ into a
+$3$-manifold~$M$ embeds the boundary circle~$C$ without self-intersection (and
+possesses a clean collar neighborhood near~$C$), then $C$ bounds a genuinely
+embedded, self-intersection-free disk $D' \subset M$~\cite{Dehn1910,Papakyriakopoulos1957}.
+Dehn's Lemma immediately became \emph{load-bearing
+scaffolding}\metaphorcallback{load-bearing-scaffolding} for low-dimensional
+topology; from it Dehn deduced, for instance, an algebraic characterization of
+the unknot asserting that a tame knot $K \subset S^{3}$ is unknotted if and
+only if the fundamental group $\pi_{1}(S^{3} \setminus K)$ of its complement---%
+the algebra of closed loops threading around the knot in three-dimensional
+space---reduces to ordinary integer winding counts ($\cong \mathbb{Z}$).
+
+For nineteen years Dehn's Lemma stood as a proved theorem. Then in 1929,
+Hellmuth Kneser published a brief note in the \emph{Jahresbericht der Deutschen
+Mathematiker-Vereinigung} pointing out an irreparable gap in Dehn's geometric
+induction~\cite{Kneser1929,Papakyriakopoulos1957}. To eliminate double curves
+along which the singular disk~$D$ passed through itself, Dehn had applied a
+local cut-and-paste switching operation (\emph{Umschaltung}). Kneser showed
+that whenever the preimage curves on the parameter disk crossed triple points
+or linked non-disjointly, Dehn's local switch could create at least as many new
+branch singularities and triple intersections as it removed~\cite{Papakyriakopoulos1957}.
+
+Overnight, Dehn's 1910 theorem reverted to an open conjecture, taking every
+unconditional corollary built atop it back into conditional limbo. Remarkably,
+topologists continued calling the unproved conjecture ``Dehn's Lemma'' for the
+next twenty-eight years---an archival marker preserving its former rank even
+after demotion~\cite{Papakyriakopoulos1957}. Only in November 1956 (published
+in 1957) did Christos Papakyriakopoulos, working in quiet isolation at the
+Institute for Advanced Study, genuinely prove Dehn's Lemma (alongside the
+Sphere Theorem, followed by the Loop Theorem in a companion 1957
+paper)~\cite{Papakyriakopoulos1957}. Rather than attempting Dehn's surgery
+directly inside the original $3$-manifold~$M$, Papakyriakopoulos invented the
+\emph{tower construction}: repeatedly taking regular neighborhoods of the
+singular disk and unwrapping the surrounding $3$-manifold into simpler
+universal covering copies layer by layer until reaching a finite top where the
+lifted neighborhood is simply connected. Each completed tower strictly reduces
+the disk's singularity complexity by finite induction---either projecting a
+boundary $2$-sphere at the top of the tower down to a simpler singular disk
+when double curves remain tangled, or executing Dehn's 1910 switching cut
+safely once triple points vanish and preimage curves become simple closed
+loops~\cite{Papakyriakopoulos1957}.
+
+An even longer fifty-eight-year reverse migration befell \emph{Dulac's Problem}
+in dynamical systems, directly tied to the second half of Hilbert's Sixteenth
+Problem from Chapter~4~\cite{Hilbert1900,Ilyashenko1991}. Hilbert had asked for
+the maximum number and relative positions of ``limit cycles''---isolated closed
+solution curves---of a planar polynomial differential system
+\[
+\frac{dx}{dt} = P(x,y), \qquad \frac{dy}{dt} = Q(x,y),
+\]
+where $P$ and~$Q$ are real polynomials of degree~$n$. Even before anyone could
+ask for a uniform bound $H(n)$ across all degree-$n$ systems (a bound that
+remains open even for $n = 2$), a prior individual finiteness question had to
+be settled: can a \emph{single} polynomial system possess infinitely many limit
+cycles? By compactness of the Poincar\'e sphere, infinitely many limit cycles
+could exist only if they accumulated onto a singular ``polycycle'' composed of
+stationary points connected by separatrices (boundary solution curves linking
+those stationary points)~\cite{Ilyashenko1991}.
+
+In a celebrated 1923 memoir spanning more than a hundred pages in the
+\emph{Bulletin de la Soci\'et\'e Math\'ematique de France}, Henri Dulac claimed
+to rule out such accumulation completely, establishing that every individual
+planar polynomial system possesses at most finitely many limit
+cycles~\cite{Dulac1923}. For nearly six decades, ``Dulac's Theorem'' stood in
+monographs and survey lectures as the bedrock solved half of Hilbert's
+Sixteenth Problem.
+
+Then in 1981, the Moscow mathematician Yulij Sergeevich Ilyashenko discovered
+while scrutinizing Dulac's asymptotic expansions that the 1923 proof harbored a
+decisive analytic fallacy~\cite{Ilyashenko1991}. To test for limit cycles near
+a degenerate polycycle, one draws a short cross-section segment transverse to
+the flow and defines the \emph{first-return map} $P(x)$ by following a solution
+curve starting at position~$x$ once around the loop until it meets the segment
+again at $P(x)$; closed limit cycles correspond to fixed points $P(x) = x$, or
+equivalently zeros of the displacement function $\Delta(x) = P(x) - x$. Dulac
+had expanded $\Delta(x) = P(x) - x$ as an infinite asymptotic series of powers
+and logarithms (a Dulac series) and shown correctly that if infinitely many
+fixed points $\Delta(x_{k}) = 0$ accumulated at $x = 0$, every term of that
+asymptotic series had to vanish identically. From the vanishing of the
+asymptotic series, Dulac concluded that $\Delta(x) \equiv 0$ (that is,
+$P(x) \equiv x$) identically on an interval---forgetting that real smooth
+($C^{\infty}$) maps, unlike complex analytic functions, can differ from their
+asymptotic series by ``flat'' oscillatory terms such as
+$e^{-1/x}\sin(1/x)$, every derivative of which vanishes faster than any power
+of~$x$ at $0^{+}$ while the function still crosses zero (so that
+$P(x) = x + e^{-1/x}\sin(1/x)$ crosses $y = x$) infinitely
+often~\cite{Ilyashenko1991}.
+
+Fifty-eight years after entering the certified canon, ``Dulac's Theorem''
+migrated backward into the unproven ledger as \emph{Dulac's Problem}.
+Re-establishing finiteness required a decade of intensive research and two
+independent, book-length mathematical edifices completed in 1991--1992:
+Ilyashenko's geometric theory of ``superexact'' asymptotic series tracking
+complexified return maps across Stokes sectors to rule out flat oscillatory
+cancellation, and Jean \'Ecalle's algebraic theory of resurgent functions and
+alien-derivative summation methods~\cite{Ilyashenko1991,Ecalle1992}. Both
+Dehn's Lemma and Dulac's Problem turned out in the end to be true propositions;
+what failed for decades was the assumption that peer acceptance guarantees a
+gap-free deduction. Nor is reverse ledger migration merely a relic of early
+twentieth-century informal geometry: as contemporary proofs grow longer and
+more specialized, multi-year or multi-decade gaps still surface in modern
+research (such as the quasithin gap in the Classification of Finite Simple
+Groups, examined in Chapter~7), pointing directly toward the limits of human
+inspection.
+
+\section{Beyond the Human Span: Computer Proofs and Referee Exhaustion}
+
+In Dehn's and Dulac's memoirs, subtle local fallacies escaped human readers
+because geometric and asymptotic intuition bridged an unproved step too
+plausibly. During the final quarter of the twentieth century, human refereeing
+encountered a second, structural ceiling: valid arguments whose finite casework
+simply exceeded what any mortal reader could inspect.
+
+This ceiling was breached by the \term{computer-assisted proof}: a mathematical
+demonstration in which human reasoning reduces a universal proposition to a
+finite (or algorithmically bounded) collection of cases, inequalities, or
+symbolic identities whose exhaustive verification is executed by a digital
+computer program rather than step-by-step human
+reading~\cite{Tymoczko1979,MacKenzie2001}. That threshold was crossed publicly
+in July 1976, when Kenneth Appel and Wolfgang Haken (assisted in programming by
+John Koch) at the University of Illinois announced the resolution of the Four
+Color Conjecture---left open since Heawood's 1890 refutation of Kempe---proving
+that every planar map divided into contiguous regions can be colored with at
+most four colors so that no two regions sharing a boundary arc receive the same
+color~\cite{AppelHaken1977,Tymoczko1979}.
+
+Conceptually, Appel and Haken built upon the two-part strategy initiated by
+Kempe and refined over decades by George David Birkhoff and Heinrich Heesch.
+First, using Euler's polyhedral formula $V - E + F = 2$ from the Prologue and a
+``discharging'' procedure (an accounting rule shifting numerical weights from
+crowded vertices to sparse ones), they constructed an \emph{unavoidable set} of
+$1{,}936$ planar ring configurations in their 1976 announcement (trimmed to
+$1{,}834$ in their 1977 journal publication and to $1{,}476$ in their 1989
+monograph), proving that every planar triangulation must contain at least one
+configuration from the list. Second, each configuration in that unavoidable set
+had to be proved \emph{reducible}: any hypothetical minimal counterexample map
+containing it could be shrunk to a smaller counterexample via Kempe-chain color
+switches, yielding a proof by contradiction~\cite{AppelHaken1977}.
+
+The break with twenty-three centuries of Euclidean practice lay in how those
+two obligations met. Designing an unavoidable set small enough to check by hand
+left configurations too large to prove reducible; ensuring reducibility drove
+the list past a thousand configurations with ring sizes up to fourteen
+neighbors, each requiring intricate case-splitting over hundreds of thousands
+of boundary colorings. Appel, Haken, and Koch delegated both the discharging
+refinement and the reducibility checks to assembly-language programs run for
+roughly $1{,}200$ hours across IBM~370 mainframes~\cite{AppelHaken1977,MacKenzie2001}.
+No human being had read---or could read in a lifetime---the millions of elementary
+case verifications connecting the unavoidable set to contradiction.
+
+Three years later, in a 1979 \emph{Journal of Philosophy} essay that opened the
+modern philosophy of mechanized mathematics, Thomas Tymoczko argued that
+``if we accept the 4CT as a theorem, we are committed to changing the sense of
+`theorem', or, more to the point, to changing the sense of the underlying
+concept of `proof'\,''~\cite{Tymoczko1979}. Classical philosophy had treated
+three features of mathematical proof as inseparable: proofs were
+\emph{convincing} to rational specialists, \emph{formalizable} in principle
+inside an axiomatic calculus, and \emph{surveyable} by a human mathematician
+able to inspect every step and hold the logical architecture in
+mind~\cite{Tymoczko1979}. Appel and Haken's proof severed the third leg from
+the first two. Because no mathematician could survey the machine run directly,
+believing the Four Color Theorem rested in part on empirical trust that silicon
+registers had not suffered transient hardware faults and that custom assembly
+routines contained no hidden bug---a concern hardly idle given that minor
+typographical and micro-case slips repeatedly turned up in Appel and Haken's
+supplementary microfiche appendices and were patched on the
+fly~\cite{Tymoczko1979,MacKenzie2001}. Even when Neil Robertson, Daniel
+Sanders, Paul Seymour, and Robin Thomas produced a cleaner second-generation
+proof in 1996 reducing the unavoidable set to $633$ configurations checkable in
+a few hours on a personal workstation, they stated plainly that checking the
+$633$ reducibility certificates by hand remained humanly impractical.
+
+What the Four Color Theorem introduced in discrete graph combinatorics, the
+Kepler Conjecture extended to continuous Euclidean geometry and numerical
+optimization~\cite{Hales2005,MacKenzie2001}. In a 1611 New Year's pamphlet on
+six-cornered snowflakes (\emph{Strena seu de nive sexangula}), Johannes Kepler
+asserted that no packing of congruent spheres in three-dimensional Euclidean
+space achieves a higher asymptotic volume density than the familiar cannonball
+stacking (face-centered cubic packing), which fills exactly
+$\pi/\sqrt{18} \approx 0.74048$ of space~\cite{Hales2005,Krantz2011}. Easy to
+visualize in a greengrocer's bin and proved for regular lattice arrangements by
+Carl Friedrich Gauss in 1831, the general conjecture allowing irregular,
+non-periodic packings resisted proof for $387$ years.
+
+Following a 1953 program suggested by L\'aszl\'o Fejes T\'oth to reduce global
+density bounds to a giant finite-variable optimization problem over local
+Voronoi cells (the region of space closer to a given sphere's center than to
+any other), Thomas Hales and his doctoral student Samuel Ferguson announced a
+complete proof of the Kepler Conjecture in August 1998~\cite{Hales2005}. Their
+argument combined $250$ pages of dense geometric prose classifying planar
+``tame'' graphs representing local sphere clusters with roughly three gigabytes
+of computer code and data: automated graph generators enumerating thousands of
+candidate star configurations, rigorous interval-arithmetic routines (computing
+with guaranteed upper and lower brackets so floating-point rounding cannot
+masquerade as proof) bounding nonlinear trigonometric volume functions, and
+approximately $100{,}000$ linear programming problems ruling out every
+configuration denser than $\pi/\sqrt{18}$~\cite{Hales2005}.
+
+When Hales submitted the manuscript to the \emph{Annals of Mathematics}, the
+editors appointed an extraordinary twelve-member referee panel chaired by
+G\'abor Fejes T\'oth (son of L\'aszl\'o Fejes T\'oth)~\cite{Hales2017,Krantz2011}.
+For four years the panel held seminars, checked geometric reductions, and
+sampled code modules. Finally, in 2003, Fejes T\'oth delivered a candid verdict
+unprecedented in flagship pure-mathematics publishing: the referees reported
+that they were ``99\% certain'' that the proof of the Kepler Conjecture was
+correct, yet they had reached complete exhaustion and lacked the human capacity
+to certify the correctness of every line of unverified computer code and linear
+programming output~\cite{Hales2017,Krantz2011}.
+
+In pure mathematics, ``99\% certainty'' is a category error; a deductive
+theorem is not an actuarial forecast. Caught between rejecting a landmark
+breakthrough and certifying code its referees could not audit, the editors of
+the \emph{Annals of Mathematics} initially proposed printing an explicit
+cautionary disclaimer directly on Hales's paper. After strong objections from
+John Conway and other mathematicians against publishing a flagship theorem with
+an asterisked caveat, the journal dropped the attached disclaimer and published
+the $121$-page human-readable core of Hales's paper in 2005 without a caveat on
+the article itself (relegating the computational parts to \emph{Discrete \&
+Computational Geometry}), while adopting a separate general editorial policy
+noting that for computer-assisted papers, human referees check the conceptual
+framework without guaranteeing the absence of software bugs~\cite{Hales2005}.
+
+Dissatisfied with even an informal cloud of uncertainty, Hales drew the
+decisive institutional conclusion: if a proof relies on machine computation too
+vast for human referees to audit, then a far stricter machine must audit the
+proof down to foundational axioms~\cite{Hales2017}. That response inaugurated
+\term{formal certification}: translating an entire mathematical theorem
+statement and its proof---including every arithmetic bound, geometric lemma,
+and case split---into a symbolic proof assistant whose small, auditable logical
+kernel checks every elementary inference step mechanically without exception.
+In January 2003, Hales launched the \textsc{Flyspeck} project (an acronym
+derived from ``Formal Proof of Kepler''), estimating that full formalization
+might require twenty work-years~\cite{Hales2017}. Meanwhile, in December 2004
+(published 2008), Georges Gonthier and Benjamin Werner at Microsoft Research
+and INRIA completed a landmark formal certification of the
+Robertson--Sanders--Seymour--Thomas proof of the Four Color Theorem inside the
+Coq proof assistant, replacing custom ad-hoc C programs with kernel-verified
+constructive algebra~\cite{Gonthier2008}. In August 2014, Hales and twenty-one
+collaborators completed \textsc{Flyspeck} across the HOL Light and Isabelle
+theorem provers, retiring the 99\% caveat permanently~\cite{Hales2017}.
+
+Notice carefully, however, how formal certification interacts with Tymoczko's
+three pillars. Mechanical verification restores \emph{formalizability} and
+eliminates ad-hoc software bugs, yet it does not restore human
+\emph{surveyability} of millions of internal deduction steps. Instead, it
+shifts human scrutiny onto two narrower boundary questions: trusting that the
+proof assistant's tiny checking kernel is sound, and verifying that the formal
+definitions entered into Coq or HOL Light genuinely match the mathematical
+meaning of ``planar map'' or ``Euclidean sphere packing''---a correspondence
+problem that will become central in Part~IV. Referee exhaustion had prompted
+the rise of formal verification, yet computer-assisted proofs had strained peer
+review only by multiplying familiar elementary steps into the millions. A far
+more disorienting breakdown occurs when a claimed proof of a flagship
+conjecture uses zero computer casework, is written entirely by a respected
+human specialist in an insular private vocabulary, and brings communal
+verification to a complete halt.
+
+\section{Private Languages and Institutional Deadlock: The \emph{abc} Controversy}
+
+When author and community cease even to agree on whether a valid inference has
+been given, mathematics enters a \term{verification deadlock}: a persistent
+institutional split in which an author and a local circle declare a conjecture
+proved and formally published, while the broader specialist community rejects
+the proof as containing an unrepaired gap and continues to classify the
+conjecture as open.
+
+The sharpest verification deadlock in modern mathematics centers on the
+\emph{abc} conjecture, formulated in 1985 out of a discussion between Joseph
+Oesterl\'e and David Masser (and popularized in Oesterl\'e's 1988
+\emph{S\'eminaire Bourbaki} exposition)~\cite{Oesterle1988}. Its statement
+requires nothing beyond prime factorization. Given a positive integer~$n$,
+define its \emph{radical}, written $\operatorname{rad}(n)$, as the product of
+the distinct prime numbers dividing~$n$, stripping away all repeated exponents:
+for example, $\operatorname{rad}(16) = \operatorname{rad}(2^{4}) = 2$, and
+$\operatorname{rad}(72) = \operatorname{rad}(2^{3}\cdot 3^{2}) = 2 \cdot 3 = 6$.
+Ordinarily, if two coprime positive integers $a$ and~$b$ are divisible by high
+powers of small primes, their sum $c = a + b$ shows no tendency also to be
+divisible by high prime powers; addition scrambles multiplicative prime powers.
+Rare ``near-misses'' do occur, such as $1 + 8 = 9$ (that is, $1 + 2^{3} = 3^{2}$,
+where $c = 9 > \operatorname{rad}(1\cdot 8 \cdot 9) = 6$) or $3 + 125 = 128$
+($3 + 5^{3} = 2^{7}$, where $c = 128$ far exceeds
+$\operatorname{rad}(3\cdot 125 \cdot 128) = 30$). The \emph{abc} conjecture
+asserts that such multiplicative-additive alignments are strictly bounded in
+growth: for every positive real number $\varepsilon > 0$, there exists a
+constant $K_{\varepsilon} > 0$ such that for all triples $(a, b, c)$ of
+coprime positive integers satisfying $a + b = c$,
+\[
+c < K_{\varepsilon} \cdot \operatorname{rad}(abc)^{1 + \varepsilon}
+\text{~\cite{Oesterle1988}.}
+\]
+
+Within the architecture of Chapter~3, the \emph{abc} conjecture is an immense
+piece of \emph{load-bearing scaffolding}\metaphorcallback{load-bearing-scaffolding}
+in Diophantine geometry. It yields a three-line proof of Fermat's Last Theorem
+for all sufficiently large exponents: for any coprime positive integer solution
+$x^{n} + y^{n} = z^{n}$, one has $\operatorname{rad}(x^{n}y^{n}z^{n}) \le xyz < z^{3}$,
+requiring $z^{n} < K_{\varepsilon} z^{3(1+\varepsilon)}$, which forces an upper
+bound on~$n$ outright (with an effective, explicitly computable constant
+$K_{\varepsilon}$ making the threshold explicitly computable as well),
+alongside sweeping generalizations of Klaus Roth's theorem on rational
+approximations~\cite{Oesterle1988}---and, as Noam Elkies proved in 1991, an
+effective deduction of Gerd Faltings's finiteness theorem for rational points
+on higher-genus curves (curves whose complex surfaces have two or more
+handles).
+
+In August 2012, Shinichi Mochizuki of Kyoto University's Research Institute for
+Mathematical Sciences (RIMS) quietly uploaded four preprints totaling more than
+five hundred pages to his institutional home page, claiming a complete proof of
+the \emph{abc} conjecture (alongside Lucien Szpiro's and Paul Vojta's closely
+related height conjectures, which bound the arithmetic complexity of an
+elliptic curve's coefficients)~\cite{Mochizuki2021}. Mochizuki was no
+outsider sending speculative mail; educated at Princeton under Gerd Faltings,
+he had earned deep international standing in the 1990s by proving Alexander
+Grothendieck's anabelian conjecture for hyperbolic curves, showing that certain
+algebraic curves can be reconstructed solely from their arithmetic fundamental
+groups.
+
+When arithmetic geometers opened the four manuscripts, however, they confronted
+an unprecedented barrier to surveyability. Rather than writing in the shared
+post-Grothendieck language of schemes, stacks, and Galois cohomology---or
+providing a twenty-page expository blueprint illustrating his mechanism on a
+simplified model case---Mochizuki erected from scratch an insular, heavily
+neologistic formalism he called \emph{Inter-Universal Teichm\"uller Theory}
+(IUTT), populated by ``Hodge theaters,'' ``Frobenioids,'' ``$\Theta$-links,''
+``log-shells,'' and ``alien'' copies of rings and number fields where addition
+and multiplication were intentionally decoupled across distinct set-theoretic
+universes~\cite{Mochizuki2021,Granville2023}. Compounding the difficulty of
+five hundred pages of internal cross-references (plus hundreds of pages of
+prior preparatory papers), Mochizuki declined repeated invitations to lecture
+at international seminars outside Japan, maintaining that serious colleagues
+owed the work sustained line-by-line study in its own
+vocabulary~\cite{Granville2023}.
+
+For nearly six years the community attempted to bridge that communicative
+divide. International workshops convened at the Clay Mathematics Institute in
+Oxford in December 2015 and at RIMS in Kyoto in July 2016 brought leading
+arithmetic geometers together with Mochizuki's close expositors (including Ivan
+Fesenko and Yuichiro Hoshi), yet participants repeatedly reported that while
+Papers~I and~II established intricate categorical definitions, the deductive
+hinge in Paper~III converting abstract diagram comparisons into a concrete
+numerical inequality remained opaque.
+
+In March 2018, the deadlock sharpened into explicit refutation and
+counter-refutation. Peter Scholze---soon to receive the 2018 Fields Medal for
+his creation of perfectoid spaces---and the anabelian geometer Jakob Stix
+traveled to Kyoto for a week of intensive blackboard discussions with Mochizuki
+and Hoshi~\cite{ScholzeStix2018}. Five months later, Scholze and Stix released
+a ten-page technical report titled \emph{Why abc Is Still a
+Conjecture}~\cite{ScholzeStix2018}. Far from complaining merely about dense
+terminology, Scholze and Stix isolated a single proposition---Corollary~3.12
+of IUTT Paper~III---as harboring a fundamental, unrepairable logical
+flaw~\cite{ScholzeStix2018}.
+
+Stripped to its structural core, Mochizuki's strategy sought to bound an
+elliptic curve's arithmetic height by comparing the same arithmetic object
+across two deliberately rescaled measuring systems linked by a
+non-ring-preserving ``$\Theta$-link''---scaling local $p$-adic multiplicative
+Tate parameters~$q$ quadratically by $q \mapsto q^{j^{2}}$ for
+$j = 1, \dots, (\ell-1)/2$ relative to an auxiliary prime~$\ell$---and
+averaging log-volumes across the resulting
+indeterminacies~\cite{ScholzeStix2018,Joshi2025}. Scholze and Stix argued that
+in deriving Corollary~3.12 from Theorem~3.11, Mochizuki treated distinct
+isomorphic copies of local arithmetic objects on opposite sides of the
+$\Theta$-link as though they lived inside a single ambient container without
+carrying along the rescaling factor separating them---much like comparing
+lengths measured on two differently scaled rulers without applying the
+conversion factor between them. Once those distinct copies are labeled
+explicitly without conflation, the crucial quadratic scaling cancels out and
+the resulting inequality collapses to a trivial bound incapable of proving
+\emph{abc}~\cite{ScholzeStix2018}.
+
+In the Wiles--Katz episode of 1993, author and referee agreed on what
+constituted a valid step; once Katz pointed to the broken Euler-system bound,
+Wiles acknowledged the gap and spent a year repairing it. In Kyoto in 2018, no
+such convergence occurred. Mochizuki posted lengthy rejoinders rejecting Scholze
+and Stix's translation altogether, asserting that their simplification
+arbitrarily collapsed the ``multiradial'' architecture of IUTT and that
+Corollary~3.12 stood intact without a single changed symbol. Then in March
+2021, \emph{Publications of the Research Institute for Mathematical Sciences}
+(\emph{PRIMS})---the flagship journal of Kyoto University's RIMS, where
+Mochizuki himself served as editor-in-chief (formally recusing himself while
+departmental colleagues handled the submission)---published all four IUTT
+monographs totaling $721$ pages within a $723$-page special
+issue~\cite{Mochizuki2021}.
+
+Publication in a print journal failed to manufacture consensus; instead, it
+split the institutional ledger in two. Within Mochizuki's Kyoto school, the
+\emph{abc} conjecture is cited unconditionally as a proved theorem. Even
+sympathetic external re-examinations, such as Kirti Joshi's 2025 mathematical
+report seeking to reconstruct an arithmetic Teichm\"uller plurality via
+$p$-adic analytic geometry and perfectoid fields, concluded that Mochizuki's
+published papers left the existence of the required distinct structures
+unestablished as written while contesting Scholze and Stix's stronger
+impossibility claim~\cite{Joshi2025}. Across the broader international
+mathematical community---reflected in post-publication reviews in
+\emph{zbMATH}, conference surveys, and Andrew Granville's 2023 assessment of
+the episode---Mochizuki's refusal to bridge the conceptual gap with his peers
+violated the accessibility clause of the \emph{social
+compact}\metaphorcallback{social-compact}, leaving Corollary~3.12 unverified
+and the \emph{abc} conjecture open~\cite{Granville2023,ScholzeStix2018}.
+
+A natural question immediately connects this deadlock back to Section~5.3: if
+formal proof assistants like Coq and HOL Light resolved the Four Color and
+Kepler impasses down to foundational axioms, why have neither Mochizuki nor
+Scholze and Stix simply formalized Corollary~3.12 in Lean or Coq to settle the
+dispute mechanically? Two obstacles explain why formalization has not broken
+the stalemate. First, type-checking Corollary~3.12 would require encoding
+hundreds of pages of IUTT's bespoke definitions and preparatory papers into a
+formal library before a single line of Paper~III could even be stated. Second,
+and more fundamentally, a formal kernel forces every implicit identification
+between isomorphic copies---precisely the container conflation that Scholze and
+Stix allege---to be written out as an explicit, type-checked conversion map.
+An author who declines to translate his definitions into shared human terms
+rarely supplies the machine-readable translations either; formal kernels can
+adjudicate deductions only after a community agrees on what the formal
+definitions mean.
+
+Stepping back across Part~II, we can now see why endurance in the
+\emph{unproven ledger}\metaphorcallback{unproven-ledger} is simultaneously
+architectural and institutional. Conjectures survive across generations when
+they carry conditional towers or build general-purpose tools through productive
+failure (Chapter~3); they capture communal labor through curated dockets,
+zoning maps, and eponymous credit (Chapter~4); and their proposed resolutions
+live or die before a human tribunal subject to priority clashes, multi-decade
+oversights, finite reading spans, and communicative deadlocks (Chapter~5).
+Assuming that tribunal eventually reaches a verdict, however, what happens to
+the conjecture itself? As Part~III now shows, leaving the unproven ledger is
+far more varied---and far more instructive---than simply appending \emph{Q.E.D.}
+to a true guess.

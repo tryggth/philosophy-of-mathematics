@@ -1,0 +1,52 @@
+% =============================================================================
+% main.tex -- Master Monograph Shell for "Conjecture" (Volume I)
+% Pure 7-bit ASCII, standard pdfLaTeX build (Royal Octavo: 6.14in x 9.21in)
+% Build with TEXINPUTS=../../shared/latex//: pdflatex main.tex
+% =============================================================================
+\documentclass[11pt,twoside,openright]{book}
+
+\usepackage{tetralogy-octavo}
+
+% Approved metaphor anchor IDs for Volume I:
+% unproven-ledger | architectural-blueprint |
+% load-bearing-scaffolding | social-compact | post-proof-excavation
+
+% Book metadata
+\title{\Huge\bfseries Conjecture\\[0.6em]
+\Large\normalfont\itshape How Unsolved Problems Begin, Endure, and End}
+\author{James F. Walters}
+\date{2026}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\tableofcontents
+
+\input{ch00_prologue}
+
+\mainmatter
+
+\part{Genesis: How Conjectures Begin}
+\input{ch01_tables_machines}
+\input{ch02_analogies_margins}
+
+\part{Endurance and Sociology: Why Some Conjectures Survive}
+\input{ch03_scaffolding_failure}
+\input{ch04_lists_names_compact}
+\input{ch05_disputes_deadlocks}
+
+\part{Extinction and Aftermath: How Conjectures End}
+\input{ch06_counterexamples_small_numbers}
+\input{ch07_independence_aftermath}
+
+\part{The 2026 Inflection Point: Verification Without Comprehension}
+\input{ch08_kernels_manufacturing}
+\input{ch09_new_governance}
+
+\backmatter
+\input{ch10_epilogue}
+\input{references}
+\printindex
+
+\end{document}

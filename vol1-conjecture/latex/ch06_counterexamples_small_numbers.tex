@@ -1,0 +1,579 @@
+% =============================================================================
+% ch06_counterexamples_small_numbers.tex -- Chapter 6: Counterexamples and the
+% Treachery of Small Numbers
+% Part III: Extinction and Aftermath -- How Conjectures End
+% Target length: ~4,500 words | Pure 7-bit ASCII
+% =============================================================================
+
+\chapter{Counterexamples and the Treachery of Small Numbers}
+\label{ch:counterexamples-small-numbers}
+
+\epigraph{\itshape ``There are not enough small numbers to meet the many demands made upon them.''}{---Richard K. Guy, ``The Strong Law of Small Numbers'' (1988)}
+
+\section{Coincidence in Disguise: The Strong Law of Small Numbers}
+
+Popular accounts ordinarily treat the end of a conjecture as synonymous with
+its proof: after decades or centuries of struggle, a solver supplies the missing
+deductive chain and promotes the proposition into a theorem. Historically,
+however, entries leave the \emph{unproven
+ledger}\metaphorcallback{unproven-ledger} along far more varied routes.
+Conjectures backed by extensive numerical tables, unimpeachable heuristic
+analogies, and half a century of specialist consensus regularly end in abrupt
+falsification. Among the first million integers, coincidence wears the disguise
+of law.
+
+In a classic 1988 \emph{American Mathematical Monthly} essay, the number
+theorist and problem chronicler Richard K. Guy gave this inductive hazard its
+enduring name: the \term{Strong Law of Small Numbers}~\cite{Guy1988}. Borrowing
+the cadence of probability theory's Strong Law of Large Numbers, Guy observed
+that small non-negative integers---$0, 1, 2, 3, 4, \dots$---are severely
+overworked. Thousands of distinct algebraic, combinatorial, and geometric
+functions take small integer values on small integer inputs. Because the pool
+of small outputs is tiny, genuinely unrelated formulas routinely agree across
+their initial five, ten, or hundred cases purely for lack of numerical room to
+diverge~\cite{Guy1988}.
+
+An elementary geometric puzzle popularized by Leo Moser illustrates the trap in
+miniature~\cite{Guy1988}. Place $n$ points in general position around the
+circumference of a circle and connect every pair of points with a straight
+chord, choosing the points so that no three chords meet at a single interior
+intersection. Into how many regions $R(n)$ do those chords divide the disk?
+Direct inspection of the first five cases yields a sequence every student
+recognizes at sight:
+\[
+R(1) = 1, \quad R(2) = 2, \quad R(3) = 4, \quad R(4) = 8, \quad R(5) = 16.
+\]
+Doubling at every step appears unmistakable, tempting the observer to conjecture
+$R(n) = 2^{n-1}$ for all $n \ge 1$. Drawing a sixth point and counting carefully
+gives $R(6) = 31$, refuting the power-of-two guess on the spot~\cite{Guy1988}.
+Euler's planar graph formula $V - E + F = 2$ from the Prologue explains why:
+interior chord intersections correspond to quadruples of boundary points
+(giving $V = n + \binom{n}{4}$ vertices), while pairs of boundary points
+correspond to the $\binom{n}{2}$ whole chords. Because each interior crossing
+subdivides two chords and thereby adds two segments, the graph has
+$E = n + \binom{n}{2} + 2\binom{n}{4}$ edges (counting the $n$ boundary arcs),
+so the number of interior regions $R(n) = F - 1 = E - V + 1$ obeys the quartic
+polynomial
+\[
+R(n) = \binom{n}{0} + \binom{n}{2} + \binom{n}{4}.
+\]
+By the Binomial Theorem, the sum of all even-indexed binomial coefficients
+across row~$n$ equals $2^{n-1}$. For $n \le 5$, no binomial coefficient of
+index~$6$ or higher is nonzero, so the truncated three-term polynomial mimics
+$2^{n-1}$ identically; at $n = 6$, the missing $\binom{6}{6} = 1$ term finally
+falls due, leaving $32 - 1 = 31$~\cite{Guy1988}.
+
+Moser's circle misleads only up to $n = 5$. Far more instructive for
+mathematical practice is an \term{eventual counterexample}: a specific object
+$n_{0}$ violating a universal predicate $\forall n,\, P(n)$ only after $P(n)$
+has held true across an initial segment $n < n_{0}$ large enough to persuade
+experienced mathematicians that $P(n)$ represents a genuine structural law.
+When an eventual counterexample strikes in research mathematics, its delayed
+appearance almost never reflects blind bad luck; rather, $n_{0}$ marks the exact
+threshold where a new arithmetic or combinatorial degree of freedom becomes
+available for the first time.
+
+Consider the coefficients of the \term{cyclotomic polynomial} $\Phi_{n}(x)$, the
+monic irreducible polynomial with integer coefficients whose complex roots are
+the primitive $n$-th roots of unity $e^{2\pi i k/n}$ (with $1 \le k \le n$
+coprime to~$n$)---that is, the solutions of $x^{n} = 1$ that were not already
+roots of $x^{m} = 1$ for any smaller positive integer~$m$---obtained
+algebraically by factoring $x^{n} - 1$ over the integers~\cite{Migotti1883}.
+Its degree equals the count of integers up to~$n$ sharing no common factor
+with~$n$. Computing $\Phi_{n}(x)$ for small values of~$n$ produces polynomials
+of austere regularity:
+\begin{align*}
+\Phi_{1}(x) &= x - 1, &
+\Phi_{2}(x) &= x + 1, &
+\Phi_{3}(x) &= x^{2} + x + 1, \\
+\Phi_{4}(x) &= x^{2} + 1, &
+\Phi_{6}(x) &= x^{2} - x + 1, &
+\Phi_{12}(x) &= x^{4} - x^{2} + 1.
+\end{align*}
+Continuing the calculation by hand through $n = 20$, $n = 50$, and $n = 100$,
+every nonzero coefficient of every cyclotomic polynomial is $+1$ or $-1$; no
+integer of absolute value~$2$ or larger ever appears~\cite{Migotti1883}. So
+persistent is this pattern across the first hundred polynomials that
+nineteenth-century observers conjectured that every coefficient of every
+$\Phi_{n}(x)$ belongs to the set $\{-1, 0, 1\}$.
+
+The conjecture holds through $n = 104$ and fails at $n = 105 = 3 \cdot 5 \cdot 7$,
+where Adolph Migotti observed in 1883 that $\Phi_{105}(x)$---a polynomial of
+degree $(3 - 1)(5 - 1)(7 - 1) = 48$---contains the terms $-2x^{7}$ and
+$-2x^{41}$~\cite{Migotti1883}. Half a century later, in 1936, Issai Schur proved
+(in a note communicated by Emma Lehmer) that far from staying bounded by~$1$,
+the coefficients of cyclotomic polynomials become arbitrarily large as $n$
+varies~\cite{Migotti1883}. Why did the illusion survive intact up to $104$ and
+fail precisely at $105$? Elementary prime factorization supplies the exact
+diagnosis. Factors of~$2$ and repeated prime powers merely flip alternating
+signs (substituting $-x$ for~$x$) or space out existing terms (substituting
+$x^{p^{k-1}}$ for~$x$) without altering coefficient magnitudes, and a theorem of
+Migotti proves deductively that whenever $n$ is divisible by at most \emph{two}
+distinct odd primes, every coefficient of $\Phi_{n}(x)$ must lie in
+$\{-1, 0, 1\}$~\cite{Migotti1883}. To encounter three distinct odd prime factors
+simultaneously, an integer must be at least $3 \cdot 5 \cdot 7 = 105$. Every
+check below $105$ had tested a restricted two-prime regime while appearing to
+sample all integers.
+
+Even the sharpest architectural judgment can fall prey to small-range scarcity
+when Diophantine equations grow sparse in higher degrees. In 1769, seeking a
+broad structural generalization of Fermat's margin claim from Chapter~2 (which
+asserts that $a^{n} + b^{n} = c^{n}$ has no positive integer solutions for
+$n \ge 3$), Leonhard Euler conjectured that for every exponent $n \ge 3$,
+summing fewer than~$n$ positive $n$-th powers can never yield an $n$-th power:
+in particular, at least four fourth powers are required to sum to a fourth
+power, and at least five fifth powers to sum to a fifth
+power~\cite{LanderParkin1966,Elkies1988}.
+
+For nearly two centuries, Euler's Sum of Powers Conjecture stood unchallenged
+in the unproven ledger. Then in 1966, Leon J. Lander and Thomas R. Parkin
+programmed a Control Data Corporation 6600 mainframe to search systematically
+for fifth-power sums and published one of the shortest papers in mathematical
+history---two sentences and one displayed equation in the \emph{Bulletin of the
+American Mathematical Society}---refuting Euler's conjecture for $n = 5$
+outright~\cite{LanderParkin1966}:
+\[
+27^{5} + 84^{5} + 110^{5} + 133^{5} = 144^{5}.
+\]
+Even after $n = 5$ fell to machine enumeration, the case $n = 4$ ($A^{4} + B^{4}
++ C^{4} = D^{4}$) resisted brute-force search for another twenty years: whereas
+the fifth-power hit stopped at $144$, checking triples $(A, B, C)$ up to a
+bound~$N$ of several hundred thousand scales naively as~$N^{3}$---tens of
+quadrillions of combinations, far beyond 1960s and 1970s computing loops and
+lookup memory. In 1986 (published 1988), Noam Elkies refuted $n = 4$ not by
+blind enumeration, but by treating $A^{4} + B^{4} + C^{4} = D^{4}$ as a
+three-dimensional curved algebraic surface, finding an elliptic curve lying on
+it whose rational points generate infinitely many fractional solutions, and
+applying lattice basis reduction (an algorithmic method for finding unusually
+short integer vectors in high-dimensional grids) to pull out an explicit
+integer counterexample~\cite{Elkies1988}:
+\[
+2{,}682{,}440^{4} + 15{,}365{,}639^{4} + 18{,}796{,}760^{4}
+= 20{,}615{,}673^{4},
+\]
+proving simultaneously that infinitely many coprime counterexamples exist
+(shortly after which Roger Frye used Elkies's geometric constraints to find the
+unique smallest solution, $95{,}800^{4} + 217{,}519^{4} + 414{,}560^{4} =
+422{,}481^{4}$)~\cite{Elkies1988}. In degree~$4$, sparse rational geometry had
+mimicked impossibility across every hand-computable integer.
+
+\section{Beyond the Horizon of Computation: Skewes, P\'olya, and Mertens}
+
+Counterexamples at $n = 105$, $144^{5}$, or $422{,}481^{4}$ invite a reassuring
+technological moral: eighteenth- and nineteenth-century mathematicians were
+misled only because hand tables stopped at a few thousand, whereas modern
+clusters checking $10^{18}$ cases surely push past accidental coincidences.
+Analytic number theory refutes that reassurance decisively. Arithmetic
+regularities can persist unbroken across every integer accessible to direct
+digital enumeration and still fail with mathematical certainty hundreds of
+orders of magnitude higher up the number line.
+
+Return to Carl Friedrich Gauss's prime-counting table from Chapter~1. Across
+every block of a thousand integers Gauss tallied up to three million, his
+offset logarithmic integral $\operatorname{Li}(x) = \int_{2}^{x} dt/\ln t$
+slightly \emph{overestimated} the true prime count
+$\pi(x)$~\cite{Tschinkel2006}. That offset integral differs by a small additive
+constant from Euler's principal-value logarithmic integral
+$\operatorname{li}(x) = \mathrm{p.v.}\int_{0}^{x} dt/\ln t \approx
+\operatorname{Li}(x) + 1.045$: whereas $\operatorname{li}(x) > \pi(x)$ holds
+from $x = 2$ onward, the offset integral $\operatorname{Li}(x)$ starts at~$0$
+and overtakes $\pi(x)$ permanently only from $x = 8$. Bernhard Riemann noticed
+the persistent excess of the logarithmic integral over $\pi(x)$ in 1859, and
+analytic bounds derived from verified zeros of $\zeta(s)$ by Jan B\"uthe (2018)
+have proved rigorously that $\pi(x) < \operatorname{li}(x)$ holds without a
+single exception for every integer $2 \le x \le 10^{19}$ (and $\pi(x) <
+\operatorname{Li}(x)$ for all $8 \le x \le 10^{19}$)~\cite{BaysHudson2000,Buthe2018}.
+Judged by nineteen orders of magnitude of unbroken agreement, the conjecture
+that $\pi(x) < \operatorname{li}(x)$ for all $x \ge 2$ possesses stronger finite
+backing than any manual ledger could ever inspect.
+
+Yet in 1914, J.~E. Littlewood proved unconditionally that the inequality is
+false: as $x$ tends to infinity, the difference $\pi(x) - \operatorname{li}(x)$
+(and likewise $\pi(x) - \operatorname{Li}(x)$) changes sign infinitely
+often~\cite{Littlewood1914}. Riemann's 1859 explicit formula reveals why the
+first sign change hides so far out of sight. When $\pi(x)$ is expanded in terms
+of $\operatorname{li}(x)$, its leading secondary term is
+$-\frac{1}{2}\operatorname{li}(x^{1/2})$, a steady downward bias of rough size
+$-\sqrt{x}/\ln x$ coming from squares of primes, pitted against an infinite sum
+of oscillatory terms $-\operatorname{li}(x^{\rho})$ indexed by the nontrivial
+complex zeros $\rho = \beta + i\gamma$ of
+$\zeta(s)$~\cite{Riemann1859,BaysHudson2000}. Because $x^{\beta + i\gamma} =
+x^{\beta} e^{i\gamma \ln x}$, each complex zero contributes a periodic
+oscillation in $\ln x$ of amplitude $x^{\beta}$ and phase angle
+$\gamma \ln x$. If the Riemann Hypothesis fails, a zero with $\beta > 1/2$
+eventually overtakes $x^{1/2}$ easily; if the Riemann Hypothesis holds, every
+oscillatory term has comparable amplitude $x^{1/2}/(|\rho|\ln x)$ with slowly
+varying phase $\gamma \ln x$. Overcoming the $-\frac{1}{2}$ bias then requires
+hundreds of unsynchronized periodic terms $\gamma_{k}\ln x$ to add together
+with the same sign at once---a Dirichlet simultaneous-approximation event whose
+logarithm $\ln x$ must itself grow enormous, pushing $x$ to doubly or triply
+exponential heights~\cite{Littlewood1914,Skewes1955}.
+
+In 1933, Littlewood's student Stanley Skewes computed the first explicit upper
+bound on the earliest crossing under the assumption of the Riemann Hypothesis,
+obtaining $x < e^{e^{e^{79}}} \approx 10^{10^{10^{34}}}$, and in 1955 eliminated
+the unproved hypothesis by splitting into two exhaustive cases---either an
+off-line zero exists below a computable height and forces an early crossing, or
+no such zero exists there and the simultaneous-alignment argument takes
+over---to obtain the unconditional Skewes number
+$10^{10^{10^{964}}}$~\cite{Skewes1955}. Subsequent high-precision computations
+of millions of zeta zeros allowed R.~Sherman Lehman (1966), Herman te Riele
+(1987), and Carter Bays and Richard Hudson (2000) to locate a simultaneous sign
+alignment near $x \approx 1.39822 \times 10^{316}$, where more than $10^{153}$
+consecutive integers are proved to satisfy $\pi(x) >
+\operatorname{li}(x)$~\cite{BaysHudson2000}. Even reduced from
+$10^{10^{10^{964}}}$ to $10^{316}$, the crossing sits permanently beyond
+individual integer enumeration, and to this day not a single specific integer~$x$
+is known with certainty to satisfy $\pi(x) > \operatorname{li}(x)$---the exact
+logarithmic-scale illusion that also conceals Andrew Granville's larger prime
+gaps and Hensley and Richards's prime clusters from Chapter~1~\cite{HensleyRichards1974}.
+
+Littlewood's theorem overturned an empirical expectation through a
+\term{non-constructive disproof}: a deductive argument proving that the set of
+counterexamples to a universal conjecture is nonempty while exhibiting no
+explicit member of that set. In twentieth-century analytic number theory,
+non-constructive disproof repeatedly dismantled conjectures whose smallest
+violations lay beyond direct inspection. In 1919, George P\'olya observed that
+among integers up to $1{,}500$, at least half factor into an odd number of
+primes (counted with multiplicity)---that is, odd prime factorizations occur at
+least as often as even ones: writing $\lambda(n) = (-1)^{\Omega(n)}$ for
+Liouville's prime-multiplicity parity function, its cumulative sum $L(x) =
+\sum_{n \le x} \lambda(n)$ satisfied $L(x) \le 0$ for every $x \ge 2$ checked
+up to $600{,}000$~\cite{Haselgrove1958}. In 1958, C.~Brian Haselgrove adapted
+Albert Ingham's integral-averaging (Tauberian) method---translating zeta zeros
+computed on EDSAC-1 and the Manchester Mark~1 into smoothed averages of $L(x)$
+whose sign reversals force $L(x)$ itself to turn positive---to prove
+non-constructively that $L(x) > 0$ infinitely often, two years before Lehman
+isolated a positive region near $9.06 \times 10^{8}$ and twenty-two years before
+Minoru Tanaka pinned the exact smallest counterexample at
+$x = 906{,}150{,}257$~\cite{Haselgrove1958}.
+
+Far more consequential---both in structural stakes and in numerical
+remoteness---was the 1985 refutation of the Mertens
+Conjecture~\cite{OdlyzkoTeRiele1985}. The M\"obius function $\mu(n)$ assigns
+$\mu(1) = 1$, sets $\mu(n) = 0$ whenever $n$ is divisible by the square of a
+prime, and sets $\mu(n) = (-1)^{k}$ when $n$ is the product of~$k$ distinct
+primes; its cumulative sum is the Mertens function $M(x) = \sum_{n \le x}
+\mu(n)$. Because Euler's product identity inverts to give $\sum_{n=1}^{\infty}
+\mu(n)n^{-s} = 1/\zeta(s)$ for $\operatorname{Re}(s) > 1$, zeros of $\zeta(s)$
+act as blow-up poles of $1/\zeta(s)$. Keeping the partial sums $M(x)$ tightly
+canceled---roughly on the $\sqrt{x}$ scale of a balanced coin-flip walk---thus
+rules out any zero to the right of the critical line $\operatorname{Re}(s) =
+1/2$: a 1912 theorem of Littlewood establishes that the Riemann Hypothesis is
+logically equivalent to the asymptotic growth bound $|M(x)| = O(x^{1/2 +
+\varepsilon})$ (bounded by a constant multiple of $x^{1/2 + \varepsilon}$) for
+every $\varepsilon > 0$~\cite{OdlyzkoTeRiele1985}.
+
+In an 1885 letter to Charles Hermite, Thomas Joannes Stieltjes claimed to have a
+proof of the much cleaner bound $M(x) = O(x^{1/2})$, and in 1897 Franz Mertens
+compiled a fifty-page numerical table of $\mu(n)$ and $M(x)$ up to $x = 10{,}000$,
+observing that $|M(x)| < \sqrt{x}$ held across the entire range and pronouncing
+the strict inequality ``very probable'' for all $x > 1$~\cite{OdlyzkoTeRiele1985}.
+Here was a conjecture carrying immense \emph{load-bearing
+scaffolding}\metaphorcallback{load-bearing-scaffolding} on one side: if
+$|M(x)| < \sqrt{x}$ held for all $x > 1$, the Riemann Hypothesis followed in two
+lines. Throughout the twentieth century, expanding computer searches seemed to
+corroborate Mertens's inequality effortlessly; up to $x = 10^{10}$, the ratio
+$|M(x)|/\sqrt{x}$ never even reached $0.60$.
+
+Yet in 1985, Andrew Odlyzko and Herman te Riele proved unconditionally that the
+Mertens Conjecture is false~\cite{OdlyzkoTeRiele1985}. Assuming the Riemann
+Hypothesis and simplicity of the zeta zeros (meaning no repeated zeros, since if
+either assumption failed, $|M(x)|/\sqrt{x}$ was already classically known to be
+unbounded), Odlyzko and te Riele represented weighted averages of
+$M(x)/\sqrt{x}$ in logarithmic variables $y = \ln x$ as a finite trigonometric
+sum over the first seventy nontrivial zeta zeros $\rho_{k} = 1/2 + i\gamma_{k}$.
+To find a value of $y = \ln x$ bringing seventy incommensurable frequencies
+$\gamma_{k}y$ simultaneously close to target angles modulo $2\pi$, they ran the
+newly invented Lenstra--Lenstra--Lov\'asz (LLL) polynomial-time lattice
+basis-reduction algorithm on a Cray-1 supercomputer using $100$-decimal-place
+zero tables computed on a CDC~CYBER~750. By finding unusually short vectors in
+a high-dimensional grid, LLL converted simultaneous phase alignment into a fast
+geometric search and produced a rigorous $65$-digit value $y_{0} \approx 10^{65}$
+(corresponding to an integer $x_{0} = e^{y_{0}}$ with roughly $10^{65}$ digits)
+at which the weighted trigonometric sum exceeded
+$1.06$~\cite{OdlyzkoTeRiele1985}. Their theorem established
+\[
+\limsup_{x \to \infty} \frac{M(x)}{\sqrt{x}} > 1.06
+\qquad\text{and}\qquad
+\liminf_{x \to \infty} \frac{M(x)}{\sqrt{x}} < -1.009
+\text{~\cite{OdlyzkoTeRiele1985},}
+\]
+meaning that $M(x)/\sqrt{x}$ rises above $1.06$ and drops below $-1.009$
+infinitely often. J\'anos Pintz (1987) and Tadej Kotnik and te Riele (2006)
+subsequently showed that the first violation of $|M(x)| \le \sqrt{x}$ occurs
+somewhere below $\exp(1.59 \times 10^{40})$, while exhaustive searches up to
+$10^{16}$ remain below $0.58$ and targeted calculations past $10^{19}$ still
+hover below $0.59$ (peaking near $0.586$). Equally important for the
+architecture of conjectures, refuting Mertens's rigid constant~$1$ left the
+Riemann Hypothesis completely untouched: probabilistic models of zeta-zero
+phases suggest that $|M(x)|/\sqrt{x}$ actually grows like $(\ln\ln\ln x)^{5/4}$
+without bound (a function that reaches barely $1.37$ even at $x = 10^{16}$),
+entirely compatible with $|M(x)| = O(x^{1/2+\varepsilon})$. Mertens had mistaken
+the sluggishness of an iterated logarithm across human-sized tables for an
+absolute ceiling of~$1$.
+
+One might still attribute Skewes's and Mertens's scale illusions to the delicate
+oscillatory cancellation and alignment of infinitely many complex zeta zeros
+across logarithmic scales. Finite discrete structures like graphs, however,
+sustain half-century illusions of their own---even when a continuous fractional
+version of the conjecture has been proved unconditionally.
+
+\section{Combinatorial Reversals and Deceptive Relaxations: Tait and Hedetniemi}
+
+Discrete graph theory harbors an equally deceptive trap: small graphs obey
+cramped topological and pigeonhole constraints that disappear once vertex counts
+grow exponentially large, while proved continuous relaxations can reinforce a
+false discrete conjecture for decades~\cite{Mazur2012,Shitov2019}.
+
+A classic structural reversal ended Peter Guthrie Tait's 1880--1884 approach to
+the Four Color Conjecture~\cite{Tutte1946}. Recall from Chapter~5 that
+four-coloring the faces of a planar map reduces via vertex splitting (replacing
+junctions of degree four or higher with small faces) to four-coloring the faces
+of a $3$-connected cubic planar graph---a planar graph in which every vertex has
+exact degree~$3$ and removing any two vertices leaves the graph connected. Tait
+observed a crisp sufficient condition: if such a cubic planar graph possesses a
+\emph{Hamiltonian cycle}---a single closed loop passing through every vertex of
+the graph exactly once---then the cycle slices the plane into an inside and an
+outside whose faces can each be two-colored alternately, yielding a four-coloring
+immediately~\cite{Tutte1946}. Testing every familiar polyhedron from antiquity
+onward---the cube, dodecahedron, truncated icosahedron, and dozens of larger
+planar cages---Tait found a Hamiltonian cycle every time and conjectured
+(1880--1884) that \emph{every} $3$-connected cubic planar graph is
+Hamiltonian~\cite{Tutte1946}.
+
+Had Tait's Conjecture held, the Four Color Theorem would have required neither
+IBM~370 mainframes nor $1{,}476$ reducible configurations. For more than six
+decades the conjecture survived every hand-drawn polyhedral test. Then in 1946,
+William Thomas Tutte refuted it with a compact $46$-vertex
+counterexample~\cite{Tutte1946}. Tutte first constructed a $15$-vertex
+triangular ``fragment'' possessing the subtle property that any Hamiltonian path
+entering and exiting the fragment had to pass through its top apex corner.
+Joining three copies of that $15$-vertex fragment to a single central vertex of
+degree~$3$ produced a $3$-connected cubic planar graph on $3 \times 15 + 1 = 46$
+vertices: any hypothetical Hamiltonian cycle would have to traverse all three
+fragments through their apices, requiring the central vertex to accommodate
+three incident cycle edges whereas every vertex on a simple cycle has
+degree~$2$~\cite{Tutte1946}. Later work in the 1960s by Joshua Lederberg, David
+Barnette, and Juraj Bos\'ak constructed $38$-vertex counterexamples, and in 1988
+Derek Holton and Brendan McKay proved that $38$ vertices is the exact minimum
+size of a counterexample to Tait's Conjecture---explaining why decades of small
+polyhedral drawings never encountered the obstruction.
+
+Still more instructive for the epistemology of plausible reasoning is the
+fifty-three-year rise and five-page fall of Stephen Hedetniemi's 1966
+conjecture on vertex-coloring graph products, previewed in
+Chapter~1~\cite{Shitov2019}. Recall that the chromatic number $\chi(G)$ of a
+graph~$G$ is the minimum number of colors needed to label its vertices so that
+no edge joins two vertices of the same color. Given two finite simple graphs $G$
+and~$H$, their categorical (or tensor) product $G \times H$ has vertex set
+$V(G) \times V(H)$, with $(u_{1}, v_{1})$ adjacent to $(u_{2}, v_{2})$ if and
+only if $u_{1}$ is adjacent to $u_{2}$ in~$G$ \emph{and} $v_{1}$ is adjacent to
+$v_{2}$ in~$H$~\cite{Shitov2019}.
+
+If $G$ admits a proper coloring with~$c$ colors, assigning each pair $(u, v)$
+the color of its first coordinate~$u$ properly colors $G \times H$ with~$c$
+colors; symmetry in~$H$ immediately gives the elementary upper bound
+\[
+\chi(G \times H) \le \min\{\chi(G), \chi(H)\}.
+\]
+In his 1966 doctoral dissertation, Hedetniemi conjectured that equality holds
+for all finite graphs: $\chi(G \times H) = \min\{\chi(G), \chi(H)\}$, or
+contrapositively, the product of two graphs uncolorable with~$c$ colors is
+never itself $c$-colorable~\cite{Shitov2019}.
+
+For more than half a century, Hedetniemi's Conjecture accumulated almost every
+hallmark of plausibility short of proof. It held trivially for $\min\{\chi(G),
+\chi(H)\} \le 3$, was proved by Mohamed El-Zahar and Norbert Sauer in 1985 when
+the minimum is~$4$, and held across wide families of structured graphs~\cite{Shitov2019}.
+Most persuasively of all, in 2011 Xuding Zhu proved unconditionally that the
+\emph{fractional version} of Hedetniemi's Conjecture is true for every pair of
+graphs~\cite{Zhu2011,Shitov2019}.
+
+A \term{fractional relaxation} of a discrete combinatorial problem replaces
+integer choices ($0$ or~$1$ membership in a color class) with non-negative real
+weights summing to at least~$1$ at every vertex, thereby converting an integer
+constraint problem into a continuous linear program. Under fractional coloring,
+one assigns fractional weights to \emph{independent sets} of vertices---subsets
+containing no pair of adjacent vertices, which serve as valid single-color
+classes; the minimum total weight defines the fractional chromatic number
+$\chi_{f}(G) \le \chi(G)$. Zhu's 2011 theorem established the exact identity
+\[
+\chi_{f}(G \times H) = \min\{\chi_{f}(G), \chi_{f}(H)\}
+\text{~\cite{Zhu2011}.}
+\]
+Viewed through George P\'olya's and Barry Mazur's top-down reasoning from
+consequence (Chapter~1), proving a non-trivial continuous consequence across all
+graphs appeared to confirm that the algebraic structure of categorical products
+aligned squarely behind Hedetniemi's discrete claim.
+
+In May 2019, Yaroslav Shitov refuted Hedetniemi's Conjecture in a five-page
+paper requiring no computer assistance whatever~\cite{Shitov2019}. Shitov
+analyzed the classical \emph{exponential graph} $E_{c}(\Gamma)$ whose vertices
+are all functions $\phi \colon V(\Gamma) \to \{1, \dots, c\}$, with two
+functions $\phi$ and $\psi$ joined by an edge whenever $\phi(x) \neq \psi(y)$
+for every edge $\{x, y\}$ of~$\Gamma$~\cite{Shitov2019}. Evaluating each pair
+by $(x, \phi) \mapsto \phi(x)$ automatically produces a proper $c$-coloring of
+$\Gamma \times E_{c}(\Gamma)$---for whenever $(x, \phi)$ and $(y, \psi)$ are
+adjacent in the product, $\{x, y\}$ is an edge of~$\Gamma$ and $\phi(x) \neq
+\psi(y)$ by definition, so they receive distinct colors. Hedetniemi's
+Conjecture therefore fails for~$c$ if and only if some graph~$\Gamma$ satisfies
+both $\chi(\Gamma) > c$ and $\chi(E_{c}(\Gamma)) > c$~\cite{Shitov2019}.
+
+Starting from a finite graph~$G$ with no short cycles (girth $> 6$, yet
+arbitrarily large chromatic number by Erd\H{o}s's probabilistic theorem from
+Chapter~3), Shitov formed the strong blowup $\Gamma = G \boxtimes K_{q}$---%
+replacing each vertex of~$G$ by a tightly connected cluster of~$q$ mutually
+adjacent vertices (a complete graph $K_{q}$) and joining every vertex of one
+cluster to every vertex of every neighboring cluster. Setting
+$c = \lceil 3.1q \rceil$, he used two pages of pigeonhole counting on majority
+color classes to locate inside $E_{c}(G \boxtimes K_{q})$ a large \emph{clique}
+(a set of vertices in which every pair is joined by an edge) together with an
+uncolorable neighborhood, proving both factors had chromatic number strictly
+exceeding~$c$ while their product was $c$-colorable~\cite{Shitov2019}. Over the
+next three years, Marcin Wrochna, Xuding Zhu, Xiaoyu He, Yuval Wigderson,
+Claude Tardif, and Shitov tightened the construction: Wrochna and Zhu drove the
+asymptotic ratio $\chi(G \times H)/\min\{\chi(G), \chi(H)\}$ down to
+$1/2 + o(1)$ (leaving open whether it can drop below~$1/2$, let alone approach
+zero), and---more than three years after Shitov's preprint---Claude Tardif
+(2023) brought counterexamples all the way down to $c = 4$ (two $5$-chromatic
+graphs whose product is $4$-chromatic), leaving El-Zahar and Sauer's 1985
+theorem for $\min \le 4$ as the exact ceiling where the conjecture holds (with
+$\min = 5$ as the sharp threshold of failure). Shitov's graphs possessed
+exponentially many vertices ($c^{q|V(G)|}$), placing them utterly out of reach
+of small-graph enumeration, while Zhu's true fractional equality had measured
+real-valued averages that masked discrete pigeonhole collisions.
+
+\section{Dimensional Horizons and the Lone Holdout: Borsuk and Keller}
+
+Alongside integer magnitude and vertex cardinality stands a third axis along
+which low-case experience misleads mathematical judgment: spatial dimension~$d$.
+Human geometric intuition is trained almost entirely in dimensions $d = 1, 2,$
+and~$3$, where spheres, cubes, and convex polyhedra obey tight metric packing
+constraints. A \term{dimensional horizon} is a critical spatial dimension
+$d_{0}$ below which geometric rigidity compels a conjecture to hold, and at or
+above which exponential combinatorial degrees of freedom generate
+counterexamples with no low-dimensional counterpart. We met one dimensional
+horizon in Chapter~3 when the manifold \emph{Hauptvermutung} held for $d \le 3$
+before failing across all $d \ge 5$~\cite{KirbySiebenmann1977}. In discrete and
+convex geometry, dimensional horizons regularly sever low-dimensional truth from
+high-dimensional falsity.
+
+In 1933, Karol Borsuk proved via the topological Borsuk--Ulam theorem that a
+solid $d$-dimensional ball in $\mathbb{R}^{d}$ cannot be partitioned into~$d$
+pieces of strictly smaller diameter, whereas slicing a ball (or a regular
+$d$-simplex, the $d$-dimensional analog of an equilateral triangle or
+tetrahedron) symmetrically into $d + 1$ pieces shrinks its diameter cleanly;
+accordingly, Borsuk asked whether \emph{every} bounded subset $S \subset
+\mathbb{R}^{d}$ of positive diameter can be partitioned into $d + 1$ sets of
+strictly smaller diameter~\cite{KahnKalai1993}. Verified for $d = 2$ by Borsuk
+himself, proved for $d = 3$ by Julian Perkal in 1947 and independently by
+H.~G. Eggleston in 1955, and proved in every dimension~$d$ for all bounded
+bodies with smooth boundaries by Hugo Hadwiger in 1946, ``Borsuk's Conjecture''
+stood for sixty years as a textbook problem in convex geometry, widely expected
+to yield to a clever spherical covering argument~\cite{KahnKalai1993}.
+
+In 1993, Jeff Kahn and Gil Kalai refuted Borsuk's Conjecture in a concise
+three-page paper by abandoning continuous geometry altogether in favor of
+extremal set theory~\cite{KahnKalai1993}. Selecting a prime power~$q$ and taking
+$m = 4q$, Kahn and Kalai represented each balanced split of an $m$-element set
+into two equal halves as a $\{0, 1\}$-vector recording, for every pair of
+elements, whether they fall in the same half or in opposite halves. Because all
+these binary vectors share a constant coordinate sum, they sit inside an affine
+hyperplane of dimension $d = \binom{m}{2} - 1$ (giving $d = 1{,}325$ when
+$q = 13$ and $m = 52$). Arranged this way, the maximum Euclidean distance
+between two points occurs precisely when their corresponding splits cut across
+each other evenly, overlapping on exactly half their pairs. Any piece of
+strictly smaller diameter therefore avoids that single forbidden overlap
+size---allowing Kahn and Kalai to invoke the algebraic Frankl--Wilson
+intersection theorem, which places a sharp upper bound on how many subsets can
+avoid a forbidden overlap size, and prove that partitioning their point cloud
+into smaller-diameter pieces requires at least $(1.203)^{\sqrt{d}}$ sets rather
+than $d + 1$~\cite{KahnKalai1993}. Not only did Borsuk's linear bound $d + 1$
+fail at $d = 1{,}325$ and for all $d > 2{,}014$ (subsequently lowered by Aicke
+Hinrichs and Christian Richter, Andriy Bondarenko, and Thomas Jenrich and
+Andries Brouwer to $d \ge 64$), it missed the true high-dimensional growth
+order---exponential in $\sqrt{d}$---entirely~\cite{KahnKalai1993}. Low
+dimensions ($d \le 3$) and smooth boundaries had concealed high-dimensional
+combinatorial orthogonality.
+
+No conjecture in modern mathematics displays the structure of a dimensional
+horizon---and its bridge to formal machine verification---more starkly than
+Ott-Heinrich Keller's 1930 cube-tiling conjecture~\cite{Keller1930,Brakensiek2020}.
+Tile $d$-dimensional Euclidean space $\mathbb{R}^{d}$ without gaps or interior
+overlaps using congruent unit hypercubes $[0, 1]^{d} + t$ translated by vectors
+$t \in T \subset \mathbb{R}^{d}$. In dimension $d = 2$, even if one slides rows
+of unit squares continuously out of lattice alignment (like offset courses of
+brickwork), adjacent squares within each row still share full unit-length edges.
+In dimension $d = 3$, one can slide both rows and columns, yet careful inspection
+confirms that at least two unit cubes must still meet face-to-face across a
+complete $2$-dimensional unit square. Having proved in 1907 that every
+\emph{lattice} tiling of $\mathbb{R}^{d}$ contains twin cubes sharing a full
+$(d-1)$-dimensional facet, Hermann Minkowski wondered what happened without the
+lattice assumption; in 1930, Keller conjectured unconditionally that \emph{every}
+tiling of $\mathbb{R}^{d}$ by translated unit hypercubes contains at least one
+pair of cubes sharing a complete $(d-1)$-dimensional
+facet~\cite{Keller1930,Brakensiek2020}.
+
+Ten years later, in two 1940 papers, Oskar Perron proved Keller's Conjecture in
+dimensions $d = 1, 2, 3, 4, 5,$ and~$6$ by exhaustive case analysis of shifted
+coordinate columns~\cite{Keller1930,Brakensiek2020}. Six consecutive dimensions
+of confirmed deductive truth lent overwhelming credibility to the universal
+claim. Yet in 1990, K\'aroly Corr\'adi and S\'andor Szab\'o translated periodic
+cube tilings into a purely discrete graph problem: a facet-free periodic tiling
+in dimension~$d$ exists if and only if a finite ``Keller graph'' $G_{d,s}$
+contains a clique of size $2^{d}$~\cite{Brakensiek2020}. Here $G_{d,s}$ has
+$(2s)^{d}$ vertices indexed by $\{0, 1, \dots, 2s-1\}^{d}$, with two vertices
+joined by an edge when they differ by~$s$ mod~$2s$ in one coordinate (ensuring
+the two shifted unit cubes do not overlap) and disagree in at least one other
+coordinate (ensuring they are offset rather than meeting flush across a shared
+facet); a $2^{d}$-clique therefore encodes $2^{d}$ mutually non-overlapping,
+non-face-sharing cubes that tile space periodically.
+
+Two years after that discrete translation, in 1992, Jeffrey Lagarias and Peter
+Shor constructed a $1{,}024$-clique in $G_{10,2}$, refuting Keller's Conjecture
+in dimension $d = 10$ and, by stacking layers, across every dimension $d \ge
+10$~\cite{LagariasShor1992}. Ten years later, in 2002, John Mackey refined the
+block-gluing construction in $G_{8,2}$ to find a $256$-clique, lowering the
+counterexample threshold to $d = 8$ (and all $d \ge 8$)~\cite{LagariasShor1992,Brakensiek2020}.
+
+Suddenly, a single dimension---$d = 7$---stood stranded alone between two
+opposing regimes: proved true for $1 \le d \le 6$, proved false for all $d \ge
+8$~\cite{Brakensiek2020}. For eighteen years neither Perron's geometric column
+reductions from below nor Mackey's clique constructions from above could cross
+into dimension~$7$. Previous reductions by Debroni, Eblen, Langston, Myrvold,
+Shor, and Weerapurage (2011) had confirmed that $G_{7,2}$ had maximum clique
+size~$124 < 128$, ruling out half-integer shifts, while results of Kisielewicz
+and \L{}ysakowska (2015) reduced arbitrary non-periodic $7$-dimensional tilings
+to ruling out $128$-cliques in just three specific finite graphs: $G_{7,3}$,
+$G_{7,4}$, and $G_{7,6}$ (the largest having $12^{7} = 35{,}831{,}808$
+vertices)~\cite{Brakensiek2020}.
+
+In October 2019 (published in 2020), Joshua Brakensiek, Marijn Heule, John
+Mackey, and David Narv\'aez closed that lone remaining gap~\cite{Brakensiek2020}.
+They encoded the existence of a $128$-clique in $G_{7,3}$, $G_{7,4}$, and
+$G_{7,6}$ as Boolean satisfiability (SAT) formulas, adding formal
+symmetry-breaking predicates---logical constraints preventing the solver from
+re-checking rotated or relabeled copies of the same partial pattern---so that
+massive automorphism groups were pruned without loss of generality. Running
+parallel cube-and-conquer SAT searches (which split the search tree into
+thousands of independent subproblems), they proved all three formulas
+\texttt{UNSATISFIABLE}, emitting roughly $200$ gigabytes of formal resolution
+proofs checked independently by a verified proof checker in
+Coq/ACL2~\cite{Brakensiek2020}. Ninety years after Keller posed it, the
+conjecture's truth table over dimension~$d$ settled into a permanent step
+function: true for $d = 1, 2, 3, 4, 5, 6, 7$; false for $d = 8, 9, 10,
+\dots$~\cite{Brakensiek2020}.
+
+Across small integers, trans-computational scales, dense combinatorial graphs,
+and higher spatial dimensions, a single structural lesson governs every
+refutation in this chapter. Whether an empirical or geometric hunch survives
+five cases, $104$ integers, six dimensions, or $10^{316}$ steps, finite
+inspection samples only the cramped regime where new degrees of freedom have not
+yet opened. Yet in every one of these episodes, classical bivalence remained
+intact: once scale or dimension exposed the hidden obstruction, the conjecture
+as stated was deterministically false within standard mathematics. An explicit
+counterexample, however, is rarely the last word on a fertile insight. What
+happens when a community refuses to discard a refuted hunch and instead redraws
+its definitions and domains to rescue the underlying theorem---and what happens
+when a conjecture defies both proof and counterexample altogether?
