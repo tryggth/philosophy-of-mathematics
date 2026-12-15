@@ -3,12 +3,14 @@ SHELL := /bin/bash
 PYTHON := python3
 PDFLATEX := pdflatex -interaction=nonstopmode -halt-on-error
 SHARED_TEX := $(CURDIR)/shared/latex//:
+POM_BUS_DIR ?= /mnt/chromeos/GoogleDrive/MyDrive/philosophy-of-mathematics-bus
 
-.PHONY: help lint lint-strict redteam-vol2 pdf-vol1 pdf-vol2 pdf-vol3 pdf-vol4 \
+.PHONY: help bus-check lint lint-strict redteam-vol2 pdf-vol1 pdf-vol2 pdf-vol3 pdf-vol4 \
         m4b-vol1 m4b-vol2 m4b-vol3 m4b-vol4 manifest clean
 
 help:
 	@echo "Philosophy of Mathematics Tetralogy Targets:"
+	@echo "  make bus-check     - Verify mounted Google Drive Bus (never creates bus root)"
 	@echo "  make lint          - Run tetralogy_lint.py (report-only across Vols I-III)"
 	@echo "  make lint-strict   - Assert 0 errors on vol3-intuition/manuscript/"
 	@echo "  make redteam-vol2  - Run Volume II baseline lint & Elephant-Goldfish readiness audit"
@@ -16,6 +18,13 @@ help:
 	@echo "  make m4b-vol{1..4} - Preprocess TTS scripts & build chaptered M4B into dist/"
 	@echo "  make manifest      - Generate SHA-256 inventory manifest in build/MANIFEST.sha256"
 	@echo "  make clean         - Remove local build/ and dist/ artifacts"
+
+bus-check:
+	@if [ ! -d "$(POM_BUS_DIR)/specs" ] || [ ! -d "$(POM_BUS_DIR)/queue" ]; then \
+		echo "ERROR: Drive Bus not mounted at $(POM_BUS_DIR). Re-enable 'Share with Linux' in ChromeOS Files."; \
+		exit 1; \
+	fi
+	@echo "Drive Bus verified: $(POM_BUS_DIR)"
 
 lint:
 	$(PYTHON) shared/editorial/tetralogy_lint.py --report-only \
@@ -87,7 +96,7 @@ m4b-vol4:
 
 manifest:
 	@mkdir -p build
-	@find shared vol1-conjecture vol2-theory-building vol3-intuition vol4-steering README.md Makefile .gitignore -type f | sort | xargs sha256sum > build/MANIFEST.sha256
+	@find .agents .github shared vol1-conjecture vol2-theory-building vol3-intuition vol4-steering README.md Makefile .gitignore -type f | sort | xargs sha256sum > build/MANIFEST.sha256
 	@echo "Wrote $$(wc -l < build/MANIFEST.sha256) checksums to build/MANIFEST.sha256"
 
 clean:

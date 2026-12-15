@@ -21,6 +21,9 @@ A four-volume analytical monograph series investigating mathematical knowledge, 
 
 ```text
 philosophy-of-mathematics/
+├── .agents/skills/q/SKILL.md             # Drive maildir queue executor (/q) for work orders
+├── .github/workflows/
+│   └── attach-drive-release-asset.yml    # Cloud-to-cloud Drive -> GitHub Release asset sync
 ├── Makefile                              # Build, lint, red-team, PDF, M4B, and manifest targets
 ├── shared/
 │   ├── latex/tetralogy-octavo.sty        # Royal Octavo (6.14 x 9.21 in) Palatino style package
@@ -57,8 +60,11 @@ make lint-strict
 make pdf-vol1
 make pdf-vol2
 
+# Verify mounted Drive bus (override with POM_BUS_DIR if mounted elsewhere)
+make bus-check
+
 # Generate SHA-256 repository inventory manifest
 make manifest
 ```
 
-Heavy release masters (`.pdf` and chaptered `.m4b` audiobooks) are intentionally excluded from Git history and distributed via tagged **GitHub Releases**.
+Heavy release masters (`.pdf` and chaptered `.m4b` audiobooks) are intentionally excluded from Git history, staged on the Google Drive bus (`${POM_BUS_DIR:-/mnt/chromeos/GoogleDrive/MyDrive/philosophy-of-mathematics-bus}/releases/`), and attached to tagged **GitHub Releases** via `.github/workflows/attach-drive-release-asset.yml`.
