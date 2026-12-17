@@ -1,10 +1,10 @@
-### PART III: PERMANENT PRIORS AND COURTS OF CROSS-EXAMINATION
+### PART III: THE PLASTIC SIMULATORS
 
-#### Chapter 6: Smuggled Defaults Across Regime Borders
+#### Chapter 6: Suppression, System 3, and the Tenth Dimension
 
-*"Scientific knowledge suppresses, rather than supplants, naive theories."* — Andrew Shtulman & Joshua Valcarcel (2012)
+*"The point of rigour is not to destroy all intuition; instead, it should be used to destroy bad intuition while clarifying and elevating good intuition."* — Terence Tao, *"There's more to mathematics than rigour and proofs"* (2007)
 
-*Rigor never erases our earliest defaults; every mathematical monster is an unpurchased assumption caught crossing a border without papers.*
+*Formal training never deletes our three-dimensional childhood priors; it wires an inhibitory gate in front of them and uses formal proof snags to compile new simulators where old bodies cannot walk.*
 
 In 2011 (`15 BM`), a Franco-American team of cognitive scientists—Véronique Izard, Pierre Pica, Elizabeth Spelke, and Stanislas Dehaene—traveled up the Tapajós River basin in the Brazilian Amazon to test geometric intuition among the **Mundurucu**, an indigenous community whose schools taught no Euclidean geometry and whose native language lacked dedicated words for *right angle*, *parallel*, or *isosceles*.
 

@@ -1,8 +1,8 @@
-#### Chapter 7: Fluency Traps and Externalized Courts
+#### Chapter 7: Hallucinations, Lock-In, and the Externalized Loop
 
-*"There is no subjective marker that distinguishes correct intuitions from intuitions that are produced by highly imperfect heuristics."* — Daniel Kahneman & Gary Klein (2009)
+*"I couldn't reduce it to the freshman level. That means we really don't understand it."* — Richard P. Feynman (recounted by David Goodstein, 1989)
 
-*From inside the skull, covert fixation and genuine insight carry the exact same seal of certainty; calibration begins only on a surface that refuses to flatter us.*
+*An inner sketch carries no bell that rings when fluency parts company with truth; breaking its spell requires pulling thought out onto chalk, yarn, toy fields, and unforgiving listeners.*
 
 Try a ten-second experiment on your own mathematical intuition before looking at a line of algebra.
 
@@ -117,7 +117,7 @@ Watch what physical chalk on slate buys a four-chunk human working memory during
 
 Sometimes chalk on a flat two-dimensional slate still traps intuition inside flat Euclidean defaults—and the debugger must become three-dimensional wool in the geometer's hands.
 
-Recall from Chapter 1 how Eugenio Beltrami proved the equiconsistency of hyperbolic and Euclidean geometry in 1868 (`158 BM`) by modeling a patch of the **hyperbolic plane $\mathbb{H}^2$** (constant negative Gaussian curvature $K = -1/S^2 \lt 0$ of curvature scale $S$) on his horn-shaped **pseudosphere** in $\mathbb{R}^3$, alongside his flat-disk chord dictionary. For over a century afterward, students and researchers trying to develop tactile, distortion-free physical intuition for $\mathbb{H}^2$ hit a famous brick wall. On a round globe of positive curvature $K = +1/S^2 \gt 0$, the circumference of a circle of intrinsic geodesic radius $R$ grows *more slowly* than flat Euclidean $2\pi R$, pinching together as $C_{\text{sphere}}(R) = 2\pi S \sin(R / S)$ smoothly across the entire closed sphere inside $\mathbb{R}^3$. On the hyperbolic plane $\mathbb{H}^2$, by contrast, negative saddle curvature makes parallel geodesics diverge exponentially, forcing the circumference of a circle of radius $R$ to explode as
+Recall from Chapter 1 how Eugenio Beltrami proved the equiconsistency of hyperbolic and Euclidean geometry in 1868 (`158 BM`) by modeling a patch of the **hyperbolic plane $\mathbb{H}^2$** (constant negative Gaussian curvature $K = -1/S^2 \lt 0$ of curvature scale $S$) on his horn-shaped **pseudosphere** in $\mathbb{R}^3$, alongside his flat-disk chord dictionary. For over a century afterward, students and researchers trying to develop tactile, distortion-free physical intuition for $\mathbb{H}^2$ hit a famous brick wall. On a round globe of positive curvature $K = +1/S^2 \gt 0$, the circumference of a circle of intrinsic geodesic radius $R$ grows *more slowly* than flat Euclidean $2\pi R$, pinching together as $C_{\text{sphere}}(R) = 2\pi S \sin(R / S)$ smoothly across the entire closed sphere inside $\mathbb{R}^3$. On the hyperbolic plane $\mathbb{H}^2$, by contrast, negative saddle curvature makes parallel geodesics diverge exponentially, forcing the circumference of a circle of radius $R$ to grow exponentially as
 
 $$C_{\text{hyp}}(R) \;=\; 2\pi S \sinh(R / S) \;=\; \pi S \bigl(e^{R/S} - e^{-R/S}\bigr).$$
 

@@ -1,8 +1,8 @@
-#### Epilogue: The Narrow Aperture
+#### Epilogue: The Bracketed Footnote
 
-*"We are leaving out of account that most important faculty which distinguishes topics of interest from others; in fact, we are regarding the function of the mathematician as simply to determine the truth or falsity of propositions."* — Alan M. Turing, *"Systems of Logic Based on Ordinals"* (1939, Section 11 footnote)
+*"We are leaving out of account that most important faculty which distinguishes topics of interest from others; in fact, we are regarding the function of the mathematician as simply to determine the truth or falsity of propositions."* — Alan M. Turing, *"Systems of Logic Based on Ordinals"* (1939)
 
-*An infinite ledger accepts any true tangle at zero cost; only a narrow human aperture demands that truth become intelligible.*
+*So long as deduction was scarce, difficulty did half the work of taste; once formal truth can be mined at scale in every direction, the surviving human office is deciding which truths deserve a room in finite minds.*
 
 Go back one last time to Fine Hall in Princeton during the spring of 1938 (`88 BM`), as a twenty-five-year-old Alan Turing drafted Section 11 of *"Systems of Logic Based on Ordinals"* (`87 BM` / 1939).
 

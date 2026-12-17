@@ -1,10 +1,10 @@
-### PART IV: MECHANIZED WARRANT AND THE FIFTH OFFICE
+### PART IV: MECHANIZED WARRANT AND THE COMPREHENSION BOTTLENECK
 
-#### Chapter 8: Synthetic Prostheses and the Specification Seam
+#### Chapter 8: Type Checkers, Synthetic Eyes, and the Locus of Warrant
 
-*"Logic doesn't help you think. It helps you find out where you're thinking wrong."* — David Bessis (2024)
+*"A mathematical proof must be perspicuous."* — Ludwig Wittgenstein, *Remarks on the Foundations of Mathematics* (1956)
 
-*Driving kernel checking error toward zero does not abolish mathematical error; it relocates every remaining hazard to the seam where human meaning meets formal specification.*
+*A deterministic type kernel relocates deductive warrant out of fatigued human memory while exposing every tacit equality swap; paired with gradient saliency and local-global search, machines supply synthetic perceptual prostheses right up to the border where missing abstractions must be invented.*
 
 In the summer of 1976 (`50 BM`), Kenneth Appel and Wolfgang Haken—assisted in algorithmic design by John Koch—announced that four colors suffice to map every planar arrangement of countries without two neighbors sharing a shade. Their two-part paper the following autumn (*Illinois Journal of Mathematics*, `49 BM` / 1977) printed roughly one hundred pages of human-readable discharging theory alongside **465 pages of microfiche** recording case-by-case reducibility checks that had consumed more than twelve hundred hours across University of Illinois IBM System/360 and System/370 mainframes.
 

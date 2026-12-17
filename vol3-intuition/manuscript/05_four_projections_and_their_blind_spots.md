@@ -1,8 +1,8 @@
 #### Chapter 5: Four Projections and Their Blind Spots
 
-*"If you define it right, you won't need a subscript."* — Samuel Eilenberg, reported by Peter Freyd (1998)
+*"She only worked with concepts, not intuition or calculation."* — Bartel Leendert van der Waerden, *"Nachruf auf Emmy Noether"* (1935)
 
-*Every intuitive projection compresses one family of invariants by rendering itself blind to another; mastery lies in knowing when to switch drafting tables.*
+*Every specialist intuition is a lossy coordinate projection onto a four-chunk drafting table: it renders one invariant effortless strictly by turning itself blind along the axes it threw away.*
 
 In 1905 (`121 BM`), three years before his Paris lecture on hooked atoms and the Coutances omnibus, Henri Poincaré opened *"Intuition and Logic in Mathematics"* (*La Valeur de la Science*) with a striking claim about cognitive destiny: *"The mathematician is born, not made, and it seems he is born a geometer or an analyst."*
 

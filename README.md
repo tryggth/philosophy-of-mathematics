@@ -11,8 +11,8 @@ A four-volume analytical monograph series investigating mathematical knowledge, 
 | Volume | Title | Directory | Scope & Role | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Vol. I** | ***Conjecture:** How Unsolved Problems Begin, Endure, and End* | [`vol1-conjecture/`](vol1-conjecture/) | **The Targets** — how open mathematical claims originate, organize research communities, resist or yield to proof, and reshape their surroundings afterward. | v1 Published (199 pp. Royal Octavo PDF + M4B attached to GitHub Releases) |
-| **Vol. II** | ***Theory Building:** Architecture, Sight, and the Craft of Mathematics* | [`vol2-theory-building/`](vol2-theory-building/) | **The Architecture** — the structural grammar of pruning, reifying, gating, evicting ambient axioms, and paying border tariffs that turns scattered proofs into habitable edifices. | 11-unit manuscript + LaTeX (165 pp.); 5-pass audited; queued for Elephant–Goldfish clean-room audit |
-| **Vol. III** | ***Intuition:** One Word, Five Offices* | [`vol3-intuition/`](vol3-intuition/) | **The Navigator** — strictly third-person historical, mathematical, neurocognitive, and formal-methods inquiry into the five distinct offices assigned to *intuition* across four centuries. | All 11 manuscript units (`00`–`10`) drafted, fact-checked (64/64 patches), & lint-clean; 4 Deep Research dossiers + 5 design specs |
+| **Vol. II** | ***Theory Building:** Architecture, Sight, and the Craft of Mathematics* | [`vol2-theory-building/`](vol2-theory-building/) | **The Architecture** — the structural grammar of pruning, reifying, gating, evicting ambient axioms, and paying border tariffs that turns scattered proofs into habitable edifices. | 11-unit manuscript + LaTeX (165 pp.); 0 lint errors/warnings; `v1_rc1` Royal Octavo PDF compiled |
+| **Vol. III** | ***Intuition:** One Word, Five Offices* | [`vol3-intuition/`](vol3-intuition/) | **The Navigator** — strictly third-person historical, mathematical, neurocognitive, and formal-methods inquiry into the five distinct offices assigned to *intuition* across four centuries. | All 11 canonical manuscript units (`00`–`10`) drafted, fact-checked, harmonized, & lint-clean (0 errors, 0 advisory warnings); 4 Deep Research dossiers + 5 design specs |
 | **Vol. IV** | ***Steering*** | [`vol4-steering/`](vol4-steering/) | **Operational Agency** — first-person `0 AM` laboratory chronicles (referencing [`tryggth/incommensurate-cut`](https://github.com/tryggth/incommensurate-cut)), assimilation-speed brakes, pre-flight anti-centipeding vetoes, and adversarial oracle governance. | Charter & upstream source coordinates seeded |
 
 ---
@@ -21,7 +21,9 @@ A four-volume analytical monograph series investigating mathematical knowledge, 
 
 ```text
 philosophy-of-mathematics/
-├── .agents/skills/q/SKILL.md             # Drive maildir queue executor (/q) for work orders
+├── .agents/skills/
+│   ├── runq/SKILL.md                     # Single-step Drive queue executor (/runq)
+│   └── drainq/SKILL.md                   # Sequential drain-all Drive queue executor (/drainq)
 ├── .github/workflows/
 │   └── attach-drive-release-asset.yml    # Cloud-to-cloud Drive -> GitHub Release asset sync
 ├── Makefile                              # Build, lint, red-team, PDF, M4B, and manifest targets
@@ -47,14 +49,35 @@ philosophy-of-mathematics/
 
 ---
 
+## Volume III (*Intuition*) Canonical As-Built Units (`vol3-intuition/manuscript/`)
+
+| Unit | Canonical Filename | Part / Title |
+| :--- | :--- | :--- |
+| Prologue | `00_prologue_one_word_five_offices.md` | One Word, Five Offices |
+| Ch. 1 | `01_mental_vision_and_blind_syntax.md` | *Part I: The Shifting Warrant* — Mental Vision and Blind Syntax |
+| Ch. 2 | `02_expulsion_and_the_three_smugglers.md` | Expulsion and the Three Smugglers |
+| Ch. 3 | `03_turings_hinge_and_the_infant_gauss.md` | Turing's Hinge and the Infant Gauss |
+| Ch. 4 | `04_coordinates_without_cinema.md` | *Part II: The Amodal Drafting Tables* — Coordinates Without Cinema |
+| Ch. 5 | `05_four_projections_and_their_blind_spots.md` | Four Projections and Their Blind Spots |
+| Ch. 6 | `06_suppression_system_3_and_the_tenth_dimension.md` | *Part III: The Plastic Simulators* — Suppression, System 3, and the Tenth Dimension |
+| Ch. 7 | `07_hallucinations_lock_in_and_the_externalized_loop.md` | Hallucinations, Lock-In, and the Externalized Loop |
+| Ch. 8 | `08_type_checkers_synthetic_eyes_and_the_locus_of_warrant.md` | *Part IV: Mechanized Warrant and the Comprehension Bottleneck* — Type Checkers, Synthetic Eyes, and the Locus of Warrant |
+| Ch. 9 | `09_empty_theorems_proof_indigestion_and_the_fifth_office.md` | Empty Theorems, Proof Indigestion, and the Fifth Office |
+| Epilogue | `10_epilogue_the_bracketed_footnote.md` | The Bracketed Footnote |
+
+---
+
 ## Common Commands
 
 ```bash
 # Run cross-series lexical, BM/AM chronology, and audio-hygiene linter
 make lint
 
-# Strict zero-error gate on Volume III (Intuition) manuscript
+# Strict zero-error & zero-warning gate across all 44 manuscript/LaTeX units
 make lint-strict
+
+# Inspect pending Drive bus work orders and report queue (use /runq or /drainq in agy)
+make queue-status
 
 # Compile Volume I or Volume II Royal Octavo PDFs into build/
 make pdf-vol1

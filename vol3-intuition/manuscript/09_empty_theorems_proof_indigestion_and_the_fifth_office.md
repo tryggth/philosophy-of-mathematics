@@ -1,8 +1,8 @@
-#### Chapter 9: Proof Indigestion and the Missing Wastebasket
+#### Chapter 9: Empty Theorems, Proof Indigestion, and the Fifth Office
 
-*"A proof that no human can properly explain should be viewed as incomplete, even if it has been formally verified."* — Terence Tao, *"Mathematics in the age of AI"* (August 2026 / 0 AM)
+*"A proof that no human can properly explain should be viewed as incomplete, even if it has been formally verified."* — Terence Tao, *"Mathematics in the age of AI"* (August 2026)
 
-*Automated refactorers trim dead deductive branches without inventing concepts—and if machines empty the beginner's wastebasket too early, no human auditor remains trained to feel the bloat.*
+*When a compiler badge becomes an optimization target, blind search hollows out definitions from one side and floods comprehension with seventeen-million-line transcripts from the other—promoting human intuition to semantic auditor and conceptual compactifier.*
 
 Open an interactive Lean 4 session loaded with the community library Mathlib and evaluate four elementary expressions that every first-year calculus student knows are undefined:
 

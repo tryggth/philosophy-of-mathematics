@@ -5,14 +5,15 @@ PDFLATEX := pdflatex -interaction=nonstopmode -halt-on-error
 SHARED_TEX := $(CURDIR)/shared/latex//:
 POM_BUS_DIR ?= /mnt/chromeos/GoogleDrive/MyDrive/philosophy-of-mathematics-bus
 
-.PHONY: help bus-check lint lint-strict redteam-vol2 pdf-vol1 pdf-vol2 pdf-vol3 pdf-vol4 \
+.PHONY: help bus-check queue-status lint lint-strict redteam-vol2 pdf-vol1 pdf-vol2 pdf-vol3 pdf-vol4 \
         m4b-vol1 m4b-vol2 m4b-vol3 m4b-vol4 manifest clean
 
 help:
 	@echo "Philosophy of Mathematics Tetralogy Targets:"
 	@echo "  make bus-check     - Verify mounted Google Drive Bus (never creates bus root)"
-	@echo "  make lint          - Run tetralogy_lint.py (report-only across Vols I-III)"
-	@echo "  make lint-strict   - Assert 0 errors on vol3-intuition/manuscript/"
+	@echo "  make queue-status  - List pending Drive queue specs & reports (run /runq or /drainq in agy)"
+	@echo "  make lint          - Run tetralogy_lint.py (report-only across all 44 units in Vols I-III)"
+	@echo "  make lint-strict   - Assert 0 errors and 0 advisory warnings across all 44 units"
 	@echo "  make redteam-vol2  - Run Volume II baseline lint & Elephant-Goldfish readiness audit"
 	@echo "  make pdf-vol{1..4} - Compile Royal Octavo Palatino PDF into build/<vol>/"
 	@echo "  make m4b-vol{1..4} - Preprocess TTS scripts & build chaptered M4B into dist/"
@@ -26,14 +27,26 @@ bus-check:
 	fi
 	@echo "Drive Bus verified: $(POM_BUS_DIR)"
 
+queue-status: bus-check
+	@echo "=== Pending Work Orders ($(POM_BUS_DIR)/queue/to-agy) ==="
+	@ls -1 "$(POM_BUS_DIR)/queue/to-agy" 2>/dev/null || echo "(none)"
+	@echo "=== Completed Reports Awaiting Review ($(POM_BUS_DIR)/queue/to-gemini) ==="
+	@ls -1 "$(POM_BUS_DIR)/queue/to-gemini" 2>/dev/null || echo "(none)"
+	@echo "Run /runq in agy to execute the single lowest-numbered spec, or /drainq to drain all specs sequentially with fail-fast."
+
 lint:
 	$(PYTHON) shared/editorial/tetralogy_lint.py --report-only \
 		vol1-conjecture/latex \
 		vol2-theory-building/manuscript \
+		vol2-theory-building/latex \
 		vol3-intuition/manuscript
 
 lint-strict:
-	$(PYTHON) shared/editorial/tetralogy_lint.py vol3-intuition/manuscript
+	$(PYTHON) shared/editorial/tetralogy_lint.py --strict \
+		vol1-conjecture/latex \
+		vol2-theory-building/manuscript \
+		vol2-theory-building/latex \
+		vol3-intuition/manuscript
 
 redteam-vol2:
 	@mkdir -p build/vol2-redteam
