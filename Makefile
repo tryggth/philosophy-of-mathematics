@@ -12,8 +12,8 @@ help:
 	@echo "Philosophy of Mathematics Tetralogy Targets:"
 	@echo "  make bus-check     - Verify mounted Google Drive Bus (never creates bus root)"
 	@echo "  make queue-status  - List pending Drive queue specs & reports (run /runq or /drainq in agy)"
-	@echo "  make lint          - Run tetralogy_lint.py (report-only across all 44 units in Vols I-III)"
-	@echo "  make lint-strict   - Assert 0 errors and 0 advisory warnings across all 44 units"
+	@echo "  make lint          - Run tetralogy_lint.py (report-only across all 55 units in Vols I-III)"
+	@echo "  make lint-strict   - Assert 0 errors and 0 advisory warnings across all 55 units"
 	@echo "  make redteam-vol2  - Run Volume II baseline lint & Elephant-Goldfish readiness audit"
 	@echo "  make pdf-vol{1..4} - Compile Royal Octavo Palatino PDF into build/<vol>/"
 	@echo "  make m4b-vol{1..4} - Preprocess TTS scripts & build chaptered M4B into dist/"
@@ -39,14 +39,16 @@ lint:
 		vol1-conjecture/latex \
 		vol2-theory-building/manuscript \
 		vol2-theory-building/latex \
-		vol3-intuition/manuscript
+		vol3-intuition/manuscript \
+		vol3-intuition/latex
 
 lint-strict:
 	$(PYTHON) shared/editorial/tetralogy_lint.py --strict \
 		vol1-conjecture/latex \
 		vol2-theory-building/manuscript \
 		vol2-theory-building/latex \
-		vol3-intuition/manuscript
+		vol3-intuition/manuscript \
+		vol3-intuition/latex
 
 redteam-vol2:
 	@mkdir -p build/vol2-redteam
@@ -72,14 +74,12 @@ pdf-vol2:
 	@echo "Built build/vol2-theory-building/main.pdf"
 
 pdf-vol3:
-	@if [ ! -f vol3-intuition/latex/main.tex ]; then \
-		echo "vol3-intuition/latex/main.tex not yet drafted (manuscript currently in Markdown)."; exit 1; \
-	fi
 	@mkdir -p build/vol3-intuition
 	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
 	makeindex build/vol3-intuition/main.idx
 	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
 	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
+	@echo "Built build/vol3-intuition/main.pdf"
 
 pdf-vol4:
 	@if [ ! -f vol4-steering/latex/main.tex ]; then \

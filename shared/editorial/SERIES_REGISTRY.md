@@ -4,7 +4,7 @@ This registry is the single canonical authority governing cross-volume territori
 
 - **Volume I — *Conjecture*** (`vol1-conjecture/`): Targets — how open problems begin, endure, and end. *(v1 published)*
 - **Volume II — *Theory Building*** (`vol2-theory-building/`): Architecture — pruning, reifying, gating, evictions, and border tariffs. *(11-unit manuscript + LaTeX synchronized; 0 lint errors/warnings; `v1_rc1` PDF compiled)*
-- **Volume III — *Intuition*** (`vol3-intuition/`): Navigator — third-person inquiry into the five historical/cognitive/formal offices of intuition. *(All 11 units `00`–`10` `DRAFTED, FACT-CHECKED, HARMONIZED & LINT-CLEAN`)*
+- **Volume III — *Intuition*** (`vol3-intuition/`): Navigator — third-person inquiry into the five historical/cognitive/formal offices of intuition. *(11-unit manuscript + Royal Octavo LaTeX synchronized; 0 lint errors/warnings; `Intuition_v1_rc1.pdf` compiled)*
 - **Volume IV — *Steering*** (`vol4-steering/`): Operational agency — first-person `0 AM` research engineering logs (`incommensurate-cut`), assimilation-speed brakes, anti-centipeding vetoes, and adversarial oracle governance. *(Charter seeded)*
 
 ---

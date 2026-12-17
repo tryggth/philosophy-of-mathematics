@@ -12,7 +12,7 @@ A four-volume analytical monograph series investigating mathematical knowledge, 
 | :--- | :--- | :--- | :--- | :--- |
 | **Vol. I** | ***Conjecture:** How Unsolved Problems Begin, Endure, and End* | [`vol1-conjecture/`](vol1-conjecture/) | **The Targets** — how open mathematical claims originate, organize research communities, resist or yield to proof, and reshape their surroundings afterward. | v1 Published (199 pp. Royal Octavo PDF + M4B attached to GitHub Releases) |
 | **Vol. II** | ***Theory Building:** Architecture, Sight, and the Craft of Mathematics* | [`vol2-theory-building/`](vol2-theory-building/) | **The Architecture** — the structural grammar of pruning, reifying, gating, evicting ambient axioms, and paying border tariffs that turns scattered proofs into habitable edifices. | 11-unit manuscript + LaTeX (165 pp.); 0 lint errors/warnings; `v1_rc1` Royal Octavo PDF compiled |
-| **Vol. III** | ***Intuition:** One Word, Five Offices* | [`vol3-intuition/`](vol3-intuition/) | **The Navigator** — strictly third-person historical, mathematical, neurocognitive, and formal-methods inquiry into the five distinct offices assigned to *intuition* across four centuries. | All 11 canonical manuscript units (`00`–`10`) drafted, fact-checked, harmonized, & lint-clean (0 errors, 0 advisory warnings); 4 Deep Research dossiers + 5 design specs |
+| **Vol. III** | ***Intuition:** One Word, Five Offices* | [`vol3-intuition/`](vol3-intuition/) | **The Navigator** — strictly third-person historical, mathematical, neurocognitive, and formal-methods inquiry into the five distinct offices assigned to *intuition* across four centuries. | 11-unit manuscript + Royal Octavo LaTeX (`240 pp.`, `Intuition_v1_rc1.pdf`); 0 lint errors/warnings; 4 Deep Research dossiers + 5 design specs |
 | **Vol. IV** | ***Steering*** | [`vol4-steering/`](vol4-steering/) | **Operational Agency** — first-person `0 AM` laboratory chronicles (referencing [`tryggth/incommensurate-cut`](https://github.com/tryggth/incommensurate-cut)), assimilation-speed brakes, pre-flight anti-centipeding vetoes, and adversarial oracle governance. | Charter & upstream source coordinates seeded |
 
 ---
@@ -73,15 +73,16 @@ philosophy-of-mathematics/
 # Run cross-series lexical, BM/AM chronology, and audio-hygiene linter
 make lint
 
-# Strict zero-error & zero-warning gate across all 44 manuscript/LaTeX units
+# Strict zero-error & zero-warning gate across all 55 manuscript/LaTeX units
 make lint-strict
 
 # Inspect pending Drive bus work orders and report queue (use /runq or /drainq in agy)
 make queue-status
 
-# Compile Volume I or Volume II Royal Octavo PDFs into build/
+# Compile Volume I, Volume II, or Volume III Royal Octavo PDFs into build/
 make pdf-vol1
 make pdf-vol2
+make pdf-vol3
 
 # Verify mounted Drive bus (override with POM_BUS_DIR if mounted elsewhere)
 make bus-check

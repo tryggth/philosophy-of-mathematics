@@ -1,0 +1,57 @@
+% =============================================================================
+% main.tex -- Master Monograph Shell for "Intuition" (Volume III)
+% Pure 7-bit ASCII, standard pdfLaTeX build (Royal Octavo: 6.14in x 9.21in)
+% Companion volume to "Conjecture" (Vol. I) and "Theory Building" (Vol. II)
+% Build with TEXINPUTS=../../shared/latex//: pdflatex main.tex
+% =============================================================================
+\documentclass[11pt,twoside,openright]{book}
+
+\usepackage[noexpansion,loose,mathtools]{tetralogy-octavo}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{alltt}
+
+% Compact ragged-right X column allowing hyphenation of the first word
+\newcolumntype{L}{>{\RaggedRight\arraybackslash\hspace{0pt}}X}
+
+% Book metadata
+\title{\Huge\bfseries Intuition\\[0.6em]
+\Large\normalfont\itshape One Word, Five Offices}
+\author{James F. Walters}
+\date{2026}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\tableofcontents
+
+\input{ch00_prologue_one_word_five_offices}
+
+\mainmatter
+
+\part{The Shifting Warrant}
+\input{ch01_mental_vision_and_blind_syntax}
+\input{ch02_expulsion_and_the_three_smugglers}
+\input{ch03_turings_hinge_and_the_infant_gauss}
+
+\part{The Amodal Drafting Tables}
+\input{ch04_coordinates_without_cinema}
+\input{ch05_four_projections_and_their_blind_spots}
+
+\part{The Plastic Simulators}
+\input{ch06_suppression_system_3_and_the_tenth_dimension}
+\input{ch07_hallucinations_lock_in_and_the_externalized_loop}
+
+\part{Mechanized Warrant and the Comprehension Bottleneck}
+\input{ch08_type_checkers_synthetic_eyes_and_the_locus_of_warrant}
+\input{ch09_empty_theorems_proof_indigestion_and_the_fifth_office}
+
+\backmatter
+\input{ch10_epilogue_the_bracketed_footnote}
+\input{references}
+\printindex
+
+\end{document}
