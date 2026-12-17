@@ -4,7 +4,7 @@ This registry is the single canonical authority governing cross-volume territori
 
 - **Volume I — *Conjecture*** (`vol1-conjecture/`): Targets — how open problems begin, endure, and end. *(v1 published)*
 - **Volume II — *Theory Building*** (`vol2-theory-building/`): Architecture — pruning, reifying, gating, evictions, and border tariffs. *(5-pass audited; queued for clean-room Elephant–Goldfish audit in Work Order `002`)*
-- **Volume III — *Intuition*** (`vol3-intuition/`): Navigator — third-person inquiry into the five historical/cognitive/formal offices of intuition. *(Prologue & Ch. 1 v1.1 drafted)*
+- **Volume III — *Intuition*** (`vol3-intuition/`): Navigator — third-person inquiry into the five historical/cognitive/formal offices of intuition. *(All 11 units `00`–`10` `DRAFTED, FACT-CHECKED & LINT-CLEAN`)*
 - **Volume IV — *Steering*** (`vol4-steering/`): Operational agency — first-person `0 AM` research engineering logs (`incommensurate-cut`), assimilation-speed brakes, anti-centipeding vetoes, and adversarial oracle governance. *(Charter seeded)*
 
 ---
@@ -51,21 +51,21 @@ This registry is the single canonical authority governing cross-volume territori
 | 21 | Vol II, Ch. 9 | A Calculus of Sight | Nicolas Bourbaki, "The Architecture of Mathematics" (1950) | "It is like a big city, whose outlying districts and suburbs encroach incessantly, and in a somewhat chaotic manner, on the surrounding country, while the center is rebuilt from time to time, each time in accordance with a more clearly conceived plan and a more majestic order, tearing down the old sections with their labyrinthine alleys, and projecting towards the periphery new avenues, more direct, broader and more commodious." |
 | 22 | Vol II, Epilogue | The Disappearing Scaffold | Alfred North Whitehead, *An Introduction to Mathematics* (1911) | "Civilization advances by extending the number of important operations which we can perform without thinking about them." |
 
-### 1.3 Volume III — *Intuition* (11 Epigraphs)
+### 1.3 Volume III — *Intuition* (11 Epigraphs — All 11 Units `DRAFTED, FACT-CHECKED & LINT-CLEAN`)
 
-| # | Unit | Chapter Title | Author & Source | Verbatim Epigraph |
-| :-: | :--- | :--- | :--- | :--- |
-| 23 | Vol III, Prologue | One Word, Five Offices | Jacques Hadamard (1945) | "Failures, however, may be not less interesting to examine than successes." |
-| 24 | Vol III, Ch. 1 | Mental Vision and Blind Syntax | Georg Cantor, letter to Richard Dedekind (June 29, 1877) | "Je le vois, mais je ne le crois pas!" ("I see it, but I do not believe it!") |
-| 25 | Vol III, Ch. 2 | Expulsion and the Three Smugglers | Hans Hahn (1933) | "Because intuition turned out to be deceptive in so many instances, and because propositions that had been accounted true by intuition were repeatedly proved false by logic, mathematicians became more and more sceptical of the validity of intuition." |
-| 26 | Vol III, Ch. 3 | Turing's Hinge and the Infant Gauss | Alan M. Turing (1947) | "If a machine is expected to be infallible, it cannot also be intelligent." |
-| 27 | Vol III, Ch. 4 | Coordinates Without Cinema | Albert Einstein, letter to Jacques Hadamard (1945) | "The words or the language, as they are written or spoken, do not seem to play any role in my mechanism of thought." |
-| 28 | Vol III, Ch. 5 | Four Projections and Their Blind Spots | Samuel Eilenberg, reported by Peter Freyd (1998) | "If you define it right, you won't need a subscript." |
-| 29 | Vol III, Ch. 6 | Smuggled Defaults Across Regime Borders | Andrew Shtulman & Joshua Valcarcel (2012) | "Scientific knowledge suppresses, rather than supplants, naive theories." |
-| 30 | Vol III, Ch. 7 | Fluency Traps and Externalized Courts | Daniel Kahneman & Gary Klein (2009) | "There is no subjective marker that distinguishes correct intuitions from intuitions that are produced by highly imperfect heuristics." |
-| 31 | Vol III, Ch. 8 | Synthetic Prostheses and the Specification Seam | David Bessis (2024) | "Logic doesn't help you think. It helps you find out where you're thinking wrong." |
-| 32 | Vol III, Ch. 9 | Proof Indigestion and the Missing Wastebasket | Terence Tao (August 2026 / 0 AM) | "A proof that no human can properly explain should be viewed as incomplete, even if it has been formally verified." |
-| 33 | Vol III, Epilogue | The Narrow Aperture | Alan M. Turing (1939, Section 11 footnote) | "We are leaving out of account that most important faculty which distinguishes topics of interest from others; in fact, we are regarding the function of the mathematician as simply to determine the truth or falsity of propositions." |
+| # | Unit | Chapter Title | Status | Author & Source | Verbatim Epigraph |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| 23 | Vol III, Prologue | One Word, Five Offices | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | Jacques Hadamard (1945) | "Failures, however, may be not less interesting to examine than successes." |
+| 24 | Vol III, Ch. 1 | Mental Vision and Blind Syntax | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | Georg Cantor, letter to Richard Dedekind (June 29, 1877) | "Je le vois, mais je ne le crois pas!" ("I see it, but I do not believe it!") |
+| 25 | Vol III, Ch. 2 | Expulsion and the Three Smugglers | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | Hans Hahn (1933) | "Because intuition turned out to be deceptive in so many instances, and because propositions that had been accounted true by intuition were repeatedly proved false by logic, mathematicians became more and more sceptical of the validity of intuition." |
+| 26 | Vol III, Ch. 3 | Turing's Hinge and the Infant Gauss | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | Alan M. Turing (1947) | "If a machine is expected to be infallible, it cannot also be intelligent." |
+| 27 | Vol III, Ch. 4 | Coordinates Without Cinema | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | Albert Einstein, letter to Jacques Hadamard (1945) | "The words or the language, as they are written or spoken, do not seem to play any role in my mechanism of thought." |
+| 28 | Vol III, Ch. 5 | Four Projections and Their Blind Spots | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | Samuel Eilenberg, reported by Peter Freyd (1998) | "If you define it right, you won't need a subscript." |
+| 29 | Vol III, Ch. 6 | Smuggled Defaults Across Regime Borders | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | Andrew Shtulman & Joshua Valcarcel (2012) | "Scientific knowledge suppresses, rather than supplants, naive theories." |
+| 30 | Vol III, Ch. 7 | Fluency Traps and Externalized Courts | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | Daniel Kahneman & Gary Klein (2009) | "There is no subjective marker that distinguishes correct intuitions from intuitions that are produced by highly imperfect heuristics." |
+| 31 | Vol III, Ch. 8 | Synthetic Prostheses and the Specification Seam | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | David Bessis (2024) | "Logic doesn't help you think. It helps you find out where you're thinking wrong." |
+| 32 | Vol III, Ch. 9 | Proof Indigestion and the Missing Wastebasket | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | Terence Tao (August 2026 / 0 AM) | "A proof that no human can properly explain should be viewed as incomplete, even if it has been formally verified." |
+| 33 | Vol III, Epilogue | The Narrow Aperture | `DRAFTED, FACT-CHECKED & LINT-CLEAN` | Alan M. Turing (1939, Section 11 footnote) | "We are leaving out of account that most important faculty which distinguishes topics of interest from others; in fact, we are regarding the function of the mathematician as simply to determine the truth or falsity of propositions." |
 
 ---
 

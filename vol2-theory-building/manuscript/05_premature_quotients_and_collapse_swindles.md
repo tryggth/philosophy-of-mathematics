@@ -151,7 +151,7 @@ What happens when an unguarded universal completion infects not merely an algebr
 
 In the closing years of the nineteenth century, Gottlob Frege set out to derive all of arithmetic from pure logic in his *Grundgesetze der Arithmetik*. Frege relied on what looked like the cleanest possible universal reification operator: *Unrestricted Comprehension*. Whenever you can state *any* grammatical property $\varphi(x)$, there exists a set $\{x : \varphi(x)\}$ whose members are precisely the objects satisfying $\varphi(x)$. No size bounds; no typing hierarchy; complete, effortless generality.
 
-In June 1901 (125 BM)—communicated in a devastatingly polite letter to Frege in June 1902 just as Volume II of the *Grundgesetze* was going to press—Bertrand Russell fed Unrestricted Comprehension its own diagonal shadow. Take the property $\varphi(x)$ to be "$x$ is not a member of itself" ($x \notin x$), and reify that property into a legal citizen $R = \{x : x \notin x\}$. Now ask the single yes-or-no membership question that $R$’s own charter guarantees is well-defined: does $R$ belong to $R$?
+In June 1901 (125 BM)—communicated in a decisively polite letter to Frege in June 1902 just as Volume II of the *Grundgesetze* was going to press—Bertrand Russell fed Unrestricted Comprehension its own diagonal shadow. Take the property $\varphi(x)$ to be "$x$ is not a member of itself" ($x \notin x$), and reify that property into a legal citizen $R = \{x : x \notin x\}$. Now ask the single yes-or-no membership question that $R$’s own charter guarantees is well-defined: does $R$ belong to $R$?
 
 $$R \in R \quad \Longleftrightarrow \quad R \notin R$$
 

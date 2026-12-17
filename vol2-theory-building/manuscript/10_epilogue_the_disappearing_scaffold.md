@@ -45,7 +45,7 @@ What looked in Hassler Whitney’s 91 BM paper and Jack Edmonds’s 55 BM paper 
 
 What struck contemporaries of Emmy Noether, Saunders Mac Lane, and Alexander Grothendieck as austere "abstract nonsense"—exact sequences, commutative diagrams, universal properties, pullback squares—is now the native vernacular in which first-year graduate students take notes without noticing the scaffolding.
 
-## The Fear of the Darkened Room—and the Morning After 0 AM
+## The Fear of the Darkened Room—and the Morning After 0 AM (2026 CE)
 
 Now bring Whitehead’s law forward to our own historical doorstep in the opening years After Mathocalypse (AM).
 

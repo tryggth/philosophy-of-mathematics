@@ -1,6 +1,6 @@
-# PART I: THE SHIFTING WARRANT
+### PART I: THE SHIFTING WARRANT
 
-## Chapter 1: Mental Vision and Blind Syntax
+#### Chapter 1: Mental Vision and Blind Syntax
 
 > "Je le vois, mais je ne le crois pas!" ("I see it, but I do not believe it!")  
 > — Georg Cantor, letter to Richard Dedekind (June 29, 1877)
@@ -21,7 +21,7 @@ Pause over an instructive historical irony inside Descartes's treatise. More tha
 
 ---
 
-## The Chiliagon, the Extended Spoke, and Blind Syntax
+##### The Chiliagon, the Extended Spoke, and Blind Syntax
 
 Fifty-six years after Descartes laid down his *Rules*, Gottfried Wilhelm Leibniz inverted that courtroom hierarchy from top to bottom. Publishing his compact Latin manifesto *Meditationes de cognitione, veritate et ideis* (*Meditations on Knowledge, Truth, and Ideas*) in the November 1684 issue of *Acta Eruditorum* (342 BM), Leibniz challenged Descartes's founding premise with a simple cognitive audit: how often, in actual mathematical work, does a human mind ever behold a composite object all at once?
 
@@ -45,7 +45,7 @@ Even so, Leibniz could not complete the eviction of Office I on his own, for two
 
 ---
 
-## Pure Space, Pure Time, and the Hyperbolic Dictionary
+##### Pure Space, Pure Time, and the Hyperbolic Dictionary
 
 Immanuel Kant walked through that open door in his 1770 *Inaugural Dissertation* and his 1781 *Critique of Pure Reason* (revised 1787; 245 BM), proposing an architectural settlement that dominated European philosophy of mathematics for nearly a century. Kant began by rejecting Descartes and Leibniz in equal measure. Against Descartes, Kant denied that human beings possess *any* purely intellectual intuition: our intellect (*Verstand*) is strictly discursive, operating through general conceptual rules rather than direct non-sensory vision. Against Leibniz, Kant denied that mathematical truths are *analytic*—propositions whose predicate is already covertly contained inside the subject concept (like "all triangles have three angles"), verifiable through the Principle of Contradiction alone.
 
@@ -79,7 +79,7 @@ Logicians call this relationship *equiconsistency*: the ironclad guarantee that 
 
 ---
 
-## The Curve Without a Tangent
+##### The Curve Without a Tangent
 
 Suppose a nineteenth-century defender of Office I conceded global parallel lines at cosmic distances. Surely spatial and kinematic intuition still retained rightful jurisdiction locally—over the smooth, unbroken motion of a point tracing a continuous curve across an interval?
 
@@ -105,7 +105,7 @@ Pause over the verdict of July 18, 1872. If you try to picture Weierstrass's cur
 
 ---
 
-## Dedekind's Catch, Cantor's Continued Fractions, and Peano's Four Pages
+##### Dedekind's Catch, Cantor's Continued Fractions, and Peano's Four Pages
 
 Two final bastions of spatial intuition still stood intact after Weierstrass's Berlin lecture. Even if lines need not obey Euclid's parallel postulate and continuous curves need not possess tangents, surely *spatial dimension*—the chasm separating a one-dimensional thread of length from a two-dimensional sheet of area or a three-dimensional solid volume—remained an irreducible structural fact? Specify a point on a unit segment and you spend one real coordinate; specify a point inside a unit square and you spend two independent coordinates. How could a one-dimensional segment possibly contain as many points as a two-dimensional square?
 
@@ -173,7 +173,7 @@ One year later, in 1891, David Hilbert published a celebrated two-page geometric
 
 ---
 
-## The Eviction of the First Office
+##### The Eviction of the First Office
 
 Step back and survey the wreckage of Office I across the two and a half centuries from Descartes's *Rules* in 398 BM (1628) to Peano's ternary curve in 136 BM (1890).
 

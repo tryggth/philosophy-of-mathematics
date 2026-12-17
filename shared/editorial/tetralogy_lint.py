@@ -81,11 +81,24 @@ BANNED_METAPHORS: List[Tuple[str, str]] = [
 
 # Literal domain exemptions so technical terms aren't falsely flagged
 METAPHOR_LITERAL_CONTEXT_RE: Dict[str, re.Pattern] = {
-    # e.g., "zero gravity" or literal physics/organ titles are still checked;
-    # allow "organ" only when referring to musical organ or explicit sensory organ ("visual organ", "sense organ", "organ of")
-    "organ (figurative)": re.compile(r"\b(?:sense|sensory|visual|perceptual|bodily)\s+organ\b", re.IGNORECASE),
-    # allow "wild" inside mathematical technical terms ("wild ramification", "wild knot", "wild point", "wild embedding")
-    "wild": re.compile(r"\bwild(?:ly)?\s+(?:ramif\w+|knot|embedding|sphere|arc|tame|(?:infinite\s+)?points?)\b", re.IGNORECASE),
+    # Allow literal sensory/neurobiological organs when reporting empirical cognitive science
+    "organ (figurative)": re.compile(
+        r"\b(?:sense|sensory|visual|perceptual|bodily|innate|biological|cortical)\s+organ\b",
+        re.IGNORECASE,
+    ),
+    # Allow literal physics hypothesis references (e.g., Penrose-Hameroff quantum-gravitational collapse)
+    "gravity": re.compile(r"\bquantum[-\s]gravitational\b", re.IGNORECASE),
+    # Formal mathematical "wild" predicates (algebraic number theory, topology, representation theory)
+    "wild": re.compile(
+        r"\b(?:"
+        r"wild\s+(?:ramification|inertia|embeddings?|knots?|spheres?|arcs?|representations?(?:\s+type)?|type|quivers?|automorphisms?|(?:infinite\s+)?points?)"
+        r"|wildly\s+ramified"
+        r"|tame\s+and\s+wild"
+        r"|tame\s*/\s*wild"
+        r"|tame-wild"
+        r")\b",
+        re.IGNORECASE,
+    ),
 }
 
 ANCHOR_WORDS_RE = re.compile(
@@ -524,14 +537,69 @@ def lint_file(path: str) -> List[Finding]:
     return findings
 
 
+def run_self_test() -> int:
+    """Built-in unit tests covering formal-wild allowlist, colloquial wild detection, chronology, and audio hygiene."""
+    formal_wild_samples = [
+        "Local class field theory separates tame and wild ramification via the wild inertia group.",
+        "A wildly ramified extension requires higher ramification filtration.",
+        "Alexander's horned sphere is a classic wild embedding, producing a wild sphere and wild arcs alongside wild knots.",
+        "Drozd's tame/wild and tame-wild dichotomy distinguishes tame algebras from wild representation type and wild representations.",
+        "Quiver theory classifies wild quivers, wild type categories, and wild automorphisms of polynomial rings.",
+        "Mazur's geometric swindle concentrates knots at a wild point or wild infinite points.",
+    ]
+    for s in formal_wild_samples:
+        errs = [x for x in check_lexical("self_test.md", s, False) if x.severity == "ERROR"]
+        assert not errs, f"False positive on formal mathematical wild predicate: {s!r} -> {errs}"
+
+    colloquial_wild_samples = [
+        "These wildly different constructions agreed on every Betti number.",
+        "The quotient can be any wild, enormous field extension.",
+        "Reverse-Engineering Conjectural Shells Around Wild Problems.",
+        "When faced with a wild iterative puzzle like Collatz.",
+    ]
+    for s in colloquial_wild_samples:
+        errs = [x for x in check_lexical("self_test.md", s, False) if x.rule == "banned_hyperbole:wild"]
+        assert len(errs) == 1, f"Failed to flag colloquial wild in: {s!r} -> {errs}"
+
+    synthetic = (
+        "This seismic trajectory broke momentum in 1964 (63 BM), 1829–1830 / 199 BM, and c. 300 BCE (2326 BM).\n\n"
+        "In 0 AM we proved zero-sorry theorems.\n"
+    )
+    syn_errs = [
+        x for x in (
+            check_lexical("syn.md", synthetic, False)
+            + check_chronology("syn.md", synthetic, False)
+            + check_audio_hygiene("syn.md", synthetic, False)
+        )
+        if x.severity == "ERROR"
+    ]
+    cats = sorted(x.category for x in syn_errs)
+    expected = ["audio_hygiene", "audio_hygiene", "chronology", "chronology", "chronology", "hyperbole", "metaphor", "metaphor"]
+    assert cats == expected, f"Synthetic defect mismatch: got {cats}, expected {expected}"
+
+    print(
+        f"SELF-TEST PASS: {len(formal_wild_samples)} formal-wild exemptions verified, "
+        f"{len(colloquial_wild_samples)} colloquial wild detections verified, "
+        f"8/8 synthetic multi-category defects caught."
+    )
+    return 0
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Philosophy of Mathematics Tetralogy Linter")
-    parser.add_argument("paths", nargs="+", help="Files or directories to scan (.md / .tex)")
+    parser.add_argument("paths", nargs="*", help="Files or directories to scan (.md / .tex)")
+    parser.add_argument("--self-test", action="store_true", help="Run built-in unit tests and exit")
     parser.add_argument("--report-only", action="store_true", help="Exit 0 even if errors are found")
     parser.add_argument("--strict", action="store_true", help="Treat WARN findings as errors too")
     parser.add_argument("--include-txt", action="store_true", help="Also scan .txt files (e.g. raw NotebookLM snapshots)")
     parser.add_argument("--json", dest="json_out", default=None, help="Write structured JSON report to path")
     args = parser.parse_args(argv)
+
+    if args.self_test:
+        return run_self_test()
+
+    if not args.paths:
+        parser.error("the following arguments are required: paths (unless --self-test is specified)")
 
     targets = collect_files(args.paths, include_txt=args.include_txt)
     if not targets:

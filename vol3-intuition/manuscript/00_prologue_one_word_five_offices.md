@@ -1,4 +1,4 @@
-# Prologue: One Word, Five Offices
+#### Prologue: One Word, Five Offices
 
 > "Failures, however, may be not less interesting to examine than successes."  
 > — Jacques Hadamard, *An Essay on the Psychology of Invention in the Mathematical Field* (1945)
@@ -21,7 +21,7 @@ Consider those five testimonies side by side. Over four hundred years, mathemati
 
 ---
 
-## The Vanished Scaffolding and the Compiled Layer
+##### The Vanished Scaffolding and the Compiled Layer
 
 If the office behind the word has shifted so radically across centuries—and still shifts horizontally down a university hallway between a low-dimensional topologist and a homotopy type theorist—an immediate question arises. Why does nearly every practicing mathematician experience their own intuition not as a historically contingent convention, but as immediate, effortless sight?
 
@@ -35,7 +35,7 @@ Crucially, however, cognitive science has established that compiling a new struc
 
 ---
 
-## Zero A.M. and Five Measurements Behind the Veil
+##### Zero A.M. and Five Measurements Behind the Veil
 
 For more than twenty-three centuries, from Euclid's *Elements* to the early twenty-first century, one overarching economic constraint kept all these distinct cognitive jobs bundled inside a single human skull: deductive proofs were scarce, slow, and expensive to manufacture. So long as establishing whether a candidate lemma held could consume six months of a specialist's life, the same human practitioner had to frame the problem, compress the search tree, coordinate internal representations, police every algebraic sign, and decide whether the finished theorem repaid the labor. Under deductive scarcity, it hardly mattered in daily practice where heuristic search ended and semantic auditing began.
 
@@ -59,7 +59,7 @@ Read those five measurements together. Direct infallible sight terminates below 
 
 ---
 
-## The Map Ahead: Five Offices and a Flint
+##### The Map Ahead: Five Offices and a Flint
 
 This monograph is the third volume in a four-part inquiry into the architecture of mathematical knowledge across the 0 AM watershed. The opening volume, *Conjecture*, mapped the open problems that orient mathematical research across generations, tracing how unproved claims emerge, organize collective ambition, resist or yield to proof, and reshape their landscape afterward. The second volume, *Theory Building*, examined the structural grammar—the hypothesis prunings, reifications, well-definedness gates, ambient evictions, and border tariffs—by which scattered deductions are refactored into habitable mathematical theories. *Intuition* turns to the navigator standing between an open conjecture and an unbuilt theory: what actually happens when a bounded mind appraises plausibility, chooses a representation, or smells a hidden flaw before a proof exists, and how that role inverts once formal deduction grows cheap. (A concluding fourth volume, *Steering*, turns from the anatomy of intuition to the live operational protocols by which human researchers govern mechanical proof pipelines in practice.)
 

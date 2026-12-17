@@ -340,17 +340,30 @@ def parse_markdown_unit(index: int, filepath: str, locks: List[Tuple[str, str]])
             segments.append({"type": seg_type, "text": clean, "normalized_text": norm, "tts_text": tts})
 
     m4b_title = slug
-    blocks = [b.strip() for b in re.split(r"\n\s*\n", raw_md) if b.strip()]
+    # Keep fenced code blocks together before blank-line splitting
+    raw_norm = re.sub(
+        r"```[A-Za-z0-9_-]*\n(.*?)```",
+        lambda m: "\n" + " ".join(ln.strip() for ln in m.group(1).splitlines() if ln.strip()) + "\n",
+        raw_md,
+        flags=re.S,
+    )
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", raw_norm) if b.strip()]
     for b in blocks:
         if re.fullmatch(r"[-*_]{3,}", b):
             continue
-        if b.startswith("# "):
-            m4b_title = convert_markdown_fragment(b[2:].strip())
-            add_seg("chapter_title", m4b_title + ".")
-        elif b.startswith("## "):
-            add_seg("section_title", b[3:].strip())
-        elif b.startswith("### "):
-            add_seg("subsection_title", b[4:].strip())
+        hm = re.match(r"^(#{1,6})\s+(.+)$", b)
+        if hm:
+            lvl = len(hm.group(1))
+            htext = hm.group(2).strip()
+            if re.match(r"^PART\s+", htext, re.IGNORECASE):
+                add_seg("part_header", htext + ".")
+            elif lvl == 1 or re.match(r"^(?:Prologue|Chapter\s+\d+|Epilogue)\s*:", htext, re.IGNORECASE):
+                m4b_title = convert_markdown_fragment(htext)
+                add_seg("chapter_title", m4b_title + ".")
+            elif lvl in (2, 4, 5):
+                add_seg("section_title", htext)
+            else:
+                add_seg("subsection_title", htext)
         elif b.startswith(">"):
             quote_body = " ".join(ln.lstrip("> ").strip() for ln in b.splitlines())
             add_seg("blockquote", quote_body)

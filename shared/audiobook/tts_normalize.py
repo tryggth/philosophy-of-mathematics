@@ -114,11 +114,21 @@ def int_to_cardinal(n: int) -> str:
         return "zero"
 
     scales = [
+        (10**33, "decillion"),
+        (10**30, "nonillion"),
+        (10**27, "octillion"),
+        (10**24, "septillion"),
+        (10**21, "sextillion"),
+        (10**18, "quintillion"),
+        (10**15, "quadrillion"),
         (10**12, "trillion"),
         (10**9, "billion"),
         (10**6, "million"),
         (10**3, "thousand"),
     ]
+    if n >= 10**36:
+        # Digit-by-digit fallback for integers >= 10^36
+        return " ".join(ONES[int(ch)] for ch in str(n))
     parts = []
     rem = n
     for value, name in scales:
@@ -392,6 +402,14 @@ def normalize_numbers(text: str, audit: Optional[List[Dict[str, str]]] = None) -
 
     # Remaining standalone integers
     s = re.sub(r"\b\d+\b", lambda m: int_to_cardinal(int(m.group(0))), s)
+
+    # Alphanumeric benchmarks / regime codes containing embedded digits ("miniF2F", "R2M")
+    s = re.sub(r"\bminiF2F\b", "mini F-two-F", s)
+    s = re.sub(
+        r"\b([A-Za-z]+)(\d+)([A-Za-z]+)\b",
+        lambda m: f"{m.group(1)}-{int_to_cardinal(int(m.group(2))).replace(' ', '-')}-{m.group(3)}",
+        s,
+    )
 
     # Alphanumeric leftovers ("K0", "Q6", "Lean4")
     s = re.sub(r"\b([A-Za-z]+)(\d+)\b", lambda m: f"{m.group(1)} {int_to_cardinal(int(m.group(2)))}", s)

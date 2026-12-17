@@ -23,7 +23,7 @@ Suppose you write down a polynomial equation with ordinary whole-number coeffici
 
 Offhand, counting discrete whole-number coincidences on a five-hour or seven-hour clock looks like a problem of pure, jagged combinatorics. On a five-hour clock ($\mathbb{F}_5$), you just plug in all $5 \times 5 = 25$ pairs $(x, y)$ one by one and count how many balance the equation. There are no continuous curves on a five-element set; you cannot draw a tangent line by sliding $h \to 0$; you cannot stretch a five-dot clock like a rubber sheet as Cauchy and Poincaré did in Chapter 4.
 
-Yet when Weil packed the solution counts $N_1, N_2, N_3, \dots$ over $\mathbb{F}_p, \mathbb{F}_{p^2}, \mathbb{F}_{p^3}, \dots$ into an exponential generating series called the *local zeta function* of the equation, he uncovered a staggering numerical coincidence. Look at the exact formulas governing those discrete clock counts, and compare them to what happens if you feed the *exact same polynomial equation* complex numbers $\mathbb{C}$, where its solutions form a smooth continuous surface (such as a sphere or a multi-handled doughnut):
+Yet when Weil packed the solution counts $N_1, N_2, N_3, \dots$ over $\mathbb{F}_p, \mathbb{F}_{p^2}, \mathbb{F}_{p^3}, \dots$ into an exponential generating series called the *local zeta function* of the equation, he uncovered a formidable numerical coincidence. Look at the exact formulas governing those discrete clock counts, and compare them to what happens if you feed the *exact same polynomial equation* complex numbers $\mathbb{C}$, where its solutions form a smooth continuous surface (such as a sphere or a multi-handled doughnut):
 
 The discrete generating series always collapses into a neat rational fraction of polynomials.
 
@@ -35,7 +35,7 @@ Weil saw immediately *why* the numbers would have to match *if* a missing theore
 
 If only finite-clock geometry possessed genuine *cohomology* vector spaces $H^k$—dual linear invariants measuring global obstructions to patching local data, behaving like Poincaré’s topological Betti spaces, Lefschetz’s trace formula would explain Weil’s discrete counts in one stroke.
 
-There was just one devastating catch: inside classical algebraic geometry as practiced in 77 BM, *no such spaces or cohomology groups could exist.* Every time geometers tried to define topological open sets on an algebraic variety over $\mathbb{F}_p$, the topology was so coarse and brittle that every cohomology group came out completely wrong. Classical algebraic geometry was locked out of Weil’s room by three self-inflicted architectural walls.
+There was just one decisive catch: inside classical algebraic geometry as practiced in 77 BM, *no such spaces or cohomology groups could exist.* Every time geometers tried to define topological open sets on an algebraic variety over $\mathbb{F}_p$, the topology was so coarse and brittle that every cohomology group came out completely wrong. Classical algebraic geometry was locked out of Weil’s room by three self-inflicted architectural walls.
 
 ## First Reform: Un-Barring Algebra’s "Nilpotent Errors"
 
@@ -131,7 +131,7 @@ With the *étale site* installed in place of subsets, Michael Artin, Alexander G
 
 Wait over the way Deligne finished the proof in 53 BM, because right there Grothendieck himself walked away disappointed—and exposed one of the deepest structural boundaries in all of theory building.
 
-By the mid-1960s, mathematicians suddenly possessed *too many* cohomology theories for algebraic varieties. Over $\mathbb{C}$ sat topological Betti cohomology (over $\mathbb{Q}$) and smooth differential de Rham cohomology; over every prime $\ell \neq p$ sat a *different* $\ell$-adic étale cohomology vector space $H^k_{\text{ét}}(X, \mathbb{Q}_\ell)$; over characteristic $p$ itself sat crystalline cohomology. Remarkably, all of these wildly different constructions gave the *exact same Betti dimensions* and the *exact same characteristic polynomials*.
+By the mid-1960s, mathematicians suddenly possessed *too many* cohomology theories for algebraic varieties. Over $\mathbb{C}$ sat topological Betti cohomology (over $\mathbb{Q}$) and smooth differential de Rham cohomology; over every prime $\ell \neq p$ sat a *different* $\ell$-adic étale cohomology vector space $H^k_{\text{ét}}(X, \mathbb{Q}_\ell)$; over characteristic $p$ itself sat crystalline cohomology. Remarkably, all of these widely different constructions gave the *exact same Betti dimensions* and the *exact same characteristic polynomials*.
 
 Just as Hassler Whitney looked at matrix independence and graph forests in 91 BM and saw one hidden matroid underneath, Grothendieck realized that all these cohomology theories had to be shadow projections ("realizations") of a single universal arithmetic treasury sitting behind every algebraic variety: the category of *pure motives*.
 
