@@ -1,7 +1,7 @@
 # Chapter 2: Rooms, Entrances, and Centipedes
 
-> *"Good general theory does not search for the maximum generality, but for the right generality."*
-> — Saunders Mac Lane, *Categories for the Working Mathematician* (1971)
+*"Good general theory does not search for the maximum generality, but for the right generality."*
+— Saunders Mac Lane, *Categories for the Working Mathematician* (1971)
 
 *Remove an ornamental molding and a hall grows cleaner; saw through a load-bearing beam and twelve entrances collapse into one.*
 
@@ -40,13 +40,13 @@ Here is the first way to enter Whitney’s room—through *Door 1 (Independent S
 
 **(I2) Hereditary downward closure:** Every subset of an independent set is also independent (if $A \subseteq B$ and $B \in \mathcal{I}$, then $A \in \mathcal{I}$).
 
-**(I3) Augmentation:** Whenever $A$ and $B$ are both independent sets and $B$ has strictly more elements than $A$ ($\lvert A \rvert < \lvert B \rvert$), there exists at least one element $e$ sitting inside $B \setminus A$ that can be added to $A$ while keeping $A \cup \{e\}$ independent.
+**(I3) Augmentation:** Whenever $A$ and $B$ are both independent sets and $B$ has strictly more elements than $A$ ($\lvert A \rvert \lt \lvert B \rvert$), there exists at least one element $e$ sitting inside $B \setminus A$ that can be added to $A$ while keeping $A \cup \{e\}$ independent.
 
-Look at rule (I3). From that single augmentation requirement, it follows immediately that no maximal independent set can ever get "stuck" at a smaller size than another maximal independent set—because if $\lvert A \rvert < \lvert B \rvert$, rule (I3) hands you an element of $B$ that enlarges $A$.
+Look at rule (I3). From that single augmentation requirement, it follows immediately that no maximal independent set can ever get "stuck" at a smaller size than another maximal independent set—because if $\lvert A \rvert \lt \lvert B \rvert$, rule (I3) hands you an element of $B$ that enlarges $A$.
 
 Now walk around the corner of Whitney’s building. Suppose a colleague cares nothing about small independent sets and wants to specify the structure solely by listing its maximal skeletons—its *bases* $\mathcal{B}$. That opens *Door 2 (Bases)*: a non-empty family $\mathcal{B}$ of subsets of $E$ satisfying a single symmetric swapping rule known as the *basis-exchange axiom*:
 
-$(B-Ex)$ Whenever $B_1$ and $B_2$ are bases and you remove an element $x$ sitting in $B_1 \setminus B_2$, there exists an element $y$ sitting in $B_2 \setminus B_1$ such that $(B_1 \setminus \{x\}) \cup \{y\}$ is again a basis.
+**(B-Ex)** Whenever $B_1$ and $B_2$ are bases and you remove an element $x$ sitting in $B_1 \setminus B_2$, there exists an element $y$ sitting in $B_2 \setminus B_1$ such that $(B_1 \setminus \{x\}) \cup \{y\}$ is again a basis.
 
 Notice that Door 2 makes no mention of independent subsets at all. Yet from $\mathcal{B}$ alone, you can reconstruct $\mathcal{I}$ uniquely as all subsets contained in at least one basis, and prove—using a non-trivial induction—that (B-Ex) forces (I1)–(I3), and vice versa.
 
@@ -64,9 +64,9 @@ $$r(A \cup B) + r(A \cap B) \le r(A) + r(B)$$
 
 Submodularity is the discrete cousin of diminishing returns: adding a batch of elements to a larger set $B$ can never increase rank by more than adding that same batch to a smaller subset $A \subseteq B$. From those integer inequalities alone—with no mention of bases or circuits—every matroid is uniquely determined.
 
-**Door 5 (The Closure Operator):** Specify an operation $\operatorname{cl}(A)$ mapping each subset $A$ to the full "span" of elements forced by $A$, governed by Kuratowski-style closure rules plus the *Mac Lane–Steinitz exchange law*: if $y \in \operatorname{cl}(A \cup \{x\})$ while $y \notin \operatorname{cl}(A)$, then symmetrically $x \in \operatorname{cl}(A \cup \{y\})$.
+**Door 5 (The Closure Operator):** Specify an operation $\operatorname{cl}(A)$ mapping each subset $A$ to the full "span" of elements forced by $A$, governed by Eliakim Hastings Moore’s 1910 (116 BM) abstract closure rules—extensivity ($A \subseteq \operatorname{cl}(A)$), monotonicity ($A \subseteq B \implies \operatorname{cl}(A) \subseteq \operatorname{cl}(B)$), and idempotence ($\operatorname{cl}(\operatorname{cl}(A)) = \operatorname{cl}(A)$), avoiding Kuratowski’s topological requirements $\operatorname{cl}(\emptyset) = \emptyset$ and $\operatorname{cl}(A \cup B) = \operatorname{cl}(A) \cup \operatorname{cl}(B)$, which fail on matroids—plus the *Mac Lane–Steinitz exchange law*: if $y \in \operatorname{cl}(A \cup \{x\})$ while $y \notin \operatorname{cl}(A)$, then symmetrically $x \in \operatorname{cl}(A \cup \{y\})$.
 
-**Door 6 (Closed Flats and Geometric Lattices):** Specify only the "flat" subspaces closed under span, ordered by containment; up to harmless zero loops and duplicate parallel elements, they form a *geometric lattice* whose interval counts fueled Rota’s Characteristic Polynomial Conjecture.
+**Door 6 (Closed Flats and Geometric Lattices):** Specify only the "flat" subspaces closed under span, ordered by containment; up to harmless zero loops and duplicate parallel elements, they form a *geometric lattice* whose Möbius-weighted interval sums—the *Whitney numbers of the first kind*—fueled the Heron–Rota–Welsh log-concavity conjecture for the characteristic polynomial (proved between 2015 and 2018, or 11 BM to 8 BM, whereas Rota’s companion unimodality conjecture for raw rank-$k$ flat counts—the *Whitney numbers of the second kind*—was refuted in 2026, or 0 AM).
 
 **Door 7 (Hyperplanes):** Specify solely the maximal proper flats—the discrete counterparts of $(n-1)$-dimensional planes.
 
@@ -84,17 +84,17 @@ Suppose someone takes Door 1 (Independent Sets $\mathcal{I}$) and announces a "b
 
 No working mathematician would accept that claim for a second. Flipping a predicate to its logical complement ($P \leftrightarrow \neg P$), reversing an inequality ($\le$ vs. $\ge$), or renaming operations from multiplication to addition is a purely syntactic coat of paint. Translating between $\mathcal{I}$ and $\mathcal{D}$ never touches the deep theorems of the theory; it uses only ground-floor bookkeeping rules that work on *any* collection of subsets whatsoever.
 
-Contrast that trivial repainting with translating between *Door 3 (Circuits)* and *Door 4 (Submodular Rank)*, or between *Door 2 (Bases)* and *Door 8 (Edge Directions of a Polytope)*. To prove that a family obeying circuit elimination gives rise to a submodular rank function—and conversely, that setting $\mathcal{C}$ to be the minimal subsets satisfying $r(C) < \lvert C \rvert$ under a submodular function recovers circuit elimination—your proof *cannot* stay on the ground floor of bookkeeping. It is forced to climb up through the theory’s middle-floor spine and emergent theorems, verifying along the way that greedy maximal independent subsets inside every region $A$ all have the exact same cardinality $r(A)$.
+Contrast that trivial repainting with translating between *Door 3 (Circuits)* and *Door 4 (Submodular Rank)*, or between *Door 2 (Bases)* and *Door 8 (Edge Directions of a Polytope)*. To prove that a family obeying circuit elimination gives rise to a submodular rank function—and conversely, that setting $\mathcal{C}$ to be the minimal subsets satisfying $r(C) \lt \lvert C \rvert$ under a submodular function recovers circuit elimination—your proof *cannot* stay on the ground floor of bookkeeping. It is forced to climb up through the theory’s middle-floor spine and emergent theorems, verifying along the way that greedy maximal independent subsets inside every region $A$ all have the exact same cardinality $r(A)$.
 
 Call two presentations *essentially distinct entrances* only when passing from one charter to the other requires genuinely traversing the substantive theorems of the theory rather than applying surface logical negations or variable renamings.
 
-Measured by this strict architectural standard, barren theories almost always have *one* entrance. Write down one of the $1,390$-odd unnamed magma laws from the 1 BM Equational Theories census—say, $x = (y \diamond x) \diamond (x \diamond z)$—and ask how many genuinely distinct mathematical vocabularies converge on it from geometry, optimization, topology, and calculus. Only one: the bare equation itself.
+Measured by this strict architectural standard, barren theories almost always have *one* entrance. Write down one of the $1,390$-odd unnamed magma laws from the 1 BM Equational Theories census—say, Equation 1480, $x = (y \diamond x) \diamond (x \diamond (x \diamond z))$—and ask how many genuinely distinct mathematical vocabularies converge on it from geometry, optimization, topology, and calculus. Only one: the bare equation itself. (Contrast why its shorter neighbor, Equation 168, $x = (y \diamond x) \diamond (x \diamond z)$, *did* earn a name—Trevor Evans’s 1967 (59 BM) and Donald Knuth’s 1970 (56 BM) *central groupoid* law: because directed graphs with a unique walk of length two between every ordered pair of vertices and $(0, 1)$-matrices satisfying $A^2 = J$ independently open doors into it.)
 
 Now count the essentially distinct entrances into the great hubs of mathematics:
 
 Topological spaces can be entered equivalently via open sets, closed sets (a surface De Morgan dual, so counted together with opens), Kuratowski closure operators, neighborhood filters around points, convergence of generalized sequences (*directed nets*), or continuous maps into a universal two-point Sierpiński space.
 
-Finite-dimensional linear maps can be entered as coordinate matrices, abstract structure-preserving transformations, bilinear pairings, tensor elements, or modules over polynomial rings.
+Finite-dimensional linear maps can be entered as coordinate matrices, abstract structure-preserving transformations, bilinear pairings, tensor elements, or modules over polynomial rings (for linear endomorphisms $T : V \to V$).
 
 Smooth manifolds can be entered through compatible coordinate atlases, level sets and embeddings inside Euclidean space (Whitney’s embedding theorem), sheaves of smooth real-valued functions, or algebraic derivations on function rings.
 
@@ -182,7 +182,7 @@ The same two-for-one symmetry powers projective geometry (where interchanging th
 
 Even richer than a mirror inside a single room is an *external duality or cross-border bridge*—a structured translation linking two *genuinely different* mathematical jurisdictions so tight calculations on one side solve intractable structural problems on the other.
 
-Between 1934 and 1941 (92 BM to 85 BM), Lev Pontryagin, Marshall Stone, and Israel Gelfand uncovered a trilogy of contravariant bridges linking algebra and geometry: locally compact commutative groups are mirrored by dual groups of oscillation frequencies via the Fourier transform (Pontryagin duality); Boolean algebras of logical propositions are secretly the exact mirror image of totally disconnected compact spaces (Stone duality); and commutative Banach algebras are mirrored by *compact Hausdorff spaces*—spaces bounded against escape to infinity whose distinct points sit inside disjoint neighborhoods—formed from their maximal ideals (Gelfand duality). Beginning in 1967 (59 BM), Robert Langlands proposed a far more audacious cross-border span—conjecturing that widely different worlds on opposite sides of mathematics, arithmetic *Galois representations* governing prime-number factorizations and analytic *automorphic forms* governing harmonic symmetries on continuous spaces, are secretly coupled across a shared customs house, as we will examine in Chapter 7.
+Between 1934 and 1943 (92 BM to 83 BM), Lev Pontryagin, Marshall Stone, Israel Gelfand, and Mark Naimark uncovered a trilogy of contravariant bridges linking algebra and geometry: locally compact commutative groups are mirrored by dual groups of oscillation frequencies via the Fourier transform (Pontryagin duality); Boolean algebras of logical propositions are secretly the exact mirror image of totally disconnected *compact Hausdorff spaces*—spaces bounded against escape to infinity whose distinct points sit inside disjoint neighborhoods (Stone duality, 1936 / 90 BM); and unital commutative $C^*$-algebras (Gelfand and Naimark, 1943 / 83 BM, refining Gelfand’s 1941 / 85 BM maximal-ideal spectrum for general commutative Banach algebras) stand in full contravariant mirror duality with compact Hausdorff spaces. Beginning in 1967 (59 BM), Robert Langlands proposed a far more audacious cross-border span—conjecturing that widely different worlds on opposite sides of mathematics, arithmetic *Galois representations* governing prime-number factorizations and analytic *automorphic forms* governing harmonic symmetries on continuous spaces, are secretly coupled across a shared customs house, as we will examine in Chapter 7.
 
 Notice how sharply an outbound bridge differs from a centipede generalization. Instead of erasing axioms from number theory and harmonic analysis until both dissolve into a mushy common soup where nothing strong holds, a bridge keeps *both* jurisdictions at full axiomatic strength and builds a customs house—a functor, a dualizing space, or a shared representation module—translating cargo strictly across the border.
 

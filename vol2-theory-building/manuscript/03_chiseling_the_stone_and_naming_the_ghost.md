@@ -2,8 +2,8 @@
 
 # Chapter 3: Chiseling the Stone and Naming the Ghost
 
-> *"Mathematics is the art of giving the same name to different things."*
-> — Henri Poincaré, *Science and Method* (1908)
+*"Mathematics is the art of giving the same name to different things."*
+— Henri Poincaré, *Science and Method* (1908)
 
 *Abstraction strips away every premise a proof never touched; reification grants legal personhood to the labor that remains.*
 
@@ -21,21 +21,21 @@ Marrying two jurisdictions (*blending*): welding an algebraic charter to an anal
 
 Minting ideal points (*construction*): building new geometric spaces out of algebraic collections—such as maximal ideals—once a subtle non-collapse gate is cleared.
 
-To watch all four moves execute at full precision, we only need to visit two historical workshops separated by twenty-three years: Gian-Carlo Rota’s discrete counting house in 1964 (62 BM), and Israel Gelfand’s wartime Moscow seminar on normed algebras in 1941 (85 BM).
+To watch all four moves execute at full precision, we only need to visit two historical workshops separated by twenty-three years: Gian-Carlo Rota’s discrete counting house in 1964 (62 BM), and Israel Gelfand’s 1941 (85 BM) breakthrough on normed rings—submitted in June 1940—which soon anchored the famous weekly Moscow State University seminar he launched in 1943 (83 BM).
 
 ## Three Rhyming Tricks in Search of a Room
 
 For more than a century before Rota arrived on the scene, discrete mathematics carried around three classic inversion formulas in three separate pockets.
 
-In Pocket 1 sat the *calculus of finite differences*, going back to Brook Taylor and Isaac Newton. Given a sequence of numbers $f(0), f(1), f(2), \dots$, suppose you only know its cumulative binomial sums $g(n) = \sum_{k=0}^{n} \binom{n}{k} f(k)$, where $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ counts the ways to choose $k$ items out of $n$. Remarkably, you can recover the original sequence $f(n)$ cleanly by inserting alternating signs $(-1)^{n-k}$:
+In Pocket 1 sat the *calculus of finite differences*, going back to Brook Taylor and Isaac Newton. Given a sequence of numbers $f(0), f(1), f(2), \dots$, suppose you only know its unweighted cumulative partial sums $g(n) = \sum_{k=0}^{n} f(k)$ along the linear chain $0 \le k \le n$. You recover the original sequence $f(n)$ cleanly by taking successive backward differences (with $g(-1) = 0$):
 
-$$f(n) = \sum_{k=0}^{n} (-1)^{n-k} \binom{n}{k} g(k)$$
+$$f(n) = g(n) - g(n - 1)$$
 
 In Pocket 2 sat the *Principle of Inclusion-Exclusion*, codified by Abraham de Moivre and James Joseph Sylvester. Suppose you have a finite set $S$ of properties, and for every subset $A \subseteq S$, $f(A)$ counts the objects possessing *at least* (or in dual form, *at most*—say, seated inside $A$) the traits in $A$. Stated upward along subsets: if $g(B) = \sum_{A \subseteq B} f(A)$ sums an unknown quantity $f(A)$ over all subsets $A$ contained in $B$, then $f(B)$ is recovered by weighting each subset $A \subseteq B$ by $(-1)^{\lvert B \setminus A \rvert}$:
 
 $$f(B) = \sum_{A \subseteq B} (-1)^{\lvert B \setminus A \rvert} g(A)$$
 
-Notice that if $B$ has $n$ elements and $f(A)$ depends only on the size $k = \lvert A \rvert$, there are $\binom{n}{k}$ subsets of size $k$, so Pocket 2’s formula reduces word for word to Pocket 1’s binomial inversion.
+Notice that if $B$ has $n$ elements and $f(A)$ depends only on the subset size $k = \lvert A \rvert$, there are $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ subsets of size $k$; symmetry-reducing the Boolean subset cube $2^n$ onto subset sizes yields classical alternating binomial inversion, $g(n) = \sum_{k=0}^{n} \binom{n}{k} f(k) \iff f(n) = \sum_{k=0}^{n} (-1)^{n-k} \binom{n}{k} g(k)$, directly out of Pocket 2.
 
 In Pocket 3 sat *classical Möbius inversion* in elementary number theory, published by August Ferdinand Möbius in 1832 (194 BM). Here there are no subsets or binomial coefficients at all. Instead, for any positive integer $n$, suppose $g(n) = \sum_{d \mid n} f(d)$ sums an arithmetic function $f(d)$ over every positive integer $d$ that divides evenly into $n$ (for instance, for $n = 12$, summing over $d \in \{1, 2, 3, 4, 6, 12\}$). Möbius showed that $f(n)$ can be recovered from $g$ via a curious three-valued weight $\mu_{\text{arith}}(m)$:
 
@@ -45,11 +45,11 @@ where $\mu_{\text{arith}}(m)$ equals $1$ if $m = 1$; equals $(-1)^r$ if $m$ is a
 
 Why on earth should squared prime factors vanish in number theory while powers of $-1$ march uninterrupted in subset counting?
 
-In the 1930s—specifically across independent papers by Louis Weisner in 1935 (91 BM), Philip Hall in 1936 (90 BM), and most systematically Morgan Ward in 1939 (87 BM)—algebraists spotted the hidden common denominator. All three pockets were summing functions along hierarchies. Subsets ordered by containment ($A \subseteq B$), whole numbers ordered by size ($0 \le k \le n$), and positive integers ordered by divisibility ($d \mid n$) were all examples of a single fashionable structure championed in the 1930s by Garrett Birkhoff and Oystein Ore: a *lattice*.
+In the 1930s—specifically across independent papers by Louis Weisner in 1935 (91 BM), Philip Hall in 1936 (90 BM), and Morgan Ward in 1939 (87 BM)—algebraists spotted the hidden common denominator. All three pockets were summing functions along hierarchies. Hall had already formulated Möbius inversion combinatorially on arbitrary finite partially ordered sets (counting generating tuples inside finite groups), whereas Weisner and Ward worked inside a single fashionable algebraic structure championed in the 1930s by Garrett Birkhoff and Oystein Ore: a *lattice*—exemplified by subsets ordered by containment ($A \subseteq B$), whole numbers ordered by size ($0 \le k \le n$), and positive integers ordered by divisibility ($d \mid n$).
 
 A *lattice* is a partially ordered set $L$ obeying a strong global pairing law: *every* pair of elements $x, y \in L$ must possess both a unique smallest common upper bound inside $L$, called their *join* $x \vee y$, and a unique greatest common lower bound inside $L$, called their *meet* $x \wedge y$. In subsets, join is union $A \cup B$ and meet is intersection $A \cap B$. In positive integers under divisibility, join is the least common multiple $\operatorname{lcm}(a, b)$ and meet is the greatest common divisor $\gcd(a, b)$. In whole numbers under size, join is $\max(a, b)$ and meet is $\min(a, b)$.
 
-Ward wrote down a general convolution ring and Möbius inversion theorem for lattices, assuming throughout his charter that global meets $x \wedge y$ and global joins $x \vee y$ existed everywhere in the background. Strictly speaking, Ward’s theorem succeeded: all three classical formulas sat inside it. Yet for twenty-five years after 1939, Ward’s lattice inversion remained a niche algebraic curiosity rather than the central engine of combinatorics. Many of the natural hierarchies combinatorialists wanted to study—posets of incomplete configurations, causal networks without a single top element, collections of non-crossing partitions under restricted moves, or posets truncated above a cutoff—failed to possess global joins or meets. Whenever two elements lacked a unique least upper bound, Ward’s charter slammed the door in their face.
+Ward wrote down a general convolution ring and Möbius inversion theorem for lattices, assuming throughout his algebraic charter that global meets $x \wedge y$ and global joins $x \vee y$ existed everywhere in the background. Strictly speaking, Ward’s theorem succeeded: all three classical formulas sat inside it. Yet for twenty-five years after 1939, Ward’s lattice inversion remained a niche algebraic curiosity rather than the central engine of combinatorics. Many of the natural hierarchies combinatorialists wanted to study—posets of incomplete configurations, causal networks without a single top element, collections of non-crossing partitions under restricted moves, or posets truncated above a cutoff—failed to possess global joins or meets. Whenever two elements lacked a unique least upper bound, Ward’s charter slammed the door in their face.
 
 ## Rota’s Chisel: Auditing What the Proof Actually Touched
 
@@ -61,9 +61,9 @@ We already met the target calculation in Chapter 1, so we can inspect the audit 
 
 When $x = y$, the interval $[x, x]$ contains only $x$ itself, so $(\mu * \zeta)(x, x) = \mu(x, x)\zeta(x, x) = \mu(x, x) \cdot 1$. Setting $\mu(x, x) = 1$ hits the target $\delta(x, x) = 1$.
 
-When $x < y$, we need $(\mu * \zeta)(x, y) = \sum_{x \le z \le y} \mu(x, z) \cdot 1 = 0$. Pull off the final term $z = y$ from that sum, and solve directly for $\mu(x, y)$:
+When $x \lt y$, we need $(\mu * \zeta)(x, y) = \sum_{x \le z \le y} \mu(x, z) \cdot 1 = 0$. Pull off the final term $z = y$ from that sum, and solve directly for $\mu(x, y)$:
 
-$$\mu(x, y) = -\sum_{x \le z < y} \mu(x, z)$$
+$$\mu(x, y) = -\sum_{x \le z \lt y} \mu(x, z)$$
 
 Now look at the hypotheses required to make Step 1, Step 2, and associative re-bracketing $(f * \zeta) * \mu = f * (\zeta * \mu)$ execute without a hitch:
 
@@ -71,21 +71,21 @@ Does the sum need every closed interval $[x, y]$ to contain *finitely many* elem
 
 Does associativity of convolution need transitivity ($x \le w \le z \le y$)? *Yes*—so summing over $z$ then $w$ sweeps the exact same pairs as summing over $w$ then $z$.
 
-Does solving for $\mu(x, y)$ by induction on interval size need antisymmetry (no loops) and reflexivity? *Yes*—so every strict sub-interval $[x, z]$ with $z < y$ has strictly fewer elements than $[x, y]$, guaranteeing the recursion terminates.
+Does solving for $\mu(x, y)$ by induction on interval size need antisymmetry (no loops) and reflexivity? *Yes*—so every strict sub-interval $[x, z]$ with $z \lt y$ has strictly fewer elements than $[x, y]$, guaranteeing the recursion terminates.
 
 Where in Step 1, Step 2, or associativity did we ever take the meet $x \wedge y$ or join $x \vee y$ of two incomparable elements outside the interval? *Nowhere.* Not once.
 
 Global lattice meets and joins were *ornamental moldings* inherited by historical accident because the first three examples humans noticed—subsets, integers under size, and integers under divisibility—all happened to be lattices. Ward’s charter was carrying heavy global roof trusses that the inversion proof never touched.
 
-With a single stroke of the chisel, Rota pruned away global meets and joins, dropping the ambient requirement from a *lattice* down to any *locally finite partially ordered set*. Notice why this pruning is the exact opposite of Chapter 2’s centipede surgery:
+With a single stroke of the chisel, Rota pruned away global meets and joins—uniting Ward’s algebraic convolution ring with Hall’s poset generality across all *locally finite partially ordered sets*. Notice why this pruning is the exact opposite of Chapter 2’s centipede surgery:
 
 In centipede surgery, deleting matroid exchange destroyed eleven entrances and broke the core theorems.
 
-In Rota’s pruning, deleting lattice meets and joins left the entire algebraic machinery of convolution, $\zeta$, and $\mu$ *100 percent intact*, simplified the middle-floor charter, and threw the doors wide open to every finite poset, causal order, and truncated hierarchy in discrete mathematics. (Where lattice joins *do* genuinely participate—such as proving Weisner’s shortcut identity $\sum_{x \vee a = y} \mu(0, x) = 0$ (for $a > 0$) inside geometric lattices—Rota kept them cleanly upstairs as specialized theorems rather than locking the front gate with them.)
+In Rota’s pruning, deleting lattice meets and joins left the entire algebraic machinery of convolution, $\zeta$, and $\mu$ *100 percent intact*, simplified the middle-floor charter, and threw the doors wide open to every finite poset, causal order, and truncated hierarchy in discrete mathematics. (Where lattice joins *do* genuinely participate—such as proving Weisner’s shortcut identity $\sum_{x \vee a = y} \mu(0, x) = 0$ (for $a \gt 0$) inside geometric lattices—Rota kept them cleanly upstairs as specialized theorems rather than locking the front gate with them.)
 
-Look too at how Rota’s unified room instantly explains the mystery of the three pockets. Compute $\mu(x, y)$ using the single recursion $\mu(x, y) = -\sum_{x \le z < y} \mu(x, z)$ on each poset’s intervals $[x, y]$:
+Look too at how Rota’s unified room instantly explains the mystery of the three pockets. Compute $\mu(x, y)$ using the single recursion $\mu(x, y) = -\sum_{x \le z \lt y} \mu(x, z)$ on each poset’s intervals $[x, y]$:
 
-On a chain $0 < 1 < 2 < \dots < n$, $\mu(0, 0) = 1$, $\mu(0, 1) = -1$, and at $y = 2$, $\mu(0, 2) = -(\mu(0,0) + \mu(0,1)) = -(1 - 1) = 0$. Only single steps survive, yielding ordinary finite differences $\Delta g(n) = g(n) - g(n-1)$.
+On a chain $0 \lt 1 \lt 2 \lt \dots \lt n$, $\mu(0, 0) = 1$, $\mu(0, 1) = -1$, and at $y = 2$, $\mu(0, 2) = -(\mu(0,0) + \mu(0,1)) = -(1 - 1) = 0$. Only single steps survive, yielding ordinary finite differences $\Delta g(n) = g(n) - g(n-1)$.
 
 On subsets $A \subseteq B$, the interval $[A, B]$ is a tiny Boolean cube of size $2^{\lvert B \setminus A \rvert}$, where induction gives $\mu(A, B) = (-1)^{\lvert B \setminus A \rvert}$—handing back Inclusion-Exclusion and binomial inversion.
 
@@ -121,13 +121,13 @@ Lest pruning and reification look like purely discrete, finite-dimensional maneu
 
 In 1932 (94 BM), Norbert Wiener proved a famous result in harmonic analysis known simply as Wiener’s $1/f$ Lemma. Consider a continuous periodic wave $f(\theta)$ on the unit circle, written as a Fourier series of complex oscillations $e^{i n \theta}$ ($n \in \mathbb{Z}$) whose amplitude weights $\hat{f}(n)$ are *absolutely summable*:
 
-$$f(\theta) = \sum_{n = -\infty}^{\infty} \hat{f}(n)\, e^{i n \theta}, \qquad \text{with } \|f\|_W = \sum_{n = -\infty}^{\infty} \lvert \hat{f}(n) \rvert < \infty$$
+$$f(\theta) = \sum_{n = -\infty}^{\infty} \hat{f}(n)\, e^{i n \theta}, \qquad \text{with } \|f\|_W = \sum_{n = -\infty}^{\infty} \lvert \hat{f}(n) \rvert \lt \infty$$
 
-Suppose this wave $f(\theta)$ never hits zero anywhere on the circle ($f(\theta) \neq 0$ for all $\theta$). Since $f$ is continuous and nonzero on a closed circle, its reciprocal $g(\theta) = \frac{1}{f(\theta)}$ is certainly a smooth, bounded continuous wave, so $1/f(\theta)$ possesses *some* Fourier series $\sum_{n=-\infty}^{\infty} c_n e^{i n \theta}$. Wiener asked a much sharper question, crucial for solving integral equations and filtering signals: must the Fourier coefficients $c_n$ of the reciprocal $1/f$ also be absolutely summable ($\sum \lvert c_n \rvert < \infty$)?
+Suppose this wave $f(\theta)$ never hits zero anywhere on the circle ($f(\theta) \neq 0$ for all $\theta$). Since $f$ is continuous and nonzero on a closed circle, its reciprocal $g(\theta) = \frac{1}{f(\theta)}$ is certainly a smooth, bounded continuous wave, so $1/f(\theta)$ possesses *some* Fourier series $\sum_{n=-\infty}^{\infty} c_n e^{i n \theta}$. Wiener asked a much sharper question, crucial for solving integral equations and filtering signals: must the Fourier coefficients $c_n$ of the reciprocal $1/f$ also be absolutely summable ($\sum \lvert c_n \rvert \lt \infty$)?
 
 Wiener proved that the answer is *yes*. His 1932 proof, however, was a tour de force of classical analytical elbow grease. Because global division looked intractable, Wiener chopped the circle into tiny overlapping arcs using smooth bump functions ("partitions of unity"), approximated $f$ locally on each small arc where its oscillation was tiny enough to expand $\frac{1}{a - u} = \frac{1}{a}\sum (u/a)^k$ via geometric series, wrestled with delicate tail bounds on the Fourier coefficients of the localized pieces, and stitched the local reciprocals back together across the circle. Admirers marveled at Wiener’s analytic muscle; nobody called the proof transparent.
 
-Nine years later, in 1941 (85 BM), the twenty-seven-year-old Soviet mathematician Israel Gelfand published "Normierte Ringe" (*Normed Rings*), reducing Wiener’s multi-page analytical grind to a five-line corollary of pure architecture. How did Gelfand build the room that made Wiener’s lemma trivial? By executing two distinct theory-building moves back to back: first *blending* two existing theories across a shared spine, and then *constructing* ideal geometric points out of algebraic deficits.
+Nine years later, in 1941 (85 BM), the twenty-seven-year-old Soviet mathematician Israel Gelfand published "Normierte Ringe" (*Normed Rings*, submitted in June 1940), reducing Wiener’s multi-page analytical grind to a five-line corollary of pure architecture. How did Gelfand build the room that made Wiener’s lemma trivial? By executing two distinct theory-building moves back to back: first *blending* two existing theories across a shared spine, and then *constructing* ideal geometric points out of algebraic deficits.
 
 First, watch the *blend*. By 1940, mathematicians had two mature, completely separate theories sitting in adjacent halls:
 
@@ -141,7 +141,7 @@ $$\|x y\| \le \|x\| \cdot \|y\|, \qquad \text{with } \|1\| = 1$$
 
 That amalgamated charter defines a *commutative unital Banach algebra* $A$. Check immediately that Wiener’s collection $W$ of absolutely convergent Fourier series is a textbook citizen of Gelfand’s new room. Multiplying two waves $f(\theta) g(\theta)$ convolves their Fourier coefficients, and triangle-inequality bookkeeping shows $\|f g\|_W \le \|f\|_W \|g\|_W$ in two lines.
 
-Why does that tiny bridge inequality $\|xy\| \le \|x\|\|y\|$ change everything? Because the instant algebra and complete metric limits share a single room, *power series start working on algebraic elements*. Specifically, pick *any* element $u \in A$ of small size $\|u\| < 1$. Form the geometric series $1 + u + u^2 + u^3 + \dots$. By the bridge inequality, $\|u^k\| \le \|u\|^k$, whose sum converges because $\|u\| < 1$; by Banach completeness, that infinite sum lands on an actual citizen $v \in A$; and multiplying $(1 - u) v$ telescopes cleanly to $1$.
+Why does that tiny bridge inequality $\|xy\| \le \|x\|\|y\|$ change everything? Because the instant algebra and complete metric limits share a single room, *power series start working on algebraic elements*. Specifically, pick *any* element $u \in A$ of small size $\|u\| \lt 1$. Form the geometric series $1 + u + u^2 + u^3 + \dots$. By the bridge inequality, $\|u^k\| \le \|u\|^k$, whose sum converges because $\|u\| \lt 1$; by Banach completeness, that infinite sum lands on an actual citizen $v \in A$; and multiplying $(1 - u) v$ telescopes cleanly to $1$.
 
 Pause over the immediate consequence of that five-second calculation: in any Banach algebra, every element $x = 1 - u$ sitting inside the open ball of radius $1$ around the identity $1$ is automatically invertible. Consequently, the set of invertible elements $A^\times$ is an *open* region, and its complement—the non-invertible elements—is topologically *closed*.
 

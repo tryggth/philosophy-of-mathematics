@@ -1,7 +1,7 @@
 # Chapter 9: A Calculus of Sight
 
-> *"It is like a big city, whose outlying districts and suburbs encroach incessantly, and in a somewhat chaotic manner, on the surrounding country, while the center is rebuilt from time to time, each time in accordance with a more clearly conceived plan and a more majestic order, tearing down the old sections with their labyrinthine alleys, and projecting towards the periphery new avenues, more direct, broader and more commodious."*
-> — Nicolas Bourbaki, "The Architecture of Mathematics" (1950)
+*"It is like a big city, whose outlying districts and suburbs encroach incessantly, and in a somewhat chaotic manner, on the surrounding country, while the center is rebuilt from time to time, each time in accordance with a more clearly conceived plan and a more majestic order, tearing down the old sections with their labyrinthine alleys, and projecting towards the periphery new avenues, more direct, broader and more commodious."*
+— Nicolas Bourbaki, "The Architecture of Mathematics" (1950)
 
 *What generations mistook for private architectural genius obeys an explicit grammar of construction, pruning, and guarded completion.*
 
@@ -43,7 +43,7 @@ $\Sigma$ is the typed carrier signature and dual process-object (*procept*) nota
 
 $\Gamma_0 \sqcup \Gamma_1 \sqcup \Gamma_2$ are the *three strata of law*: silent ground-floor typing and associativity bookkeeping ($\Gamma_0$), compact middle-floor constitutive axioms ($\Gamma_1$), and high-compression upper-vault emergent theorems ($\Gamma_2$).
 
-$\mathcal{G}_{\text{gate}}$ is the bundle of *well-definedness gates*—proof obligations like local finiteness $\lvert[x, y]\rvert < \infty$, representative independence on quotients, or the Gelfand–Mazur field collapse—that must be discharged before operations in $\Sigma$ are legally permitted to type-check (or left explicitly flagged as *unproved mortgages* in a conjectural shell like Grothendieck’s pure motives).
+$\mathcal{G}_{\text{gate}}$ is the bundle of *well-definedness gates*—proof obligations like local finiteness $\lvert[x, y]\rvert \lt \infty$, representative independence on quotients, or the Gelfand–Mazur field collapse—that must be discharged before operations in $\Sigma$ are legally permitted to type-check (or left explicitly flagged as *unproved mortgages* in a conjectural shell like Grothendieck’s pure motives).
 
 $\mathcal{K}_{\text{atlas}}$ is the *essential cryptomorphic atlas* from Chapter 2: the family of distinct primitive presentations $\{(\Sigma_i, \Gamma_{1,i})\}$ whose equivalence proofs genuinely factor through the emergent theorem vault $\Gamma_2$ rather than trivial $\Gamma_0$ negations or renamings. Its size defines a sharp integer invariant—the *load-bearing entrance count*:
 
@@ -57,15 +57,15 @@ $\mathcal{M}_+ \sqcup \mathcal{M}_-$ is the *polar witness gallery*: diverse non
 
 ## The Nine Vertical Operators of Theory Engineering
 
-Now look at the *vertical 1-morphisms* ($\mathbb{T} \to_v \mathbb{T}'$) inside $\mathbf{TB}$. Across two centuries of seemingly unrelated breakthroughs in combinatorics, algebra, optimization, software verification, and arithmetic geometry, every vertical construction we witnessed compiles onto compositions of just *nine typed operators*:
+Now look at the *vertical 1-morphisms* ($\mathbb{T} \to_v \mathbb{T}'$) inside $\mathbf{TB}$—noting that while unary refactorings are ordinary vertical arrows, multi-input operations such as $\mathsf{AntiUnify}_{\text{spec}}(\mathbb{T}_1, \dots, \mathbb{T}_k)$ and $\mathsf{Blend}_{3/2}(\mathbb{T}_1 \leftarrow \mathbb{T}_0 \rightarrow \mathbb{T}_2)$ equip the vertical axis of $\mathbf{TB}$ with a *multicategory and span-pushout structure*. Across two centuries of seemingly unrelated breakthroughs in combinatorics, algebra, optimization, software verification, and arithmetic geometry, every vertical construction we witnessed compiles onto compositions of just *nine typed operators*:
 
 $\mathsf{Construct}(\mathbb{T}, \phi, \sim)$ — Gated Subobject, Quotient, and Spectrum Construction. Carves out an internal sub-collection, forms a congruence quotient, or builds an algebra of intervals or prime/maximal ideals—legally blocked until every obligation in $\mathcal{G}_{\text{gate}}$ clears inspection. (Gelfand’s maximal ideal space $\mathcal{M}(A)$ in 85 BM; convolution algebra $I(P)$ over a locally finite poset in 62 BM.)
 
 $\mathsf{Reify}(\mathbb{T}, \mathcal{P})$ — Procedural Defunctionalization. Takes a recurring external verb, summation schema, or meta-level proof tactic $\mathcal{P}$ and promotes it into a first-class internal citizen of $\Sigma$ (an element or internal hom-object), shifting deductive work into $\Gamma_0$ associativity. (Summation $\sum_{x \le z \le y}$ becomes $\zeta \in I(P)$ with inverse $\mu = \zeta^{-1}$; Blissard’s umbral subscript-lowering becomes a dual functional $L \in k[z]^*$; tangency errors become nilpotent ring elements $\epsilon^2 = 0$.)
 
-$\mathsf{Prune}(\mathbb{T}, \pi \vdash \varphi)$ — Proof-Mined Dependency Extraction. Traces the exact hypothesis footprint of target proofs $\pi$ and gates $\mathcal{G}_{\text{gate}}$ down to foundational syntax, chiseling out every clause in $\Gamma_1$ untouched by the deduction—expanding $\mathcal{M}_+$ at zero loss to $\Gamma_2$. (Rota’s 62 BM chisel dropping Ward’s global lattice meets/joins down to locally finite posets; Johnstone’s 45 BM chisel dropping spatial points to yield constructive locales.)
+$\mathsf{Prune}(\mathbb{T}, \pi \vdash \varphi)$ — Proof-Mined Dependency Extraction. Traces the exact hypothesis footprint of target proofs $\pi$ and gates $\mathcal{G}_{\text{gate}}$ down to foundational syntax, chiseling out every clause in $\Gamma_1$ untouched by the deduction—expanding $\mathcal{M}_+$ at zero loss to $\Gamma_2$. (Rota’s 62 BM chisel dropping Ward’s global lattice meets/joins down to locally finite posets; the point-free locales program initiated by Charles Ehresmann, Jean Bénabou, and John Isbell between 1957 and 1972 and crowned by Johnstone’s 45 BM / 1981 Choice-free $\mathsf{ZF}$ Tychonoff theorem and Coquand’s 34 BM / 1992 constructive topos proof.)
 
-$\mathsf{AntiUnify}_{\text{spec}}(\mathbb{T}_1, \dots, \mathbb{T}_k)$ — Relational Anti-Unification. Given two or more concrete domains speaking incompatible surface signatures—such as matrix columns over a field and spanning forests in a network—computes their *tightest shared structural spine* while preserving $\kappa_{\text{ess}} > 1$, refusing to collapse into unstructured set-theoretic mush. (Whitney’s 91 BM birth of matroids; Langlands’s 59 BM unfolding of $\mathrm{GL}_n$ into $G \neq {}^L G$.)
+$\mathsf{AntiUnify}_{\text{spec}}(\mathbb{T}_1, \dots, \mathbb{T}_k)$ — Relational Anti-Unification. Given two or more concrete domains speaking incompatible surface signatures—such as matrix columns over a field and spanning forests in a network—computes their *tightest shared structural spine* while preserving $\kappa_{\text{ess}} \gt 1$, refusing to collapse into unstructured set-theoretic mush. (Whitney’s 91 BM birth of matroids; Langlands’s 59 BM unfolding of $\mathrm{GL}_n$ into $G \neq {}^L G$.)
 
 $\mathsf{Blend}_{3/2}(\mathbb{T}_1 \leftarrow \mathbb{T}_0 \rightarrow \mathbb{T}_2)$ — Gated Pushout ("Three-Halves Amalgamation"). Welds two theories $\mathbb{T}_1$ and $\mathbb{T}_2$ across a shared ground-floor core $\mathbb{T}_0$ (say, merging a metric Banach space and a commutative ring over a shared vector space—two halves plus one bridge law, hence "three-halves"), subject to a compatibility axiom ($\Vert x y \Vert \le \Vert x \Vert \Vert y \Vert$) and a non-collapse check ($\mathcal{M}_+ \neq \emptyset$) certifying that the combined rules do not force $0 = 1$. (Gelfand’s 85 BM commutative Banach algebras; ordered topological groups.)
 
@@ -83,11 +83,11 @@ Now turn our map ninety degrees to read the *horizontal 1-morphisms* ($\mathbb{T
 
 $\mathsf{View} : \mathbb{T}_1 \to \mathbb{T}_2$ is a direct axiom-preserving interpretation (such as certifying in *Mathlib* that every commutative ring is an additive abelian group, shipping all of $\Gamma_2(\text{AbGrp})$ across the border for free).
 
-$\mathsf{Dualize} : \mathbb{T}_1 \simeq \mathbb{T}_2^{\mathrm{op}}$ is an arrow-reversing equivalence—either an *internal mirror* ($\mathbb{T}_1 = \mathbb{T}_2$, like matroid duality $M \leftrightarrow M^*$) or an *external mirror* (Stone, Pontryagin, and Gelfand dualities, or S. A. Joni and Rota’s 47 BM dualization of incidence convolution into coalgebraic comultiplication $\Delta[x,y] = \sum_{x \le z \le y} [x,z] \otimes [z,y]$, which twenty years later unexpectedly organized Feynman-diagram renormalization in quantum field theory).
+$\mathsf{Dualize} : \mathbb{T}_1 \simeq \mathbb{T}_2^{\mathrm{op}}$ is an arrow-reversing equivalence—either an *internal mirror* ($\mathbb{T}_1 = \mathbb{T}_2$, like matroid duality $M \leftrightarrow M^*$) or an *external mirror* (Stone, Pontryagin, and Gelfand–Naimark’s 83 BM / 1943 duality for unital commutative $C^*$-algebras, or S. A. Joni and Rota’s 47 BM dualization of incidence convolution into coalgebraic comultiplication $\Delta[x,y] = \sum_{x \le z \le y} [x,z] \otimes [z,y]$, which two decades later inspired Alain Connes and Dirk Kreimer’s 1998–1999 rooted-tree Hopf algebra organizing Feynman-diagram renormalization in quantum field theory).
 
 $\mathsf{BimoduleSpan} : \mathbb{T}_1 \leftarrow \mathcal{B} \rightarrow \mathbb{T}_2$ is a correspondence customs house linking two structurally incommensurable continents across a shared middle object $\mathcal{B}$—the exact formal shape of Langlands’s correspondence coupling automorphic waves on $G$ with Galois representations into ${}^L G$ across $L$-functions and geometric Hecke eigensheaves.
 
-$\Delta_{\mathcal{L} \to \mathcal{L}'}$ is a *base-change of logical landlord* along the fibration $\pi : \mathbf{TB} \twoheadrightarrow \mathsf{Doc}$—such as Dubuc’s 47 BM embedding shipping classical manifolds from $\mathcal{L}_{\text{ZFC}}$ into a smooth intuitionistic topos $\mathcal{L}_{\text{IHOL}}$. Attached to every doctrine shift is an explicit *border transfer tax functional* $\mathcal{C}_{\text{transfer}}(\varphi) \ge 0$ measuring the logical complexity required to descend a proved formula $\varphi$ back across the border: $\mathcal{C}_{\text{transfer}}(\varphi) = 0$ for coherent equational identities like Cartan’s exterior differential formulas, rising sharply when $\varphi$ invokes classical Excluded Middle case-splits or non-constructive Choice.
+$\Delta_{\mathcal{L} \to \mathcal{L}'}$ is a *base-change of logical landlord* along the fibration $\pi : \mathbf{TB} \twoheadrightarrow \mathsf{Doc}$—such as Dubuc’s 47 BM embedding shipping classical manifolds from $\mathcal{L}_{\text{ZFC}}$ into a smooth intuitionistic topos $\mathcal{L}_{\text{IHOL}}$. Attached to every doctrine shift is an explicit *border transfer tax functional* $\mathcal{C}_{\text{transfer}}(\varphi) \ge 0$ measuring the logical complexity required to descend a proved formula $\varphi$ back across the border: $\mathcal{C}_{\text{transfer}}(\varphi) = 0$ globally for universal equational and Horn identities like Cartan’s exterior differential formulas (with existential and disjunctive coherent geometric formulas exporting locally on open covers), rising sharply when $\varphi$ invokes classical Excluded Middle case-splits or non-constructive Choice.
 
 Look too at how Lakatos’s drama from Chapter 4 and Joyal’s drama from Chapter 5 snap into focus as exact *2-cell diagrams* inside $\mathbf{TB}$:
 
@@ -97,20 +97,31 @@ The degenerate arrow $\mathsf{MonsterBar}$ tacks $\neg\psi_{M_{\text{bad}}}$ str
 
 The generative composite $\mathsf{LemmaIncorp} = \mathsf{Reify} \circ \mathsf{Prune}$ audits the broken sub-lemma inside $\pi$ and reifies the missing uniformity norm or boundary cycle ($\ker\partial / \operatorname{im}\partial$) into a higher-vault hub.
 
-And why did Bender and Goldman’s 56 BM Prefabs stall for eleven years before Joyal’s 45 BM Species? Because inside $\mathbf{TB}$, applying decategorification ($\pi_0$, taking isomorphism quotients via $\mathsf{Construct}$) *before* monoidal assembly ($\cdot$) versus *after* $\mathsf{Categorify}$ bounds a *non-invertible commutator 2-cell* $\Theta$:
+And why did Bender and Goldman’s 55 BM (1971) Prefabs stall for a decade before Joyal’s 45 BM (1981) Species? Because inside $\mathbf{TB}$, applying decategorification ($\pi_0$, taking isomorphism quotients via $\mathsf{Construct}$) *before* partitional substitution ($\circ$) versus *after* $\mathsf{Categorify}$ bounds a *non-invertible commutator 2-cell* $\Theta$:
 
-$$\Theta : \pi_0(F \cdot G) \;\Longrightarrow\; \pi_0(F) \cdot_{\text{quot}} \pi_0(G), \qquad \operatorname{Obstruction}(\Theta) \propto \bigl\{\lvert\operatorname{Aut}(x)\rvert\bigr\}$$
+$$\Theta : \pi_0(F \circ G) \;\Longrightarrow\; \pi_0(F) \circ_{\text{quot}} \pi_0(G), \qquad \operatorname{Obstruction}(\Theta) \propto \bigl\{\lvert\operatorname{Aut}(x)\rvert\bigr\}$$
 
 Whenever objects carry nontrivial internal symmetry groups ($\lvert\operatorname{Aut}(\triangle)\rvert = 6 \neq 2 = \lvert\operatorname{Aut}(\text{path})\rvert$), the 2-cell $\Theta$ fails to be an isomorphism.
 
-Watch how cleanly an entire two-century intellectual history compiles onto a seven-line formal derivation in $\mathbf{TB}$. Take *Anchor 1 (Incidence Algebras & Species)* from Möbius in 194 BM to Adiprasito–Huh–Katz in 11 BM:
+Watch how cleanly an entire two-century intellectual history compiles onto a compact formal derivation in $\mathbf{TB}$. Take *Anchor 1 (Incidence Algebras & Species)* from Möbius in 194 BM to Adiprasito–Huh–Katz in 11 BM—following Ward and Rota’s incidence-algebra spine into Joni–Rota’s bialgebra dualization (and Connes–Kreimer’s renormalization Hopf algebra), Joyal’s parallel $\mathsf{Categorify}$ lift from prefab enumeration to species, and Adiprasito, Huh, and Katz’s $\mathsf{Blend}_{3/2}$ combining matroid geometric lattices ($\mathbb{T}_{\text{Matroid}}$, carrying $\mathbb{T}_{\text{IncAlg}}$’s Möbius invariants) with projective Hodge theory ($\mathbb{T}_{\text{ProjHodge}}$):
 
-$$\begin{aligned}
-\mathbb{T}_{\text{Div}} &\;\xrightarrow{\mathsf{AntiUnify}_{\text{spec}} \text{ (Ward, 87 BM)}}\; \mathbb{T}_{\text{Lattice}} \\
-&\;\xrightarrow{\mathsf{Reify}(\zeta, \mu) \;\circ\; \mathsf{Construct}_{|[x,y]|<\infty} \;\circ\; \mathsf{Prune}(\text{meets/joins}) \text{ (Rota, 62 BM)}}\; \mathbb{T}_{\text{IncAlg}} \\
-&\;\xrightarrow[\mathsf{Dualize}\text{ (Joni–Rota, 47 BM)}]{\mathsf{Categorify}(\mathbb{B} \to \mathsf{FinSet})\text{ resolving }\Theta\text{ (Joyal, 45 BM)}}\; \mathbb{T}_{\text{Species}} \;\oplus\; \mathbb{T}_{\text{Bialg}} \\
-&\;\xrightarrow{\mathsf{BimoduleSpan}(\text{Synthetic Chow Ring, Adiprasito–Huh–Katz, 11 BM)}}\; \text{Log-Concavity} \in \Gamma_2
-\end{aligned}$$
+$$\begin{gathered}
+\mathbb{T}_{\text{Div}}
+  \xrightarrow{\;\mathsf{AntiUnify}_{\text{spec}}\text{ (Ward, 87 BM)}\;}
+  \mathbb{T}_{\text{Lattice}} \\
+\mathbb{T}_{\text{Lattice}}
+  \xrightarrow{\;\substack{\mathsf{Reify}(\zeta, \mu) \circ \mathsf{Construct}_{|[x,y]|\lt\infty} \circ \mathsf{Prune} \\ \text{(Rota, 62 BM)}}\;}
+  \mathbb{T}_{\text{IncAlg}} \\
+\mathbb{T}_{\text{IncAlg}}
+  \xrightarrow{\;\mathsf{Dualize}\text{ (Joni–Rota, 47 BM)}\;}
+  \mathbb{T}_{\text{Bialg}} \\
+\mathbb{T}_{\text{Prefabs}}
+  \xrightarrow{\;\substack{\mathsf{Categorify}(\mathbb{B} \to \mathsf{FinSet})\text{ resolving }\Theta \\ \text{(Joyal, 45 BM)}}\;}
+  \mathbb{T}_{\text{Species}} \\
+\mathsf{Blend}_{3/2}(\mathbb{T}_{\text{Matroid}}, \mathbb{T}_{\text{ProjHodge}})
+  \xrightarrow[\text{11 BM, via }\mathbb{T}_{\text{IncAlg}}]{\text{Adiprasito–Huh–Katz}}
+  \text{Log-Concavity} \in \Gamma_2
+\end{gathered}$$
 
 Every single historical turning point across 183 years is a typed vertical arrow, horizontal bridge, or 2-cell repair in $\mathbf{TB}$.
 
@@ -118,17 +129,17 @@ Every single historical turning point across 183 years is a typed vertical arrow
 
 Even with the nine operators and four horizontal bridges written down, one colossal empirical mystery from the Prologue still demands a quantitative answer.
 
-Remember Terence Tao’s 1 BM Equational Theories census: out of $1,415$ logically distinct single-equation magma theories, human mathematicians across two centuries inhabited *fewer than two percent* ($< 24$ theories). Remember *Mathlib*’s 0 AM linter crisis: stripping unused hypotheses blindly off individual lemmas spawned hundreds of unreadable centipede typeclasses. If any computer can apply $\mathsf{Prune}$, $\mathsf{Construct}$, or $\mathsf{Blend}_{3/2}$ a million times before breakfast, what law selects the rare two-percent oases of genuine mathematical sight out of the ninety-eight-percent desert of consistent syntactic junk?
+Remember Terence Tao’s 1 BM Equational Theories census: out of $1,415$ logically distinct single-equation magma theories, human mathematicians across two centuries inhabited *fewer than two percent* ($\lt 24$ theories). Remember *Mathlib*’s 0 AM linter crisis: stripping unused hypotheses blindly off individual lemmas spawned hundreds of unreadable centipede typeclasses. If any computer can apply $\mathsf{Prune}$, $\mathsf{Construct}$, or $\mathsf{Blend}_{3/2}$ a million times before breakfast, what law selects the rare two-percent oases of genuine mathematical sight out of the ninety-eight-percent desert of consistent syntactic junk?
 
 Look back at the five anatomical traits we isolated in Chapter 2, and assemble them into a single *variational objective functional* $\mathcal{J}_{\text{TB}}(\mathbb{T})$—the net structural action of a theory $\mathbb{T}$:
 
 $$\mathcal{J}_{\text{TB}}(\mathbb{T}) \;=\; \alpha \cdot \operatorname{Comp}(\Gamma_2 \mid \Gamma_1) \;+\; \beta \cdot \log \kappa_{\text{ess}}(\mathbb{T}) \;+\; \gamma \cdot \operatorname{Sharp}(\mathcal{M}_+, \mathcal{M}_-) \;-\; \lambda \cdot \operatorname{Cost}(\Sigma, \Gamma_1, \mathcal{G}_{\text{gate}}) \;-\; \mu \cdot \mathcal{C}_{\text{transfer}}(\mathcal{L})$$
 
-Inspect each of the five terms on that balance sheet—three structural revenues minus two architectural taxes (with positive domain weights $\alpha, \beta, \gamma, \lambda, \mu > 0$):
+Inspect each of the five terms on that balance sheet—three structural revenues minus two architectural taxes (with positive domain weights $\alpha, \beta, \gamma, \lambda, \mu \gt 0$):
 
 **Deductive Compression Revenue $\operatorname{Comp}(\Gamma_2 \mid \Gamma_1)$:** Measures how drastically proofs of target theorems in $\Gamma_2$ shrink inside $\mathbb{T}$ compared to expanding them down into primitive foundational syntax (for instance, compressing $17,000,000$ raw lines down to $76,000$ lines, or Wiener’s multi-page Fourier estimates down to Gelfand’s five-line character check).
 
-**Cryptomorphic Hub Revenue $\log \kappa_{\text{ess}}(\mathbb{T})$:** Rewards multiple essentially distinct entrances ($\kappa_{\text{ess}} \ge 12$ for matroids, $\log 12 > 0$; $\kappa_{\text{ess}} = 1$ for a random magma law or centipede fragment, $\log 1 = 0$). Every genuine new entrance multiplies cross-disciplinary trade routes.
+**Cryptomorphic Hub Revenue $\log \kappa_{\text{ess}}(\mathbb{T})$:** Rewards multiple essentially distinct entrances ($\kappa_{\text{ess}} \ge 12$ for matroids, $\log 12 \gt 0$; $\kappa_{\text{ess}} = 1$ for a random magma law or centipede fragment, $\log 1 = 0$). Every genuine new entrance multiplies cross-disciplinary trade routes.
 
 **Boundary Sharpness Revenue $\operatorname{Sharp}(\mathcal{M}_+, \mathcal{M}_-)$:** Rewards theories that simultaneously house rich, non-isomorphic anchor worlds ($\mathcal{M}_+$) *and* possess tight Dalmatian boundary countermodels ($\mathcal{M}_-$) certifying every axiom in $\Gamma_1$ is pulling weight—dropping immediately to $-\infty$ if an unguarded swindle collapses $\mathcal{M}_+$ to trivial one-point models.
 
@@ -138,13 +149,13 @@ Inspect each of the five terms on that balance sheet—three structural revenues
 
 Test $\mathcal{J}_{\text{TB}}$ on every architectural judgment we made by hand across this book, and watch the sign of $\Delta \mathcal{J}_{\text{TB}}$ call every single case correctly:
 
-Why was Rota’s 62 BM pruning of Ward’s lattices a triumph ($\Delta \mathcal{J}_{\text{TB}} > 0$)? Deleting unused meets and joins *lowered* the charter tax $\operatorname{Cost}(\Sigma, \Gamma_1)$ and *expanded* anchor models $\mathcal{M}_+$ (welcoming non-lattice posets), while keeping $\operatorname{Comp}(\Gamma_2 \mid \Gamma_1)$ for Möbius inversion 100 percent unchanged.
+Why was Rota’s 62 BM pruning of Ward’s lattices a triumph ($\Delta \mathcal{J}_{\text{TB}} \gt 0$)? Deleting unused meets and joins *lowered* the charter tax $\operatorname{Cost}(\Sigma, \Gamma_1)$ and *expanded* anchor models $\mathcal{M}_+$ (welcoming non-lattice posets), while keeping $\operatorname{Comp}(\Gamma_2 \mid \Gamma_1)$ for Möbius inversion 100 percent unchanged.
 
-Why is centipede mathematics a catastrophe ($\Delta \mathcal{J}_{\text{TB}} \ll 0$)? Sawing the basis-exchange axiom off a matroid saves one tiny sentence of charter tax ($\lambda \operatorname{Cost}(\Gamma_1)$ drops by a sliver, yielding only a negligible saving $-\lambda \Delta\operatorname{Cost} > 0$)—and in exchange annihilates $\log \kappa_{\text{ess}}$ from $\log 12$ down to $\log 1 = 0$ while wiping out $\Gamma_2$ greedy and submodular compression.
+Why is centipede mathematics a catastrophe ($\Delta \mathcal{J}_{\text{TB}} \ll 0$)? Sawing the basis-exchange axiom off a matroid saves one tiny sentence of charter tax ($\lambda \operatorname{Cost}(\Gamma_1)$ drops by a sliver, yielding only a negligible saving $-\lambda \Delta\operatorname{Cost} \gt 0$)—and in exchange annihilates $\log \kappa_{\text{ess}}$ from $\log 12$ down to $\log 1 = 0$ while wiping out $\Gamma_2$ greedy and submodular compression.
 
 Why is monster-barring inferior to lemma-incorporation? $\mathsf{MonsterBar}$ raises charter bloat $\operatorname{Cost}(\Gamma_1)$ and shrinks $\mathcal{M}_+$ while adding zero to $\kappa_{\text{ess}}$; $\mathsf{LemmaIncorp}$ mints homology or uniform norms, opening brand-new entrances and upper-vault compression.
 
-Why did Gelfand *add* points in 85 BM while Johnstone *evicted* points in 45 BM? Because $\mathcal{J}_{\text{TB}}$ depends on the ambient landlord $\mathcal{L}$. Over classical $\mathcal{L}_{\text{ZFC}}$ with $\mathbb{C}$-valued norms, Gelfand’s points pay zero transfer tax ($\mathcal{C}_{\text{transfer}} = 0$) and slash Wiener’s proof length; inside constructive or sheaf toposes $\mathcal{L}_{\text{IHOL}}$ where Choice fails, forcing Tychonoff compactness through points incurs an infinite Choice tariff, flipping $\Delta \mathcal{J}_{\text{TB}} > 0$ decisively in favor of point-free locales.
+Why did Gelfand *add* points in 85 BM while Johnstone *evicted* points in 45 BM? Because $\mathcal{J}_{\text{TB}}$ depends on the ambient landlord $\mathcal{L}$. Over classical $\mathcal{L}_{\text{ZFC}}$ with $\mathbb{C}$-valued norms, Gelfand’s points pay zero transfer tax ($\mathcal{C}_{\text{transfer}} = 0$) and slash Wiener’s proof length; inside constructive or sheaf toposes $\mathcal{L}_{\text{IHOL}}$ where Choice fails, forcing Tychonoff compactness through points incurs an infinite Choice tariff, flipping $\Delta \mathcal{J}_{\text{TB}} \gt 0$ decisively in favor of point-free locales.
 
 Saunders Mac Lane’s "right generality" is no longer just a wise proverb for graduate students to nod at. Fertile mathematical theories are the strict local maxima—the narrow mountain ridges—of the variational functional $\mathcal{J}_{\text{TB}}$ inside the double category $\mathbf{TB}$. Ninety-eight percent of consistent axiom space sits uninhabited because step one inch off a ridge in one direction and dead hypotheses bloat $\operatorname{Cost}(\Gamma_1)$; step one inch off in the other direction and load-bearing beams snap, crashing $\kappa_{\text{ess}}$ and $\Gamma_2$ into centipede rubble.
 
@@ -164,7 +175,7 @@ Take that stubborn $300,000$-line machine proof from Chapter 8 that refused synt
 
 When $4,000$ sub-lemmas pass through structurally isomorphic multi-parameter patterns, the engine proposes a candidate $\mathsf{Reify}$ object (just as $\mathrm{op}_{749}$ was recognized as convex hull, or $\sum_{x\le z\le y}$ as $\zeta$), automatically checks its $\mathcal{G}_{\text{gate}}$ obligations in Lean, and measures whether factoring those $4,000$ lemmas through the new citizen collapses $300,000$ lines down to $1,500$ lines.
 
-Simultaneously, to prevent centipede typeclass pollution in *Mathlib*, candidate $\mathsf{Prune}$ generalizations are *rejected* unless they either land on an existing hub in $\mathcal{K}_{\text{atlas}}$, exhibit at least one independent second entrance ($\kappa_{\text{ess}} \ge 2$—say, matching both an algebraic law and a greedy/algorithmic $\mathsf{Reduce}$ characterization), and come accompanied by automatically synthesized finite Dalmatian countermodels ($\mathcal{M}_-$) certifying every remaining axiom.
+Simultaneously, to prevent centipede typeclass pollution in *Mathlib*, candidate $\mathsf{Prune}$ generalizations are *rejected* unless they either land on an existing hub in $\mathcal{K}_{\text{atlas}}$ or exhibit at least one independent second entrance ($\kappa_{\text{ess}} \ge 2$—say, matching both an algebraic law and a greedy/algorithmic $\mathsf{Reduce}$ characterization), and come accompanied by automatically synthesized minimal (finite or countable-witness) Dalmatian countermodels ($\mathcal{M}_-$) certifying every remaining axiom—including infinitary gates such as poset local finiteness ($\mathbb{Q} \cap [0, 1]$) and norm completeness ($C_{\text{poly}}([0, 1])$).
 
 ### 2. Prospecting Uncharted Blends ($\mathsf{Blend}_{3/2}$ Across Distant Continents)
 

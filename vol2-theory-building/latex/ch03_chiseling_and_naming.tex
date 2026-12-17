@@ -7,7 +7,7 @@
 \chaptermark{Chiseling and Naming}
 \label{ch:chiseling-and-naming}
 
-\epigraph{\itshape ``Mathematics is the art of giving the same name to different things.''}{---Henri Poincar\'e, \emph{Science and Method} (1908)}
+\epigraph{\itshape ``Mathematics is the art of giving the same name to different things.''}{---Henri Poincar\'e, \emph{Science and Method} (1908)~\cite{Poincare1908}}
 \authorialepigram{Abstraction strips away every premise a proof never touched; reification grants legal personhood to the labor that remains.}
 
 Walking through Hassler Whitney's finished matroid hall in Chapter 2 felt like touring a Palladian villa after the masons have packed up their tools and swept the marble clean. Every door lines up; every wall bears weight; not a splinter of scaffolding remains in sight.
@@ -24,16 +24,16 @@ Marrying two jurisdictions (\term{blending}): welding an algebraic charter to an
 
 Minting ideal points (\emph{construction}): building new geometric spaces out of algebraic collections\emdash{}such as maximal ideals\emdash{}once a subtle non-collapse gate is cleared.
 
-To watch all four moves execute at full precision, we only need to visit two historical workshops separated by twenty-three years: Gian-Carlo Rota's discrete counting house in 1964 (62 BM), and Israel Gelfand's wartime Moscow seminar on normed algebras in 1941 (85 BM).
+To watch all four moves execute at full precision, we only need to visit two historical workshops separated by twenty-three years: Gian-Carlo Rota's discrete counting house in 1964 (62 BM), and Israel Gelfand's 1941 (85 BM) breakthrough on normed rings\emdash{}submitted in June 1940\emdash{}which soon anchored the famous weekly Moscow State University seminar he launched in 1943 (83 BM).
 
 \secwithmark{Three Rhyming Tricks}{Three Rhyming Tricks in Search of a Room}
 
 For more than a century before Rota arrived on the scene, discrete mathematics carried around three classic inversion formulas in three separate pockets.
 
-In Pocket 1 sat the \term{calculus of finite differences}, going back to Brook Taylor and Isaac Newton. Given a sequence of numbers $f(0), f(1), f(2), \dots$, suppose you only know its cumulative binomial sums $g(n) = \sum_{k=0}^{n} \binom{n}{k} f(k)$, where $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ counts the ways to choose $k$ items out of $n$. Remarkably, you can recover the original sequence $f(n)$ cleanly by inserting alternating signs $(-1)^{n-k}$:
+In Pocket 1 sat the \term{calculus of finite differences}, going back to Brook Taylor and Isaac Newton. Given a sequence of numbers $f(0), f(1), f(2), \dots$, suppose you only know its unweighted cumulative partial sums $g(n) = \sum_{k=0}^{n} f(k)$ along the linear chain $0 \le k \le n$. You recover the original sequence $f(n)$ cleanly by taking successive backward differences (with $g(-1) = 0$):
 
 \[
-f(n) = \sum_{k=0}^{n} (-1)^{n-k} \binom{n}{k} g(k)
+f(n) = g(n) - g(n - 1)
 \]
 
 In Pocket 2 sat the \term{Principle of Inclusion-Exclusion}, codified by Abraham de Moivre and James Joseph Sylvester. Suppose you have a finite set $S$ of properties, and for every subset $A \subseteq S$, $f(A)$ counts the objects possessing \emph{at least} (or in dual form, \emph{at most}\emdash{}say, seated inside $A$) the traits in $A$. Stated upward along subsets: if $g(B) = \sum_{A \subseteq B} f(A)$ sums an unknown quantity $f(A)$ over all subsets $A$ contained in $B$, then $f(B)$ is recovered by weighting each subset $A \subseteq B$ by $(-1)^{\lvert B \setminus A \rvert}$:
@@ -42,9 +42,9 @@ In Pocket 2 sat the \term{Principle of Inclusion-Exclusion}, codified by Abraham
 f(B) = \sum_{A \subseteq B} (-1)^{\lvert B \setminus A \rvert} g(A)
 \]
 
-Notice that if $B$ has $n$ elements and $f(A)$ depends only on the size $k = \lvert A \rvert$, there are $\binom{n}{k}$ subsets of size $k$, so Pocket 2's formula reduces word for word to Pocket 1's binomial inversion.
+Notice that if $B$ has $n$ elements and $f(A)$ depends only on the subset size $k = \lvert A \rvert$, there are $\binom{n}{k} = \frac{n!}{k!(n-k)!}$ subsets of size $k$; symmetry-reducing the Boolean subset cube $2^n$ onto subset sizes yields classical alternating binomial inversion, $g(n) = \sum_{k=0}^{n} \binom{n}{k} f(k) \iff f(n) = \sum_{k=0}^{n} (-1)^{n-k} \binom{n}{k} g(k)$, directly out of Pocket 2.
 
-In Pocket 3 sat \term{classical M\"obius inversion} in elementary number theory, published by August Ferdinand M\"obius in 1832 (194 BM). Here there are no subsets or binomial coefficients at all. Instead, for any positive integer $n$, suppose $g(n) = \sum_{d \mid n} f(d)$ sums an arithmetic function $f(d)$ over every positive integer $d$ that divides evenly into $n$ (for instance, for $n = 12$, summing over $d \in \{1, 2, 3, 4, 6, 12\}$). M\"obius showed that $f(n)$ can be recovered from $g$ via a curious three-valued weight $\mu_{\text{arith}}(m)$:
+In Pocket 3 sat \term{classical M\"obius inversion} in elementary number theory, published by August Ferdinand M\"obius in 1832 (194 BM)~\cite{Mobius1832}. Here there are no subsets or binomial coefficients at all. Instead, for any positive integer $n$, suppose $g(n) = \sum_{d \mid n} f(d)$ sums an arithmetic function $f(d)$ over every positive integer $d$ that divides evenly into $n$ (for instance, for $n = 12$, summing over $d \in \{1, 2, 3, 4, 6, 12\}$). M\"obius showed that $f(n)$ can be recovered from $g$ via a curious three-valued weight $\mu_{\text{arith}}(m)$:
 
 \[
 f(n) = \sum_{d \mid n} g(d)\, \mu_{\text{arith}}\!\left(\frac{n}{d}\right)
@@ -54,15 +54,15 @@ where $\mu_{\text{arith}}(m)$ equals $1$ if $m = 1$; equals $(-1)^r$ if $m$ is a
 
 Why on earth should squared prime factors vanish in number theory while powers of $-1$ march uninterrupted in subset counting?
 
-In the 1930s\emdash{}specifically across independent papers by Louis Weisner in 1935 (91 BM), Philip Hall in 1936 (90 BM), and most systematically Morgan Ward in 1939 (87 BM)\emdash{}algebraists spotted the hidden common denominator. All three pockets were summing functions along hierarchies. Subsets ordered by containment ($A \subseteq B$), whole numbers ordered by size ($0 \le k \le n$), and positive integers ordered by divisibility ($d \mid n$) were all examples of a single fashionable structure championed in the 1930s by Garrett Birkhoff and Oystein Ore: a \term{lattice}.
+In the 1930s\emdash{}specifically across independent papers by Louis Weisner in 1935 (91 BM)~\cite{Weisner1935}, Philip Hall in 1936 (90 BM)~\cite{Hall1936}, and Morgan Ward in 1939 (87 BM)~\cite{Ward1939}\emdash{}algebraists spotted the hidden common denominator. All three pockets were summing functions along hierarchies. Hall had already formulated M\"obius inversion combinatorially on arbitrary finite partially ordered sets (counting generating tuples inside finite groups), whereas Weisner and Ward worked inside a single fashionable algebraic structure championed in the 1930s by Garrett Birkhoff and Oystein Ore: a \term{lattice}\emdash{}exemplified by subsets ordered by containment ($A \subseteq B$), whole numbers ordered by size ($0 \le k \le n$), and positive integers ordered by divisibility ($d \mid n$).
 
 A \emph{lattice} is a partially ordered set $L$ obeying a strong global pairing law: \emph{every} pair of elements $x, y \in L$ must possess both a unique smallest common upper bound inside $L$, called their \term{join} $x \vee y$, and a unique greatest common lower bound inside $L$, called their \term{meet} $x \wedge y$. In subsets, join is union $A \cup B$ and meet is intersection $A \cap B$. In positive integers under divisibility, join is the least common multiple $\operatorname{lcm}(a, b)$ and meet is the greatest common divisor $\gcd(a, b)$. In whole numbers under size, join is $\max(a, b)$ and meet is $\min(a, b)$.
 
-Ward wrote down a general convolution ring and M\"obius inversion theorem for lattices, assuming throughout his charter that global meets $x \wedge y$ and global joins $x \vee y$ existed everywhere in the background. Strictly speaking, Ward's theorem succeeded: all three classical formulas sat inside it. Yet for twenty-five years after 1939, Ward's lattice inversion remained a niche algebraic curiosity rather than the central engine of combinatorics. Many of the natural hierarchies combinatorialists wanted to study\emdash{}posets of incomplete configurations, causal networks without a single top element, collections of non-crossing partitions under restricted moves, or posets truncated above a cutoff\emdash{}failed to possess global joins or meets. Whenever two elements lacked a unique least upper bound, Ward's charter slammed the door in their face.
+Ward wrote down a general convolution ring and M\"obius inversion theorem for lattices, assuming throughout his algebraic charter that global meets $x \wedge y$ and global joins $x \vee y$ existed everywhere in the background. Strictly speaking, Ward's theorem succeeded: all three classical formulas sat inside it. Yet for twenty-five years after 1939, Ward's lattice inversion remained a niche algebraic curiosity rather than the central engine of combinatorics. Many of the natural hierarchies combinatorialists wanted to study\emdash{}posets of incomplete configurations, causal networks without a single top element, collections of non-crossing partitions under restricted moves, or posets truncated above a cutoff\emdash{}failed to possess global joins or meets. Whenever two elements lacked a unique least upper bound, Ward's charter slammed the door in their face.
 
 \secwithmark{Rota's Chisel}{Rota's Chisel: Auditing What the Proof Actually Touched}
 
-In 1964 (62 BM), a thirty-two-year-old mathematician at MIT named Gian-Carlo Rota published ``On the Foundations of Combinatorial Theory I: Theory of M\"obius Functions,'' the paper that transformed modern enumerative combinatorics from a bag of clever puzzles into an architectural discipline.
+In 1964 (62 BM), a thirty-two-year-old mathematician at MIT named Gian-Carlo Rota~\cite{Rota1964} published ``On the Foundations of Combinatorial Theory I: Theory of M\"obius Functions,'' the paper that transformed modern enumerative combinatorics from a bag of clever puzzles into an architectural discipline.
 
 Rota's decisive first move was not to add an axiom, invent a deeper calculation, or generalize toward centipede mush. He took Ward's 1939 proof of M\"obius inversion, laid it flat on the workbench, and ran a forensic dependency audit\emdash{}asking of every single line: where did this proof actually use the meet $x \wedge y$ or the join $x \vee y$?
 
@@ -88,7 +88,7 @@ Where in Step 1, Step 2, or associativity did we ever take the meet $x \wedge y$
 
 Global lattice meets and joins were \emph{ornamental moldings} inherited by historical accident because the first three examples humans noticed\emdash{}subsets, integers under size, and integers under divisibility\emdash{}all happened to be lattices. Ward's charter was carrying heavy global roof trusses that the inversion proof never touched.
 
-With a single stroke of the chisel, Rota pruned away global meets and joins, dropping the ambient requirement from a \emph{lattice} down to any \emph{locally finite partially ordered set}. Notice why this pruning is the exact opposite of Chapter 2's centipede surgery:
+With a single stroke of the chisel, Rota pruned away global meets and joins\emdash{}uniting Ward's algebraic convolution ring with Hall's poset generality across all \emph{locally finite partially ordered sets}. Notice why this pruning is the exact opposite of Chapter 2's centipede surgery:
 
 In centipede surgery, deleting matroid exchange destroyed eleven entrances and broke the core theorems.
 
@@ -108,11 +108,11 @@ Number theory's mysterious vanishing on squares and combinatorics' alternating p
 
 Pruning away dead hypotheses only accounts for half of Rota's craft. Equally revealing is his second signature move: \emph{reification}\emdash{}taking a shady, unrigorous procedural trick that mathematicians use behind closed doors and promoting it into a respectable mathematical citizen.
 
-For more than a century after John Blissard introduced it in 1861 (165 BM), combinatorialists and analysts practiced a notoriously effective dark art known as the \term{umbral calculus} (from the Latin \emph{umbra}, meaning ``shadow''). Suppose you are working with an intricate sequence of numbers $B_0, B_1, B_2, \dots$\emdash{}such as Jakob Bernoulli's numbers, which govern sums of powers $1^k + 2^k + \dots + n^k$ and the Taylor series of trigonometry. Memorizing the recursive identity defining Bernoulli numbers is a chore. Yet Blissard noticed that if you pretend the subscript $n$ on $B_n$ is actually an ordinary \emph{exponent} $B^n$, expand the elementary binomial power $(B + 1)^m - B^m = 0$ (for $m \ge 2$, anchored by $B_0 = 1$) using high-school algebra, and then at the very end secretly lower every exponent $B^k$ back down into a subscript $B_k$, out pops the exact true recursion for Bernoulli numbers. Even better, define the Bernoulli polynomials $B_n(x)$ by expanding $(B + x)^n$ and lowering powers of $B$ into subscripts at the last second, and differentiating with respect to $x$ satisfies $B_n'(x) = n B_{n-1}(x)$ in half a line.
+For more than a century after John Blissard~\cite{Blissard1861} introduced it in 1861 (165 BM), combinatorialists and analysts practiced a notoriously effective dark art known as the \term{umbral calculus} (from the Latin \emph{umbra}, meaning ``shadow''). Suppose you are working with an intricate sequence of numbers $B_0, B_1, B_2, \dots$\emdash{}such as Jakob Bernoulli's numbers, which govern sums of powers $1^k + 2^k + \dots + n^k$ and the Taylor series of trigonometry. Memorizing the recursive identity defining Bernoulli numbers is a chore. Yet Blissard noticed that if you pretend the subscript $n$ on $B_n$ is actually an ordinary \emph{exponent} $B^n$, expand the elementary binomial power $(B + 1)^m - B^m = 0$ (for $m \ge 2$, anchored by $B_0 = 1$) using high-school algebra, and then at the very end secretly lower every exponent $B^k$ back down into a subscript $B_k$, out pops the exact true recursion for Bernoulli numbers. Even better, define the Bernoulli polynomials $B_n(x)$ by expanding $(B + x)^n$ and lowering powers of $B$ into subscripts at the last second, and differentiating with respect to $x$ satisfies $B_n'(x) = n B_{n-1}(x)$ in half a line.
 
 Generations of rigorous mathematicians recoiled from umbral manipulation in horror. How can an integer $B_k$ simultaneously be the $k$-th power of a single phantom number $B$ when $B_1 = -1/2$, $B_2 = 1/6$, and $B_3 = 0$\emdash{}even though $(-1/2)^2 = 1/4 \neq 1/6$ and $(-1/2)^3 = -1/8 \neq 0$? Treating subscripts as exponents violated the most basic substitution gates of algebra. Textbooks dutifully banished umbral proofs in favor of tedious generating-function manipulations, even while researchers kept using the shadow trick on scratch paper when nobody was looking.
 
-Between 1970 and 1978 (56 BM to 48 BM), working with Ronald Mullin, Andrew Odlyzko, and Steven Roman, Rota asked a simple architectural question: instead of scolding combinatorialists for lowering exponents into subscripts, what legal object is that index-lowering procedure secretly describing?
+Between 1970 and 1978 (56 BM to 48 BM), working with Ronald Mullin, Andrew Odlyzko, and Steven Roman, Rota~\cite{RomanRota1978} asked a simple architectural question: instead of scolding combinatorialists for lowering exponents into subscripts, what legal object is that index-lowering procedure secretly describing?
 
 Look at the space $k[z]$ of ordinary polynomials $p(z) = c_0 + c_1 z + c_2 z^2 + \dots + c_n z^n$ in a genuine indeterminate variable $z$. What is a rule that eats any polynomial $p(z)$, replaces $1$ with $B_0$, replaces $z$ with $B_1$, replaces $z^2$ with $B_2$, and extends linearly across sums? In elementary linear algebra, such a rule has a completely unimpeachable name: it is a \term{linear functional} $L : k[z] \to k$ living in the dual vector space $k[z]^*$. Specify $L$ uniquely on the basis of powers by declaring:
 
@@ -135,7 +135,7 @@ Look side by side at $\zeta$ in incidence algebras and $L$ in umbral calculus. I
 
 Lest pruning and reification look like purely discrete, finite-dimensional maneuvers, travel back twenty-three years earlier to functional analysis\emdash{}where infinite-dimensional calculus collided with commutative ring theory to forge our third anchor architecture.
 
-In 1932 (94 BM), Norbert Wiener proved a famous result in harmonic analysis known simply as Wiener's $1/f$ Lemma. Consider a continuous periodic wave $f(\theta)$ on the unit circle, written as a Fourier series of complex oscillations $e^{i n \theta}$ ($n \in \mathbb{Z}$) whose amplitude weights $\hat{f}(n)$ are \emph{absolutely summable}:
+In 1932 (94 BM), Norbert Wiener~\cite{Wiener1932} proved a famous result in harmonic analysis known simply as Wiener's $1/f$ Lemma. Consider a continuous periodic wave $f(\theta)$ on the unit circle, written as a Fourier series of complex oscillations $e^{i n \theta}$ ($n \in \mathbb{Z}$) whose amplitude weights $\hat{f}(n)$ are \emph{absolutely summable}:
 
 \begin{gather*}
 f(\theta) = \sum_{n = -\infty}^{\infty} \hat{f}(n)\, e^{i n \theta}, \\
@@ -146,7 +146,7 @@ Suppose this wave $f(\theta)$ never hits zero anywhere on the circle ($f(\theta)
 
 Wiener proved that the answer is \emph{yes}. His 1932 proof, however, was a tour de force of classical analytical elbow grease. Because global division looked intractable, Wiener chopped the circle into tiny overlapping arcs using smooth bump functions (``partitions of unity''), approximated $f$ locally on each small arc where its oscillation was tiny enough to expand $\frac{1}{a - u} = \frac{1}{a}\sum (u/a)^k$ via geometric series, wrestled with delicate tail bounds on the Fourier coefficients of the localized pieces, and stitched the local reciprocals back together across the circle. Admirers marveled at Wiener's analytic muscle; nobody called the proof transparent.
 
-Nine years later, in 1941 (85 BM), the twenty-seven-year-old Soviet mathematician Israel Gelfand published ``Normierte Ringe'' (\emph{Normed Rings}), reducing Wiener's multi-page analytical grind to a five-line corollary of pure architecture. How did Gelfand build the room that made Wiener's lemma trivial? By executing two distinct theory-building moves back to back: first \emph{blending} two existing theories across a shared spine, and then \emph{constructing} ideal geometric points out of algebraic deficits.
+Nine years later, in 1941 (85 BM), the twenty-seven-year-old Soviet mathematician Israel Gelfand~\cite{Gelfand1941} published ``Normierte Ringe'' (\emph{Normed Rings}, submitted in June 1940), reducing Wiener's multi-page analytical grind to a five-line corollary of pure architecture. How did Gelfand build the room that made Wiener's lemma trivial? By executing two distinct theory-building moves back to back: first \emph{blending} two existing theories across a shared spine, and then \emph{constructing} ideal geometric points out of algebraic deficits.
 
 First, watch the \emph{blend}. By 1940, mathematicians had two mature, completely separate theories sitting in adjacent halls:
 

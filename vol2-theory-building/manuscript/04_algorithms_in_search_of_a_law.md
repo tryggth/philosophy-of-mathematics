@@ -1,7 +1,7 @@
 # Chapter 4: Algorithms in Search of a Law
 
-> *"The impact of proofs and refutations on naive concepts is much more revolutionary than that: they erase the crucial naive concepts completely and replace them by proof-generated concepts."*
-> — Imre Lakatos, *Proofs and Refutations* (1976)
+*"The impact of proofs and refutations on naive concepts is much more revolutionary than that: they erase the crucial naive concepts completely and replace them by proof-generated concepts."*
+— Imre Lakatos, *Proofs and Refutations* (1976)
 
 *To bar a counterexample by decree is to falsify the zoning map; to trace where it broke the proof is to survey a true border.*
 
@@ -19,25 +19,25 @@ Watch how the first path turned a practical telephone-wiring recipe into a thirt
 
 ## The Myopic Contractor and Edmonds’s Inverse Question
 
-Imagine you are hired in the 1950s to link a dispersed collection of towns with fiber-optic cables at the lowest possible total construction cost. A survey map gives you the candidate links $E$ connecting pairs of towns, along with a positive dollar cost $w(e) > 0$ for laying each link $e \in E$. Your finished network must connect every town to every other town (spanning the map), and obviously you will never pay to complete a closed loop of cables if those towns are already mutually reachable—so you are looking for a *spanning tree* of minimum total cost, or equivalently, if $w(e)$ instead measures the *profit* or *capacity* of a link, a loop-free forest of *maximum* total weight.
+Imagine you are hired in the 1950s to link a dispersed collection of towns with copper telephone trunk lines or high-voltage power cables at the lowest possible total construction cost. A survey map gives you the candidate links $E$ connecting pairs of towns, along with a positive dollar cost $c(e) \gt 0$ for laying each link $e \in E$. Your finished network must connect every town to every other town (spanning the map), and obviously you will never pay to complete a closed loop of cables if those towns are already mutually reachable—so you are looking for a *spanning tree* of minimum total cost. Choosing a ceiling $M$ larger than every link cost and applying the affine inversion $w(e) = M - c(e) \gt 0$ turns minimum-cost spanning trees directly into loop-free forests of *maximum* total positive weight $w(e)$ (since every spanning tree has the exact same number of edges).
 
 How many candidate spanning trees sit inside a dense network of, say, fifty towns? By a nineteenth-century formula of Arthur Cayley, a complete network on $50$ nodes contains $50^{48}$ distinct spanning trees—roughly $3.5 \times 10^{81}$, exceeding the estimated count of atoms in the observable universe. Checking them one by one by brute force is out of the question.
 
-Yet in 1926 (100 BM) Otakar Borůvka, and in 1956 (70 BM) Joseph Kruskal, wrote down an optimization recipe so naive that an introductory algorithms student normally expects it to fail: the *greedy algorithm*.
+Yet in 1956 (70 BM), Joseph Kruskal wrote down a single-pass global edge-sorting recipe so naive that an introductory algorithms student normally expects it to fail: the *greedy algorithm* (thirty years after Otakar Borůvka’s 1926 / 100 BM Moravian electrification algorithm had solved the same spanning-tree problem by merging all connected components in parallel along their cheapest outgoing cuts without a global sort).
 
-Suppose each candidate item $e$ in a finite ground set $E$ carries a positive reward $w(e) > 0$, and we are given a downward-closed family $\mathcal{I}$ of "allowed" subsets (for Kruskal, loop-free edge subsets). To build an allowed subset of maximum total reward, do zero lookahead and zero backtracking:
+Suppose each candidate item $e$ in a finite ground set $E$ carries a positive reward $w(e) \gt 0$, and we are given a downward-closed family $\mathcal{I}$ of "allowed" subsets (for Kruskal, loop-free edge subsets). To build an allowed subset of maximum total reward, do zero lookahead and zero backtracking:
 
-Sort all elements of $E$ from highest reward down to lowest: $w(e_1) \ge w(e_2) \ge \dots \ge w(e_m) > 0$.
+Sort all elements of $E$ from highest reward down to lowest: $w(e_1) \ge w(e_2) \ge \dots \ge w(e_m) \gt 0$.
 
 Start with the empty basket $S = \emptyset$.
 
 Walk down the sorted list one item at a time. At step $k$, if adding $e_k$ to your current basket keeps the basket allowed ($S \cup \{e_k\} \in \mathcal{I}$), toss $e_k$ in permanently ($S \leftarrow S \cup \{e_k\}$); if adding $e_k$ violates the rules, throw $e_k$ away forever and move to $e_{k+1}$.
 
-In almost every serious optimization problem in human life—chess, scheduling airline crews, packing irregular crates into a cargo hold, routing a traveling salesperson—myopic greed is a recipe for disaster. Grabbing a single shiny $3$-dollar item on move one routinely blocks you from taking two $2$-dollar items on moves two and three, trapping you at a total reward of $3$ instead of $4$. (In fact, look back at our broken three-element centipede test case $\mathcal{I}_{\text{broken}} = \{\emptyset, \{a\}, \{b\}, \{c\}, \{a, b\}\}$ from Chapter 2 under those exact weights $w(c) = 3, w(a) = 2, w(b) = 2$: the greedy algorithm seizes $c$ first because $3 > 2$, locks out both $a$ and $b$, and finishes with $3$ instead of $\{a, b\}$’s $4$)
+In almost every serious optimization problem in human life—chess, scheduling airline crews, packing irregular crates into a cargo hold, routing a traveling salesperson—myopic greed is a recipe for disaster. Grabbing a single shiny $3$-dollar item on move one routinely blocks you from taking two $2$-dollar items on moves two and three, trapping you at a total reward of $3$ instead of $4$. (In fact, look back at our broken three-element centipede test case $\mathcal{I}_{\text{broken}} = \{\emptyset, \{a\}, \{b\}, \{c\}, \{a, b\}\}$ from Chapter 2 under those exact weights $w(c) = 3, w(a) = 2, w(b) = 2$: the greedy algorithm seizes $c$ first because $3 \gt 2$, locks out both $a$ and $b$, and finishes with $3$ instead of $\{a, b\}$’s $4$.)
 
 On network spanning trees, however, Kruskal’s myopic greedy rule *never* gets trapped. Whether the network has five towns or five million, and whatever positive dollar figures sit on the links, grabbing the best non-looping cable at every step produces the globally optimal network 100 percent of the time.
 
-Throughout the 1960s, culminating in a landmark paper published in 1971 (55 BM)—after independent precursor insights by Rado in 1957 (69 BM) and Gale in 1968 (58 BM)—the combinatorialist and computer scientist Jack Edmonds turned the problem upside down. Instead of starting with Whitney’s 1935 matroid axioms and proving a theorem that the greedy algorithm works inside them, Edmonds treated the *algorithm itself* as the primary specimen and asked the inverse architectural question:
+Building on Richard Rado’s 1957 (69 BM) paper—which already proved the first bidirectional greedy characterization of matroids—alongside David Gale’s 1968 (58 BM) order-theoretic formulation, the combinatorialist and computer scientist Jack Edmonds generalized and codified the principle across 1970–1971 (56 BM to 55 BM) by turning the problem upside down. Instead of starting with Whitney’s 1935 matroid axioms and proving a theorem that the greedy algorithm works inside them, Edmonds treated the *algorithm itself* as the primary specimen and asked the inverse architectural question:
 
 Suppose $(E, \mathcal{I})$ is any non-empty downward-closed independence system—obeying rules (I1) and (I2) from Chapter 2, with zero algebraic or geometric assumptions attached. Under what exact condition on $\mathcal{I}$ is the myopic greedy algorithm guaranteed to find a maximum-weight allowed set for every choice of non-negative item weights $w : E \to \mathbb{R}_{\ge 0}$?
 
@@ -47,15 +47,15 @@ Watch how asking the algorithm to certify its own domain of validity forces Whit
 
 Suppose $(E, \mathcal{I})$ is downward-closed, and test whether myopic greed works across *all* weight assignments by probing it with a deliberately sharp family of binary test weights—weights that assign only $1$s and $0$s (or $1$ and $1 - \epsilon$).
 
-Specifically, pick *any* two allowed subsets $A, B \in \mathcal{I}$ where $B$ has strictly more items than $A$: say $\lvert A \rvert = k$ and $\lvert B \rvert = k + 1$. Can we design a weight table $w$ specifically engineered to trick the greedy chooser into picking $A$ first, and see what must happen next if the greedy chooser is not to lose to $B$?
+Specifically, pick *any* two allowed subsets $A, B \in \mathcal{I}$ where $B$ has strictly more items than $A$ ($\lvert B \rvert \gt \lvert A \rvert = k$); by downward closure (I2), we may discard excess items from $B$ if needed so that $\lvert B \rvert = k + 1$ while staying inside $\mathcal{I}$. Can we design a weight table $w$ specifically engineered to trick the greedy chooser into picking $A$ first, and see what must happen next if the greedy chooser is not to lose to $B$?
 
 Assign weights to every element $e \in E$ across three simple tiers:
 
 Tier 1 (Inside $A$): Give every element $e \in A$ the top weight $w(e) = 1$.
 
-Tier 2 (Inside $B \setminus A$): Give every element $e \in B$ that does *not* sit in $A$ a slightly smaller weight $w(e) = 1 - \epsilon$, where $\epsilon > 0$ is tiny—specifically, pick $\epsilon$ small enough that $(k + 1)(1 - \epsilon) > k$, meaning any $\epsilon < \frac{1}{k + 1}$ (for instance, if $k = 2$, set $1 - \epsilon = 0.8$, so three items of weight $0.8$ score $2.4 > 2.0$).
+Tier 2 (Inside $B \setminus A$): Give every element $e \in B$ that does *not* sit in $A$ a slightly smaller weight $w(e) = 1 - \epsilon$, where $\epsilon \gt 0$ is tiny—specifically, pick $\epsilon$ small enough that $(k + 1)(1 - \epsilon) \gt k$, meaning any $\epsilon \lt \frac{1}{k + 1}$ (for instance, if $k = 2$, set $1 - \epsilon = 0.8$, so three items of weight $0.8$ score $2.4 \gt 2.0$).
 
-**Tier 3 (Everywhere else):** Give every remaining element $e \notin A \cup B$ weight $w(e) = 0$ (or a microscopic $\delta > 0$).
+**Tier 3 (Everywhere else):** Give every remaining element $e \notin A \cup B$ weight $w(e) = 0$ (or, if strictly positive weights are required, a tiny $0 \lt \delta \lt \frac{(k + 1)(1 - \epsilon) - k}{\lvert E \setminus (A \cup B) \rvert}$ so that even taking every element of Tier 3 cannot close the gap between $A$ and $B$).
 
 Now turn the crank on the greedy algorithm.
 
@@ -63,15 +63,15 @@ Because every element of $A$ sits alone in Tier 1 at the maximum weight $1$, the
 
 Next, the greedy cursor enters Tier 2: the elements of $B \setminus A$, each worth $1 - \epsilon$. Look at the competing legal set $B \in \mathcal{I}$ sitting in the room. Every element of $B$ belongs either to $A \cap B$ (worth $1$) or to $B \setminus A$ (worth $1 - \epsilon$), so $B$’s total weight is at least:
 
-$$w(B) \;\ge\; (k + 1)(1 - \epsilon) \;>\; k \;=\; w(A)$$
+$$w(B) \;\ge\; (k + 1)(1 - \epsilon) \;\gt\; k \;=\; w(A)$$
 
-Here is the moment of truth. If *none* of the elements $e \in B \setminus A$ in Tier 2 can be legally added to our current basket $A$—that is, if $A \cup \{e\} \notin \mathcal{I}$ for every $e \in B \setminus A$—then the greedy algorithm is forced to reject every single element of Tier 2. Once it reaches Tier 3 (weight $0$), its score can never increase again. It terminates with final score $k$, strictly losing to the legal candidate $B$ whose score exceeds $k$.
+Here is the moment of truth. If *none* of the elements $e \in B \setminus A$ in Tier 2 can be legally added to our current basket $A$—that is, if $A \cup \{e\} \notin \mathcal{I}$ for every $e \in B \setminus A$—then the greedy algorithm is forced to reject every single element of Tier 2. Once it reaches Tier 3 (weight $0$, or total available weight strictly below $(k + 1)(1 - \epsilon) - k$), its final score stays strictly below $B$’s score.
 
-Therefore, if the greedy algorithm is to succeed on all positive weights, it *cannot* get stuck after Tier 1: there must exist at least one element $e \in B \setminus A$ such that $A \cup \{e\} \in \mathcal{I}$.
+Therefore, if the greedy algorithm is to succeed on all non-negative (or all positive) weights, it *cannot* get stuck after Tier 1: there must exist at least one element $e \in B \setminus A$ such that $A \cup \{e\} \in \mathcal{I}$.
 
 Read that bold clause again. Word for word, symbol for symbol, it *is* Hassler Whitney’s 1935 augmentation axiom (I3).
 
-And the converse is an effortless six-line induction: if (I3) holds, then at every step $j$, the greedy partial choice $\{g_1, \dots, g_j\}$ dominates the sorted prefix $\{\mathrm{opt}_1, \dots, \mathrm{opt}_j\}$ of any rival solution element by element ($w(g_j) \ge w(\mathrm{opt}_j)$), because if $w(g_j) < w(\mathrm{opt}_j)$ at the earliest index $j$ where domination fails, applying (I3) between $\{g_1, \dots, g_{j-1}\}$ (size $j - 1$) and $\{\mathrm{opt}_1, \dots, \mathrm{opt}_j\}$ (size $j$) hands you an element $\mathrm{opt}_r$ of weight $w(\mathrm{opt}_r) \ge w(\mathrm{opt}_j) > w(g_j)$ that the greedy chooser *could* and *would* have grabbed before $g_j$.
+And the converse is an effortless six-line induction: if (I3) holds, then at every step $j$, the greedy partial choice $\{g_1, \dots, g_j\}$ dominates the sorted prefix $\{\mathrm{opt}_1, \dots, \mathrm{opt}_j\}$ of any rival solution element by element ($w(g_j) \ge w(\mathrm{opt}_j)$), because if $w(g_j) \lt w(\mathrm{opt}_j)$ at the earliest index $j$ where domination fails, applying (I3) between $\{g_1, \dots, g_{j-1}\}$ (size $j - 1$) and $\{\mathrm{opt}_1, \dots, \mathrm{opt}_j\}$ (size $j$) hands you an element $\mathrm{opt}_r$ of weight $w(\mathrm{opt}_r) \ge w(\mathrm{opt}_j) \gt w(g_j)$ that the greedy chooser *could* and *would* have grabbed before $g_j$.
 
 Stand back and appreciate what Edmonds’s theorem reveals about the nature of mathematical axioms. Whitney’s exchange law was not an arbitrary aesthetic preference invented by a pure algebraist in 91 BM. If you start purely as a practical engineer asking *"where does zero-lookahead greedy selection never lie?"*, the computational procedure itself carves the exact boundary of matroid theory out of the bedrock of combinatorics. Even more remarkably, Edmonds went on to ask what happens when you intersect *two* distinct matroids on the same ground set $E$ (say, requiring a subset of directed edges to contain no loops *and* to enter every node at most once). A single greedy pass no longer works—for intersecting *three* matroids jumps straight into computational intractability (NP-hardness)—yet intersecting *any two* matroids admits a stunning primal-dual augmenting-path algorithm and an exact min-max duality formula, driven directly by submodularity.
 
@@ -113,7 +113,7 @@ Check a cube: $8$ corners minus $12$ edges plus $6$ square faces equals $8 - 12 
 
 Except the case was *not* closed. Almost immediately, Simon L’Huilier, Louis Poinsot, and later geometers began uncovering solids bounded by perfectly flat polygonal faces that violated $V - E + F = 2$:
 
-**The Hollow Picture Frame (Toroidal Polyhedron):** Glue wooden beams into a square picture frame with a hole straight through the middle. Every face is a flat rectangle; every edge joins two faces; every corner joins flat faces cleanly. Count them up, and $V - E + F = 16 - 32 + 16 = 0 \neq 2$.
+**The Hollow Picture Frame (Toroidal Polyhedron):** Glue four mitered wooden beams into a square picture frame with a hole straight through the middle. Every face is a flat quadrilateral—eight rectangular side walls and eight mitered trapezoidal frame panels; every edge joins two faces; every corner joins flat faces cleanly. Count them up, and $V - E + F = 16 - 32 + 16 = 0 \neq 2$.
 
 **The Nested Cube:** Hollow out a cube-shaped cavity entirely sealed inside a solid outer cube. Every face is a square. Count them: $(8 + 8) - (12 + 12) + (6 + 6) = 4 \neq 2$.
 
@@ -129,15 +129,15 @@ Removing one face of a hollow picture frame does *not* allow you to stretch the 
 
 Peeling triangles off a ring-shaped collar fails because a single collar face is not *simply connected* (disk-like).
 
-Rather than outlawing tunnels and cavities, Poincaré *reified the failure itself into an algebraic invariant*. Represent any polyhedral complex by vector spaces (or abelian groups) $C_0, C_1, C_2$ generated by its vertices, edges, and disk-like faces, linked by linear *boundary operators* $\partial_2 : C_2 \to C_1$ (sending each oriented face to the closed loop of edges around its rim) and $\partial_1 : C_1 \to C_0$ (sending each directed edge $u \to v$ to the formal difference of its endpoints $v - u$). Because the rim of a face is already a closed loop with no loose endpoints, applying boundary twice vanishes identically:
+Rather than outlawing tunnels and cavities, Poincaré *reified the failure itself into algebraic invariants*—introducing oriented chains, boundary incidence matrices obeying $\partial_1 \circ \partial_2 = 0$, Betti numbers, torsion divisors, and the Euler–Poincaré rank formula. Three decades later, between 1925 and 1927 (101 BM to 99 BM), Emmy Noether completed the structural reification by recognizing those numerical ranks and torsion coefficients as the invariants of quotient *homology groups* (and, with rational or real coefficients, vector spaces). In Noether’s modern formulation, represent any polyhedral complex by vector spaces (or abelian groups) $C_0, C_1, C_2$ generated by its vertices, edges, and disk-like faces, linked by linear *boundary operators* $\partial_2 : C_2 \to C_1$ (sending each oriented face to the closed loop of edges around its rim) and $\partial_1 : C_1 \to C_0$ (sending each directed edge $u \to v$ to the formal difference of its endpoints $v - u$). Because the rim of a face is already a closed loop with no loose endpoints, applying boundary twice vanishes identically:
 
 $$\partial_1 \circ \partial_2 = 0$$
 
-Now measure the exact gap between *closed cycles* (loops in $\ker \partial_k$ with zero boundary) and *actual boundaries* (loops in $\operatorname{im} \partial_{k+1}$ that bound a filled-in piece of higher dimension) by forming the quotient *homology groups* $H_k = \ker \partial_k / \operatorname{im} \partial_{k+1}$, whose dimensions $\beta_k = \dim H_k$ are the *Betti numbers*:
+Now measure the exact gap between *closed cycles* (loops in $\ker \partial_k$ with zero boundary) and *actual boundaries* (loops in $\operatorname{im} \partial_{k+1}$ that bound a filled-in piece of higher dimension) by forming Noether’s quotient *homology groups* $H_k = \ker \partial_k / \operatorname{im} \partial_{k+1}$, whose dimensions $\beta_k = \dim H_k$ recover Poincaré’s *Betti numbers*:
 
 $\beta_0$ counts disconnected pieces ($1$ for a connected solid; $2$ for the nested-cube boundary).
 
-$\beta_1$ counts independent non-bounding tunnels ($0$ on a sphere; $2$ on a torus picture frame).
+$\beta_1$ counts independent non-bounding 1-dimensional loops ($0$ on a sphere; on the hollow torus boundary surface $\mathbb{T}^2$ of the picture frame, a single physical tunnel generates $\beta_1 = 2$ independent surface 1-cycles: a meridian looping through the hole and a longitude looping around the frame).
 
 $\beta_2$ counts enclosed hollow 2D voids ($1$ on a hollow sphere or torus; $2$ on the nested cube).
 
@@ -159,19 +159,19 @@ Cauchy’s proof took four lines. Split the infinite sum $s(x) = S_N(x) + R_N(x)
 
 $$\lvert s(x + h) - s(x) \rvert \;\le\; \lvert S_N(x + h) - S_N(x) \rvert \;+\; \lvert R_N(x) \rvert \;+\; \lvert R_N(x + h) \rvert$$
 
-Cauchy reasoned: since the series converges at $x$, pick $N$ large enough to make $\lvert R_N(x) \rvert < \epsilon/3$; since it converges at $x + h$, $\lvert R_N(x + h) \rvert$ is also tiny; and since $S_N$ is a finite sum of continuous functions, shrink $h$ to make $\lvert S_N(x + h) - S_N(x) \rvert < \epsilon/3$. Add the three thirds together: $< \epsilon$. Q.E.D..
+Translated from Cauchy’s verbal infinitesimal phrasing into modern Weierstrassian $\epsilon/3$ notation, Cauchy reasoned: since the series converges at $x$, pick $N$ large enough to make $\lvert R_N(x) \rvert \lt \epsilon/3$; since it converges at $x + h$, $\lvert R_N(x + h) \rvert$ is also tiny; and since $S_N$ is a finite sum of continuous functions, shrink $h$ to make $\lvert S_N(x + h) - S_N(x) \rvert \lt \epsilon/3$. Add the three thirds together: $\lt \epsilon$. Q.E.D.
 
 Five years later, in 1826 (200 BM), the young Norwegian mathematician Niels Henrik Abel quietly pointed to Fourier’s sine series:
 
 $$\sin(x) - \frac{\sin(2x)}{2} + \frac{\sin(3x)}{3} - \frac{\sin(4x)}{4} + \dots$$
 
-Every individual term $\pm \frac{\sin(nx)}{n}$ is velvet-smooth and continuous everywhere on the real line; the series converges at every single real number $x$; yet as $x$ crosses $\pi$, the sum jumps discontinuously down from $+\pi/2$ through $0$ to $-\pi/2$ like a sawtooth cliff. (Even simpler: on $[0, 1]$, look at partial sums $S_N(x) = x^N$, each continuous, converging pointwise to $0$ for every $x < 1$ and leaping vertically to $1$ at $x = 1$.)
+Every individual term $\pm \frac{\sin(nx)}{n}$ is velvet-smooth and continuous everywhere on the real line; the series converges at every single real number $x$; yet as $x$ crosses $\pi$, the sum jumps discontinuously down from $+\pi/2$ through $0$ to $-\pi/2$ like a sawtooth cliff. (Even simpler: on $[0, 1]$, look at partial sums $S_N(x) = x^N$, each continuous, converging pointwise to $0$ for every $x \lt 1$ and leaping vertically to $1$ at $x = 1$.)
 
 For twenty-one years, analysts tried monster-barring—claiming discontinuous trigonometric sums were not "proper functions," or restricting series to power series. Then, in 1847 (179 BM) and 1848—independently discovered by Philipp Ludwig von Seidel and George Gabriel Stokes, and elevated into an architectural pillar by Karl Weierstrass—analysts put Cauchy’s three-piece inequality under a magnifying glass and spotted the hidden quantifier swap.
 
-Look at Cauchy’s middle and third pieces: Pick $N$ at the fixed point $x$ so $\lvert R_N(x) \rvert < \epsilon/3$. Now, with $N$ already frozen, shrink $h \to 0$ so $x + h$ slides toward $x$. Why on earth should that same frozen $N$ keep the tail $\lvert R_N(x + h) \rvert < \epsilon/3$ as $x + h$ slides closer and closer to the cliff at $\pi$ (or $1$)? Near the cliff, $x^N = (1 - h)^N$ stays stubbornly close to $1$ whenever $h \ll 1/N$—requiring $N$ to blow up to infinity as $h$ shrinks.
+Look at Cauchy’s middle and third pieces: Pick $N$ at the fixed point $x$ so $\lvert R_N(x) \rvert \lt \epsilon/3$. Now, with $N$ already frozen, shrink $h \to 0$ so $x + h$ slides toward $x$. Why on earth should that same frozen $N$ keep the tail $\lvert R_N(x + h) \rvert \lt \epsilon/3$ as $x + h$ slides closer and closer to the cliff at $\pi$ (or $1$)? Near the cliff, $x^N = (1 - h)^N$ stays stubbornly close to $1$ whenever $h \ll 1/N$—requiring $N$ to blow up to infinity as $h$ shrinks.
 
-Cauchy’s proof had not failed because trigonometric series were monsters. His proof had *quietly assumed* a stronger convergence law that nobody had ever named: *uniform convergence*—requiring that for every $\epsilon > 0$, a *single* cutoff $N$ works simultaneously across all points $x$ in the domain ($\sup_x \lvert R_N(x) \rvert < \epsilon/3$).
+Cauchy’s proof had not failed because trigonometric series were monsters. His proof had *quietly assumed* a stronger convergence law that nobody had ever named: *uniform convergence*—requiring that for every $\epsilon \gt 0$, a *single* cutoff $N$ works simultaneously across all points $x$ in the domain ($\sup_x \lvert R_N(x) \rvert \lt \epsilon/3$).
 
 Once Seidel and Weierstrass reified that hidden uniformity bound into the supremum norm $\|f\|_\infty = \sup_{x \in X} \lvert f(x) \rvert$, three things happened at once: Cauchy’s broken proof became a rigorous five-line theorem under uniform convergence; Abel’s sawtooth counterexample turned from an embarrassing paradox into the canonical boundary witness proving pointwise convergence is strictly weaker than uniform convergence; and the metric space $C(X)$ of continuous functions equipped with $\|f\|_\infty$ marched straight forward to become the prototype of Banach spaces and Gelfand’s commutative Banach algebras.
 

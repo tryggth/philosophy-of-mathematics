@@ -60,6 +60,7 @@ redteam-vol2:
 pdf-vol1:
 	@mkdir -p build/vol1-conjecture
 	cd vol1-conjecture/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol1-conjecture main.tex
+	cd vol1-conjecture/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol1-conjecture main.tex
 	makeindex build/vol1-conjecture/main.idx
 	cd vol1-conjecture/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol1-conjecture main.tex
 	cd vol1-conjecture/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol1-conjecture main.tex
@@ -68,6 +69,7 @@ pdf-vol1:
 pdf-vol2:
 	@mkdir -p build/vol2-theory-building
 	cd vol2-theory-building/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol2-theory-building main.tex
+	cd vol2-theory-building/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol2-theory-building main.tex
 	makeindex build/vol2-theory-building/main.idx
 	cd vol2-theory-building/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol2-theory-building main.tex
 	cd vol2-theory-building/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol2-theory-building main.tex
@@ -75,6 +77,7 @@ pdf-vol2:
 
 pdf-vol3:
 	@mkdir -p build/vol3-intuition
+	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
 	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
 	makeindex build/vol3-intuition/main.idx
 	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
@@ -86,6 +89,7 @@ pdf-vol4:
 		echo "vol4-steering/latex/main.tex not yet drafted (Volume IV seeded)."; exit 1; \
 	fi
 	@mkdir -p build/vol4-steering
+	cd vol4-steering/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol4-steering main.tex
 	cd vol4-steering/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol4-steering main.tex
 	makeindex build/vol4-steering/main.idx
 	cd vol4-steering/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol4-steering main.tex

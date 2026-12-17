@@ -1,7 +1,7 @@
 # Chapter 5: Premature Quotients and Collapse Swindles
 
-> *"We 'decategorify' a category by forgetting about the morphisms and pretending that isomorphic objects are equal."*
-> — John C. Baez & James Dolan, "Categorification" (1998)
+*"We 'decategorify' a category by forgetting about the morphisms and pretending that isomorphic objects are equal."*
+— John C. Baez & James Dolan, "Categorification" (1998)
 
 *Erase a symmetry before the walls are joined and the blueprint will not compose; license infinity without a ledger and every balance sums to zero.*
 
@@ -13,7 +13,7 @@ The first hazard is *order-of-operations failure*. In elementary arithmetic, put
 
 The second hazard is the *collapse swindle*. Mathematicians love universal completions: whenever subtraction is missing, adjoin formal negative balances; whenever limits or collections are missing, declare that every property defines a citizen. Yet if you license a universal completion without bolting a strict finiteness or size guardrail onto the ledger, a single infinite absorption equation ($X = A + X$) slips through the front gate and proves that every object in your shiny new room equals zero—or worse, that $0 = 1$.
 
-To watch the first hazard stall an entire research program for eleven years—and see how keeping symmetries alive resolved it—we return to the combinatorial counting house launched by Gian-Carlo Rota.
+To watch the first hazard stall an entire research program for a decade—and see how keeping symmetries alive resolved it—we return to the combinatorial counting house launched by Gian-Carlo Rota.
 
 ## The Generating-Function Puzzle and the Prefab Stalemate
 
@@ -35,7 +35,7 @@ Exponential series work like clockwork when counting structures built on *distin
 
 Now ask the natural question that haunted combinatorialists in 56 BM: what happens if you want to count *unlabeled* graphs or trees—pure geometric shapes where the vertex numbers $\{1, 2, 3\}$ have been erased so isomorphic twins count only *once*?
 
-Try plugging the unlabeled counts directly into Ledger 2’s $\exp(\cdot)$ formula on $n = 3$ vertices, and the arithmetic crashes on contact. How many unlabeled *connected* graphs exist on *1, 2,* and $3$ vertices?
+Try plugging the unlabeled counts directly into Ledger 2’s $\exp(\cdot)$ formula on $n = 3$ vertices, and the arithmetic crashes on contact. How many unlabeled *connected* graphs exist on $1, 2,$ and $3$ vertices?
 
 On $1$ vertex: $1$ single dot ($c_1^{\text{unlab}} = 1$).
 
@@ -55,9 +55,9 @@ Notice the culprit: the open path has an internal *automorphism group* (symmetry
 
 The instant you take an *isomorphism quotient*—erasing vertex labels so the path counts simply as "$1$ shape" and the triangle counts simply as "$1$ shape"—you throw both $\lvert \operatorname{Aut}(\text{path}) \rvert = 2$ and $\lvert \operatorname{Aut}(\triangle) \rvert = 6$ into the incinerator. Once two shapes with different internal symmetries are flattened into bare elements of a quotient set, no formula looking only at the flattened elements can tell whether gluing two pieces together creates a two-fold symmetry or a six-fold symmetry.
 
-In 1970 (56 BM), Edward Bender and Jay Goldman—working directly in Rota’s orbit—tried to build a grand unified theory of generating functions directly on top of these isomorphism quotients, calling their axiomatic room *Prefabs*. In a Prefab, the primitive citizens were already unlabeled equivalence classes of structures, joined by a multi-valued "synthesis" operation $\circ$ equipped with hand-crafted integer multiplicity weights *m(a, b; c)* engineered to patch up the missing symmetry factors case by case.
+In 1971 (55 BM, following their 1969 draft), Edward Bender and Jay Goldman—working directly in Rota’s orbit—tried to build a grand unified theory of generating functions directly on top of these isomorphism quotients, calling their axiomatic room *Prefabs*. In a Prefab, the primitive citizens were already unlabeled equivalence classes of structures equipped with a multiplicative sizing function on prime assemblies, joined by a multi-valued "synthesis" operation $\circ$ and hand-crafted integer multiplicity weights $m(a, b; c)$ engineered to patch up the missing symmetry factors case by case.
 
-Bender and Goldman’s Prefab paper was ingenious, honest, and instructive—because it hit a brick wall. Every time you wanted to substitute one combinatorial structure *inside* the nodes of another structure (say, replacing every node of a rooted tree with an oriented cycle), you had to invent bespoke side-conditions to rescue well-definedness, and general functional composition *F(G(x))* refused to close cleanly inside the room. For eleven years, Prefabs stood half-built: a cautionary monument to *quotienting before composing*.
+Bender and Goldman’s Prefab paper was ingenious, honest, and instructive—because it hit a brick wall. Every time you wanted to substitute one combinatorial structure *inside* the nodes of another structure (say, replacing every node of a rooted tree with an oriented cycle), you had to invent bespoke side-conditions to rescue well-definedness, and general functional composition $F(G(x))$ refused to close cleanly inside the room. For a decade, Prefabs stood half-built: a cautionary monument to *quotienting before composing*.
 
 ## Joyal’s Repair: Keeping the Symmetries Alive
 
@@ -71,7 +71,7 @@ Fix the ambient stage to be the *groupoid of finite sets and bijections*, denote
 
 A *species of structures* $F$ is a rule (*functor*) that assigns to every finite label set $U$ a finite collection $F[U]$ of "$F$-structures built on $U$," and to every bijection $\sigma : U \xrightarrow{\sim} V$ a transport rule $F[\sigma] : F[U] \xrightarrow{\sim} F[V]$ that relabels any structure along $\sigma$, obeying two silent ground-floor bookkeeping laws: doing the identity relabeling changes nothing ($F[\operatorname{id}_U] = \operatorname{id}_{F[U]}$), and relabeling twice in succession equals relabeling along the composite bijection ($F[\tau \circ \sigma] = F[\tau] \circ F[\sigma]$).
 
-Pause and check how clean that room is. Want the species $\mathcal{G}$ of simple graphs? To any finite set $U$, $\mathcal{G}[U]$ assigns all subsets of unordered pairs from $U$; to any bijection $\sigma : U \xrightarrow{\sim} V$, $\mathcal{G}[\sigma]$ simply renames the endpoints of every edge. Want the species $\mathcal{C}\text{yc}$ of oriented cycles? $\mathcal{C}\text{yc}[U]$ is the set of all circular arrangements of the elements of $U$ (there are *(n-1).* of them when $\lvert U \rvert = n \ge 1$). Want the species $\mathcal{L}$ of linear orders? $\mathcal{L}[U]$ is the set of all $n!$ total orderings of $U$.
+Pause and check how clean that room is. Want the species $\mathcal{G}$ of simple graphs? To any finite set $U$, $\mathcal{G}[U]$ assigns all subsets of unordered pairs from $U$; to any bijection $\sigma : U \xrightarrow{\sim} V$, $\mathcal{G}[\sigma]$ simply renames the endpoints of every edge. Want the species $\mathcal{C}\text{yc}$ of oriented cycles? $\mathcal{C}\text{yc}[U]$ is the set of all circular arrangements of the elements of $U$ (there are $(n-1)!$ of them when $\lvert U \rvert = n \ge 1$). Want the species $\mathcal{L}$ of linear orders? $\mathcal{L}[U]$ is the set of all $n!$ total orderings of $U$.
 
 Now watch what happens when you *compose, add, and multiply* *before* erasing labels. Given any two species $F$ and $G$:
 
@@ -91,13 +91,13 @@ Evaluate $Z_F(x, 0, 0, \dots)$—keeping only the identity permutation where eve
 
 Evaluate $Z_F(x, x^2, x^3, \dots)$—averaging across *all* relabeling symmetries via Burnside’s orbit-counting lemma—and out pops the *Unlabeled Ordinary Generating Series* $\widetilde{F}(x) = \sum f_n^{\text{unlab}} x^n$, counting isomorphism classes.
 
-Test our three-vertex connected graphs in Joyal’s finished room: the cycle index $Z_{\mathcal{C}}$ composes cleanly with the set species $E$ via plethysm to yield $\widetilde{\mathcal{G}}(x)$ directly, spitting out $4$ unlabeled three-vertex graphs without a single broken multiplicity patch.
+Test our three-vertex connected graphs in Joyal’s finished room: the cycle index of all graphs is obtained in the right plethystic order $Z_{\mathcal{G}} = Z_E \circ Z_{\mathcal{C}}$—substituting connected components $\mathcal{C}$ into the outer set species $E$—to yield $\widetilde{\mathcal{G}}(x)$ directly, spitting out $4$ unlabeled three-vertex graphs without a single broken multiplicity patch. (Notice why the order matters: losing $\lvert\operatorname{Aut}\rvert$ factors becomes fatal whenever a non-rigid species sits in the outer host slot $F$ of a substitution $F \circ G$, as happens when symmetries permute identical copies of the path $P_3$ versus the triangle $K_3$.)
 
-Step back and engrave the structural lesson over the workshop door. If $\pi_0$ denotes taking isomorphism classes (collapsing isomorphic objects into equal elements) and $\cdot$ denotes structural product or substitution, *the two moves do not commute*:
+Step back and engrave the structural lesson over the workshop door. While taking isomorphism classes ($\pi_0$, collapsing isomorphic objects into bare unlabeled elements) *does* commute with Joyal’s disjoint-split Cauchy product $F \cdot G$ (since $Z_{F \cdot G} = Z_F \cdot Z_G$), it flatly fails to commute with partitional substitution $F \circ G$—and likewise fails for the shared-label Cartesian product $F \times G$:
 
-$$\pi_0(F \cdot G) \;\not\cong\; \pi_0(F) \cdot \pi_0(G)$$
+$$\pi_0(F \circ G) \;\not\cong\; \pi_0(F) \circ \pi_0(G)$$
 
-Bender and Goldman tried to build algebra on the right-hand side—quotienting first, then multiplying—where symmetry groups had already been destroyed. Joyal moved to the left-hand side: *categorify first* (keep bijections as explicit arrows inside a groupoid), perform all sums, products, derivatives, and substitutions upstairs where symmetries compose without obstruction, and take the quotient shadow $\pi_0$ only at the final cash register when reading off a number. Across late-twentieth-century geometry and physics—from Pierre Deligne and David Mumford replacing coarse moduli spaces of curves with *algebraic stacks* in 57 BM (1969) to Mikhail Khovanov (following Louis Crane and Igor Frenkel) lifting knot polynomials into homology groups in 27 BM (1999)—that exact order-of-operations rule became one of the master blueprints of modern mathematics.
+Bender and Goldman tried to build algebra on the right-hand side—quotienting first, then composing—where symmetry groups had already been destroyed. Joyal moved to the left-hand side: *categorify first* (keep bijections as explicit arrows inside a groupoid), perform all sums, products, derivatives, and substitutions upstairs where symmetries compose without obstruction, and take the quotient shadow $\pi_0$ only at the final cash register when reading off a number. Across late-twentieth-century geometry and physics—from Pierre Deligne and David Mumford replacing coarse moduli spaces of curves with *algebraic stacks* in 57 BM (1969) to Mikhail Khovanov (following Louis Crane and Igor Frenkel) lifting knot polynomials into homology groups in 27 BM (1999)—that exact order-of-operations rule became one of the master blueprints of modern mathematics.
 
 ## Adjoining Missing Inverses—and the Infinite Swindle
 
@@ -109,13 +109,13 @@ $$(a, b) \sim (c, d) \quad \Longleftrightarrow \quad \text{there exists } k \tex
 
 Every ledger $(a, 0)$ now possesses an automatic additive inverse $(0, a)$, turning any commutative monoid $M$ into a genuine abelian group $K_0(M)$.
 
-In 1957 (69 BM), Alexander Grothendieck realized that this elementary accounting trick could be run on *geometric and algebraic objects themselves*, founding the discipline of algebraic $K$-theory. Suppose you are studying vector bundles over a geometric space $X$, or equivalently (by a classic bridge of Jean-Pierre Serre and Richard Swan) *projective modules* over a ring $R$—direct summands of free coordinate spaces. You can "add" two bundles or modules together via their direct sum $P \oplus Q$, and isomorphism classes under $\oplus$ form a commutative monoid. Run Grothendieck’s formal ledger completion to force formal subtraction $[P] - [Q]$, and you obtain the *Grothendieck group* $K_0(R)$—an invariant strong enough to generalize the classical Riemann–Roch theorem across arbitrary higher dimensions.
+In 1957 (69 BM), Alexander Grothendieck realized that this elementary accounting trick could be run on *geometric and algebraic objects themselves*, founding the discipline of algebraic $K$-theory. Suppose you are studying vector bundles over a geometric space $X$, or equivalently (by a classic bridge of Jean-Pierre Serre in 1955 / 71 BM and Richard Swan in 1962 / 64 BM for finitely generated projective modules over affine algebraic varieties and compact Hausdorff spaces) *projective modules* over a ring $R$—direct summands of free coordinate spaces. You can "add" two bundles or modules together via their direct sum $P \oplus Q$, and isomorphism classes under $\oplus$ form a commutative monoid. Run Grothendieck’s formal ledger completion to force formal subtraction $[P] - [Q]$, and you obtain the *Grothendieck group* $K_0(R)$—an invariant strong enough to generalize the classical Riemann–Roch theorem across arbitrary higher dimensions.
 
 Now watch an ambitious novice walk into Grothendieck’s $K$-theory room and ask a fateful centipede-style question:
 
 "Why did Grothendieck restrict his charter to *finitely generated* projective modules—modules spanned by a finite list of generators? Why not open the doors wide to *all* projective modules over $R$, finite and infinite-dimensional alike, so our new group $K_0^{\text{all}}(R)$ is strictly more general?"
 
-Unbolt that finiteness guardrail for five seconds, and watch Samuel Eilenberg and Barry Mazur’s *Infinite Swindle* (1959 / 67 BM) burn the entire building down to ashes.
+Unbolt that finiteness guardrail for five seconds, and watch the *Eilenberg–Mazur Infinite Swindle* (1959 / 67 BM, with Eilenberg’s oral module argument later named in print by Hyman Bass in 1963 / 63 BM) burn the entire building down to ashes.
 
 Suppose $K_0^{\text{all}}(R)$ allows arbitrary infinite direct sums alongside finite ones. Pick *any* projective module $P$ whatsoever—however rich, twisted, or high-dimensional its geometry may be. Form the countable infinite direct sum $Q$ consisting of infinitely many copies of $P$ lined up side by side:
 
@@ -129,7 +129,7 @@ Because $P \oplus Q$ and $Q$ are genuinely isomorphic modules, their classes ins
 
 $$[P] + [Q] \;=\; [Q]$$
 
-Wait. Look at where we are standing: $K_0^{\text{all}}(R)$ is an *abelian group*, where every citizen—including $[Q]$.—was just handed a legal additive inverse $-[Q]$. Add $-[Q]$ to both sides of $[P] + [Q] = [Q]$ in one line:
+Wait. Look at where we are standing: $K_0^{\text{all}}(R)$ is an *abelian group*, where every citizen—including $[Q]$—was just handed a legal additive inverse $-[Q]$. Add $-[Q]$ to both sides of $[P] + [Q] = [Q]$ in one line:
 
 $$[P] \;=\; \bigl([P] + [Q]\bigr) - [Q] \;=\; [Q] - [Q] \;=\; 0$$
 
@@ -143,19 +143,19 @@ Inside finite-dimensional modules, adjoining formal subtraction $-[M]$ is comple
 
 Put *unrestricted infinite sums* and *unrestricted formal inverses* in the *same* room without a finiteness gate, and every balance on the ledger instantly sums to zero.
 
-In fact, Barry Mazur originally invented his geometric version of this swindle in 67 BM to resolve the generalized Schoenflies problem for topological spheres: by arranging an infinite string of tied-up geometric knots $K \# (-K) \# K \# (-K) \# \cdots$ that shrinks down to a single wild point, associative re-bracketing switches $(K \# -K) \# (K \# -K) \cdots = \text{unknot}$ into $K \# (-K \# K) \# \cdots = K$—showing that wild infinite points must be barred by a *local flatness* (smoothness/tameness) gate lest every knot become trivial.
+In fact, Barry Mazur originally invented his geometric version of this swindle in 67 BM (1959) in the *Bulletin of the American Mathematical Society* to resolve the generalized Schoenflies problem for topological spheres: given a bicollared $(n-1)$-sphere $S^{n-1} \subset S^n$ splitting $S^n$ into two complementary $n$-manifold regions $M$ and $N$ whose boundary-connected sum $M + N \cong D^n$ is an $n$-ball, an infinite telescope $(M + N) + (M + N) + \cdots$ shrinking to a single limit point proves via associative re-bracketing that $M$ is itself an $n$-ball (contrasting Mazur’s companion 1959 infinite-sum contradiction proof that nontrivial tame one-dimensional knots have no connected-sum inverse, because allowing infinitely shrinking knots without a tameness gate would collapse every knot to the unknot).
 
 ## Russell’s Ledger and the Price of Self-Swallowing Gates
 
 What happens when an unguarded universal completion infects not merely an algebraic invariant like $K_0$—where collapse yields a consistent but useless $\{0\}$—but the ambient logical foundation of mathematics itself?
 
-In the closing years of the nineteenth century, Gottlob Frege set out to derive all of arithmetic from pure logic in his *Grundgesetze der Arithmetik*. Frege relied on what looked like the cleanest possible universal reification operator: *Unrestricted Comprehension*. Whenever you can state *any* grammatical property $\varphi(x)$, there exists a set $\{x : \varphi(x)\}$ whose members are precisely the objects satisfying $\varphi(x)$. No size bounds; no typing hierarchy; complete, effortless generality.
+In the closing years of the nineteenth century, Gottlob Frege set out to derive all of arithmetic from pure logic in his *Grundgesetze der Arithmetik*. Working in higher-order logic via his *Basic Law V*—which identified equal concept extensions with coextensive predicates—Frege relied on what looked like the cleanest possible universal reification principle: *Unrestricted Comprehension*. Whenever you can state *any* grammatical property $\varphi(x)$, there exists a set $\{x : \varphi(x)\}$ whose members are precisely the objects satisfying $\varphi(x)$. No size bounds; no typing hierarchy; complete, effortless generality.
 
 In June 1901 (125 BM)—communicated in a decisively polite letter to Frege in June 1902 just as Volume II of the *Grundgesetze* was going to press—Bertrand Russell fed Unrestricted Comprehension its own diagonal shadow. Take the property $\varphi(x)$ to be "$x$ is not a member of itself" ($x \notin x$), and reify that property into a legal citizen $R = \{x : x \notin x\}$. Now ask the single yes-or-no membership question that $R$’s own charter guarantees is well-defined: does $R$ belong to $R$?
 
 $$R \in R \quad \Longleftrightarrow \quad R \notin R$$
 
-Here the swindle does not stop at $K_0 = \{0\}$. In classical logic, $P \iff \neg P$ implies $P \land \neg P$, and from a single contradiction (*ex falso quodlibet*) every sentence in the language—$0 = 1$, $2 + 2 = 5$, and the negation of every theorem—becomes simultaneously provable in two lines.
+Here the swindle does not stop at $K_0 = \{0\}$. Even without classical Excluded Middle, $P \iff \neg P$ implies $P \land \neg P$, and from a single contradiction (*ex falso quodlibet*) every sentence in the language—$0 = 1$, $2 + 2 = 5$, and the negation of every theorem—becomes simultaneously provable in two lines.
 
 Compare how twentieth-century foundations repaired Frege’s collapse with how Grothendieck guarded $K_0(R)$:
 
