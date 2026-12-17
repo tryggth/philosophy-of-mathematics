@@ -44,6 +44,8 @@
 \else
   \RequirePackage{mathpazo}
 \fi
+% Scalable Type-1 monospace (prevents T1/cmtt Type 3 bitmap subsets)
+\renewcommand{\ttdefault}{lmtt}
 \linespread{1.06}
 
 \iftetralogy@noexpansion
@@ -70,6 +72,7 @@
   \RequirePackage{mathtools}
 \fi
 \RequirePackage{fancyhdr}
+\RequirePackage{emptypage}
 \RequirePackage{epigraph}
 \RequirePackage{makeidx}
 \RequirePackage[hidelinks]{hyperref}
