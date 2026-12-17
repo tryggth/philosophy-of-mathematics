@@ -51,6 +51,12 @@ ACCENT_MAP: List[Tuple[str, str]] = [
     (r"\v{z}", "ž"), (r"\v{r}", "ř"), (r"\v{e}", "ě"), (r"\r{u}", "ů"),
     (r"\l{}", "ł"), (r"\L{}", "Ł"),
     (r"\=o", "ō"), (r"\={o}", "ō"), (r"\=a", "ā"), (r"\={a}", "ā"),
+    (r"\={\i}", "ī"), (r"\=\i", "ī"), (r"\={i}", "ī"), (r"\=i", "ī"),
+    (r"\={u}", "ū"), (r"\=u", "ū"),
+    (r"\d{n}", "ṇ"), (r"\d{N}", "Ṇ"),
+    (r"\d{s}", "ṣ"), (r"\d{S}", "Ṣ"),
+    (r"\d{t}", "ṭ"), (r"\d{T}", "Ṭ"),
+    (r"\d{d}", "ḍ"), (r"\d{D}", "Ḍ"),
     (r"\k{e}", "ę"), (r"\k{a}", "ą"),
     (r"\c{c}", "ç"), (r"\c{C}", "Ç"), (r"\~n", "ñ"),
     (r"\^{e}", "ê"), (r"\^e", "ê"), (r"\^{a}", "â"), (r"\^a", "â"),
@@ -67,6 +73,13 @@ TEXTTT_MAP: Dict[str, str] = {
     "free(x)": "free of x",
     "malloc": "mal-lock",
     "sorry": "sorry",
+    "Prop": "Prop",
+    "anthropics/fermats-last-theorem": "anthropics slash fermat's last theorem",
+    "lsernau/grh-lean": "l sernau slash G-R-H lean",
+    "Quotient.liftOn": "Quotient dot lift On",
+    "by_cases h : x = 0": "by cases h, x equals zero",
+    "[x] := 42": "bracket x becomes forty-two",
+    "[100] := 42": "bracket one hundred becomes forty-two",
 }
 
 

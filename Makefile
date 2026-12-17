@@ -101,7 +101,7 @@ m4b-vol1:
 
 m4b-vol2:
 	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol2-theory-building/latex --out-dir build/vol2-theory-building/speech_scripts --strict-digits
-	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol2-theory-building/speech_scripts --work-dir build/vol2-theory-building/audio --out-m4b dist/Theory_Building_v1.m4b --title "Theory Building: Architecture, Sight, and the Craft of Mathematics" --album "Theory Building"
+	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol2-theory-building/speech_scripts --work-dir build/vol2-theory-building/audio --out-m4b dist/Theory_Building_v1.1.m4b --title "Theory Building" --author "Jim Walters" --album "Philosophy of Mathematics, Volume II"
 
 m4b-vol3:
 	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol3-intuition/manuscript --out-dir build/vol3-intuition/speech_scripts --strict-digits

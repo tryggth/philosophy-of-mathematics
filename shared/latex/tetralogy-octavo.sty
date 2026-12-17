@@ -94,13 +94,57 @@
   \vspace{0.85\baselineskip}%
 }
 
-% Running headers
+% Running headers & explicit plain chapter-opener style (prevents header/folio leakage)
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[LE]{\small\scshape\leftmark}
 \fancyhead[RO]{\small\scshape\rightmark}
 \fancyfoot[LE,RO]{\small\thepage}
 \renewcommand{\headrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% Royal Octavo TOC spacing & ragged-right wrapping (prevents page-number column collisions)
+\renewcommand{\@pnumwidth}{2.6em}
+\renewcommand{\@tocrmarg}{4.0em plus 1fil}
+\renewcommand*\l@part[2]{%
+  \ifnum \c@tocdepth >-2\relax
+    \addpenalty{-\@highpenalty}%
+    \addvspace{2.25em \@plus\p@}%
+    \setlength\@tempdima{3em}%
+    \begingroup
+      \parindent \z@ \rightskip \@tocrmarg
+      \parfillskip -\rightskip
+      {\leavevmode
+       \large \bfseries #1\hfill
+       \hb@xt@\@pnumwidth{\hss #2%
+                          \kern-\p@\kern\p@}}\par
+       \nobreak
+         \global\@nobreaktrue
+         \everypar{\global\@nobreakfalse\everypar{}}%
+    \endgroup
+  \fi}
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip 1.0em \@plus\p@
+    \setlength\@tempdima{1.5em}%
+    \begingroup
+      \parindent \z@ \rightskip \@tocrmarg
+      \parfillskip -\rightskip
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      #1\nobreak\hfill
+      \nobreak\hb@xt@\@pnumwidth{\hss #2%
+                                 \kern-\p@\kern\p@}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
 
 % Gentle Royal Octavo line-breaking and ragged-right display section headings
 \iftetralogy@loose
