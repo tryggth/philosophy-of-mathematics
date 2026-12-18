@@ -11,7 +11,7 @@ Every theory we watched come together in Part II—Rota’s incidence algebras, 
 
 Every once in a long while, however, a concrete problem arrives that refuses to yield inside *any* existing wing of the courthouse. You cannot solve it by pruning an unused hypothesis from an old lemma, because no lemma comes close. You cannot solve it by minting a quick ideal space inside your current discipline, because the problem straddles two disciplines whose foundational definitions flatly contradict each other’s habits.
 
-In 1949 (77 BM), André Weil handed twentieth-century mathematics precisely such a problem. Solving it required a twenty-five-year architectural campaign led by Alexander Grothendieck—a campaign spanning roughly ten thousand pages of foundational treatises (*Éléments de géométrie algébrique* and *Séminaire de géométrie algébrique*, launched around 66 BM / 1960)—that tore up the nineteenth-century definition of a geometric space root and branch.
+In 1949 (77 BM), André Weil handed twentieth-century mathematics precisely such a problem. Solving it required a twenty-five-year architectural campaign led by Alexander Grothendieck—a campaign spanning roughly ten thousand pages of foundational treatises (*Éléments de géométrie algébrique* and *Séminaire de géométrie algébrique*, launched around 1960 (66 BM))—that tore up the nineteenth-century definition of a geometric space root and branch.
 
 To understand what changes when theory building scales up from a workshop module to a cathedral, we need to see how Grothendieck composed the exact same Part II operators at architectural scale: reversing premature quotienting by welcoming algebra’s discarded "error terms" back inside the walls, applying a relativization operator ($\mathsf{Relativize}$) to replace isolated objects with relative maps over a universal arithmetic base, and applying a radical $\mathsf{Prune}$ to detach "open neighborhood" from literal subsets altogether. And then we must inspect the innermost chapel of Grothendieck’s cathedral—the theory of *pure motives*—where the rising sea hit a shelf of flint that still stands unproved after more than sixty years.
 
@@ -35,7 +35,7 @@ Weil saw immediately *why* the numbers would have to match *if* a missing theore
 
 If only finite-clock geometry possessed genuine *cohomology* vector spaces $H^k$—dual linear invariants measuring global obstructions to patching local data, behaving like Poincaré’s topological Betti spaces, Lefschetz’s trace formula would explain Weil’s discrete counts in one stroke.
 
-There was just one decisive catch: inside classical algebraic geometry as practiced in 77 BM, *no such spaces or cohomology groups could exist.* Every time geometers tried to define topological open sets on an algebraic variety over $\mathbb{F}_p$, the topology was so coarse and brittle that every cohomology group came out completely wrong. Classical algebraic geometry was locked out of Weil’s room by three self-inflicted architectural walls.
+There was just one decisive catch: inside classical algebraic geometry as practiced in 1949 (77 BM), *no such spaces or cohomology groups could exist.* Every time geometers tried to define topological open sets on an algebraic variety over $\mathbb{F}_p$, the topology was so coarse and brittle that every cohomology group came out completely wrong. Classical algebraic geometry was locked out of Weil’s room by three self-inflicted architectural walls.
 
 ## First Reform: Un-Barring Algebra’s "Nilpotent Errors"
 
@@ -55,17 +55,17 @@ In classical variety theory, a geometric space is nothing more than its bare set
 
 For half a century after David Hilbert proved his Nullstellensatz ("zero-locus theorem"), geometers treated nilpotent elements as annoying algebraic dust—an "imperfection" of ring ideals that blocked a clean one-to-one dictionary with point sets—and dutifully *monster-barred* them. Whenever an algebraic construction produced a ring $R$ containing nilpotents, variety theorists took its *radical quotient* $R / \sqrt{0}$, ruthlessly setting every nilpotent $\epsilon = 0$ to keep functions determined by bare point values.
 
-Look at the geometric crime committed when you erase $\epsilon^2 = 0$, however. Where does Equation B ($x^2 = 0$) actually come from in everyday geometry? Intersect the flat horizontal axis $y = 0$ with the upward-curving parabola $y = x^2$. Substituting $y = 0$ into $y = x^2$ hands you $x^2 = 0$. Geometrically, the line $y = 0$ does not cross the parabola at a clean angle; it kisses the parabola *tangentially*, merging two nearby intersection points $(+\sqrt{t}, t)$ and $(-\sqrt{t}, t)$ into a single *double point* as $t \to 0$, remembering the horizontal tangent direction along which they collided.
+Consider the geometric crime committed when you erase $\epsilon^2 = 0$, however. Where does Equation B ($x^2 = 0$) actually come from in everyday geometry? Intersect the flat horizontal axis $y = 0$ with the upward-curving parabola $y = x^2$. Substituting $y = 0$ into $y = x^2$ hands you $x^2 = 0$. Geometrically, the line $y = 0$ does not cross the parabola at a clean angle; it kisses the parabola *tangentially*, merging two nearby intersection points $(+\sqrt{t}, t)$ and $(-\sqrt{t}, t)$ into a single *double point* as $t \to 0$, remembering the horizontal tangent direction along which they collided.
 
 Erase nilpotents, and a tangent collision ($x^2 = 0$) becomes indistinguishable from a transverse crossing ($x = 0$). Multiplicity vanishes; conservation of intersection numbers breaks; and infinitesimal tangent vectors have nowhere to live inside the space.
 
-Grothendieck’s first reform in 66 BM reversed that fifty-year premature quotient overnight. Instead of collapsing rings down to $R / \sqrt{0}$ to fit bare sets of maximal-ideal points, Grothendieck refused to decategorify nilpotent structure away, building his *affine schemes* $\operatorname{Spec}(R)$ out of *every* commutative ring $R$ with identity—nilpotents and all.
+Grothendieck’s first reform in 1960 (66 BM) reversed that fifty-year premature quotient overnight. Instead of collapsing rings down to $R / \sqrt{0}$ to fit bare sets of maximal-ideal points, Grothendieck refused to decategorify nilpotent structure away, building his *affine schemes* $\operatorname{Spec}(R)$ out of *every* commutative ring $R$ with identity—nilpotents and all.
 
 For the underlying points of $\operatorname{Spec}(R)$, Grothendieck replaced maximal ideals $\mathfrak{m}$ with *prime ideals* $\mathfrak{p} \subsetneq R$ (proper ideals satisfying $ab \in \mathfrak{p} \implies a \in \mathfrak{p}$ or $b \in \mathfrak{p}$). Why prime ideals instead of maximal ideals? Because if $f : A \to B$ is *any* ring homomorphism, pulling back a maximal ideal $f^{-1}(\mathfrak{m})$ can fail to stay maximal (check the inclusion $\mathbb{Z} \hookrightarrow \mathbb{Q}$: $(0)$ is maximal in the field $\mathbb{Q}$, yet its pullback $(0)$ in $\mathbb{Z}$ is prime, not maximal), whereas pulling back a prime ideal $f^{-1}(\mathfrak{p})$ *always* stays prime. Prime ideals cleared the functorial composition gate that maximal ideals failed. (Even better, non-maximal prime ideals automatically supply "generic points" representing whole irreducible curves and surfaces alongside ordinary closed points.)
 
 Crucially, Grothendieck attached to every open region of $\operatorname{Spec}(R)$ a *structure sheaf* $\mathcal{O}_{\operatorname{Spec}(R)}$ carrying the *full un-pruned ring* $R$ (and its localizations)—preserving nilpotents $\epsilon^2 = 0$ intact. Inside $\operatorname{Spec}\bigl(k[x]/(x^2)\bigr)$, there is still only one physical point on the map, yet its local coordinate ring $k[\epsilon]/(\epsilon^2)$ remembers first-order derivatives $f(a + \epsilon) = f(a) + f'(a)\epsilon$ algebraically.
 
-Look back at Gelfand in Chapter 3 versus Grothendieck here. In *semisimple* commutative Banach algebras like Wiener’s Fourier ring, nilpotents were absent and maximal ideals sufficed to invert waves. In arithmetic geometry, welcoming nilpotent "fuzz" back inside the charter turned static point sets into spaces carrying built-in calculus and intersection multiplicities.
+Contrast Gelfand in Chapter 3 with Grothendieck here. In *semisimple* commutative Banach algebras like Wiener’s Fourier ring, nilpotents were absent and maximal ideals sufficed to invert waves. In arithmetic geometry, welcoming nilpotent "fuzz" back inside the charter turned static point sets into spaces carrying built-in calculus and intersection multiplicities.
 
 ## Second Reform: Relativizing the World Over $\operatorname{Spec}(\mathbb{Z})$
 
@@ -113,7 +113,7 @@ Around 1958–1963 (68 BM to 63 BM), inspired by Jean-Pierre Serre’s insight o
 
 Where in sheaf theory or cohomology did anyone actually use the fact that an open neighborhood $U$ is a literal *subset* $U \subseteq X$?
 
-Look back at Chapter 1’s typed interfaces and Chapter 3’s $\mathsf{Prune}$ operator. Performing a radical $\mathsf{Prune}$ on the literal subset inclusion $U \subseteq X$ reveals that gluing local functions together or measuring topological obstructions via Čech coverings uses only three structural ingredients:
+Recall Chapter 1’s typed interfaces and Chapter 3’s $\mathsf{Prune}$ operator. Performing a radical $\mathsf{Prune}$ on the literal subset inclusion $U \subseteq X$ reveals that gluing local functions together or measuring topological obstructions via Čech coverings uses only three structural ingredients:
 
 Maps $U_i \to X$ ("patches mapping onto regions of $X$"),
 
@@ -129,11 +129,11 @@ With the *étale site* installed in place of subsets, Michael Artin, Alexander G
 
 ## The Unfinished Vault: Pure Motives and Conjectural Gates
 
-Yet the manner in which Deligne finished the proof in 53 BM left Grothendieck himself deeply disappointed—exposing one of the deepest structural boundaries in all of theory building.
+Yet the manner in which Deligne finished the proof in 1973 (53 BM) left Grothendieck himself deeply disappointed—exposing one of the deepest structural boundaries in all of theory building.
 
 By the mid-1960s, mathematicians suddenly possessed *too many* cohomology theories for algebraic varieties. Over $\mathbb{C}$ sat topological Betti cohomology (over $\mathbb{Q}$) and smooth differential de Rham cohomology; over every prime $\ell \neq p$ sat a *different* $\ell$-adic étale cohomology vector space $H^k_{\text{ét}}(X, \mathbb{Q}_\ell)$; over characteristic $p$ itself sat crystalline cohomology. Remarkably, all of these widely different constructions gave the *exact same Betti dimensions* and the *exact same characteristic polynomials*.
 
-Just as Hassler Whitney looked at matrix independence and graph forests in 91 BM and saw one hidden matroid underneath, Grothendieck realized that all these cohomology theories had to be shadow projections ("realizations") of a single universal arithmetic treasury sitting behind every algebraic variety: the category of *pure motives*.
+Just as Hassler Whitney looked at matrix independence and graph forests in 1935 (91 BM) and saw one hidden matroid underneath, Grothendieck realized that all these cohomology theories had to be shadow projections ("realizations") of a single universal arithmetic treasury sitting behind every algebraic variety: the category of *pure motives*.
 
 How did Grothendieck set out to construct pure motives directly from algebraic varieties $X$ and $Y$?
 
@@ -153,9 +153,9 @@ Choice B (Homological Equivalence $\sim_{\text{hom}}$): Declare a cycle zero whe
 
 To make Choice A and Choice B coincide—to certify that Künneth projectors are algebraic, that homological equivalence equals numerical equivalence, and that intersection pairings obey Lefschetz/Hodge positivity—Grothendieck isolated two explicit missing pillars in 1968 (58 BM): the *Standard Conjectures on Algebraic Cycles*.
 
-Look at the date on the calendar today, in the opening years After Mathocalypse: more than half a century later, outside low dimensions and special cases like abelian varieties, Grothendieck’s Standard Conjectures remain completely open.
+Check the date on the calendar today, in the opening years After Mathocalypse: more than half a century later, outside low dimensions and special cases like abelian varieties, Grothendieck’s Standard Conjectures remain completely open.
 
-Deligne succeeded in 53 BM precisely because he found an ingenious detour around the unfinished vault of the Standard Conjectures—using the already-verified lower floors of schemes and étale cohomology while sidestepping pure motives altogether. Later architects—Vladimir Voevodsky, Marc Levine, and Fabien Morel in the 1990s (around 1996 / 30 BM)—built vast triangulated categories of *mixed motives* and $\mathbb{A}^1$-homotopy theory that captured huge swaths of motivic behavior unconditionally, yet the full heart of Grothendieck’s dream still waits on unproved cycle gates (such as the Hodge, Tate, and Beilinson–Soulé conjectures).
+Deligne succeeded in 1973 (53 BM) precisely because he found an ingenious detour around the unfinished vault of the Standard Conjectures—using the already-verified lower floors of schemes and étale cohomology while sidestepping pure motives altogether. Later architects—Vladimir Voevodsky, Marc Levine, and Fabien Morel in the 1990s, around 1996 (30 BM)—built vast triangulated categories of *mixed motives* and $\mathbb{A}^1$-homotopy theory that captured huge swaths of motivic behavior unconditionally, yet the full heart of Grothendieck’s dream still waits on unproved cycle gates (such as the Hodge, Tate, and Beilinson–Soulé conjectures).
 
 ## Verified Cathedrals versus Conjectural Shells
 
@@ -169,4 +169,4 @@ Notice something subtle that pure logic misses: a conjectural shell is *not* wor
 
 Yet even Grothendieck’s verified cathedrals—for all their sweeping redrawing of points, nilpotents, relative maps, and sites—kept one ancient contract completely untouched. Walk into EGA or SGA on any page, and the landlord’s background logic is still *classical logic* inside set theory: every proposition $P$ is either true or false ($P \lor \neg P$), and if assuming $d \neq 0$ leads to a contradiction, then $d$ must equal $0$.
 
-What happens when a mathematical dream—calculating derivatives with non-degenerate square-zero infinitesimals ($d^2 = 0$ with $\neg(D = \{0\})$) on *every* smooth space, keeping compact spaces constructive without the Axiom of Choice, or elevating isomorphism into native equality—cannot live under classical logic at all? Answering that question requires separating vertical shifts of the ambient foundation, which charge a calculable logical customs tariff, from horizontal bridges that link intact classical empires through a dual group.
+What happens when a mathematical dream—calculating derivatives with non-degenerate square-zero infinitesimals ($d^2 = 0$ with $\neg(D = \{0\})$) on *every* smooth space, keeping compact spaces constructive without the Axiom of Choice, or elevating isomorphism into native equality—cannot live under classical logic at all? Answering that question requires separating cross-fiber shifts of the ambient foundation, which charge a calculable logical customs tariff, from horizontal cross-border spans that link intact classical empires through a dual group.

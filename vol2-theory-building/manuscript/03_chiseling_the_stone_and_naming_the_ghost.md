@@ -99,7 +99,7 @@ With a single stroke of $\mathsf{Prune}$, Rota chiseled away global meets and jo
 
 In centipede surgery, deleting matroid exchange destroyed eleven entrances and broke the core theorems.
 
-In Rota’s pruning, deleting lattice meets and joins left the entire algebraic machinery of convolution, $\zeta$, and $\mu$ *100 percent intact*, simplified the middle-floor charter, and threw the doors wide open to every finite poset, causal order, and truncated hierarchy in discrete mathematics. (Where lattice joins *do* genuinely participate—such as proving Weisner’s shortcut identity $\sum_{x \vee a = y} \mu(0, x) = 0$ (for $a \gt 0$) inside geometric lattices—Rota kept them cleanly upstairs as specialized theorems rather than locking the front gate with them.)
+In Rota’s pruning, deleting lattice meets and joins left the entire algebraic machinery of convolution, $\zeta$, and $\mu$ *100 percent intact*, simplified the middle-floor charter, and threw the doors wide open to every finite poset, causal order, and truncated hierarchy in discrete mathematics. Where lattice joins *do* genuinely participate—such as proving Weisner’s shortcut identity $\sum_{x \vee a = y} \mu(0, x) = 0$ for $a \gt 0$ inside geometric lattices—Rota kept them cleanly upstairs as specialized theorems rather than locking the front gate with them.
 
 Look too at how Rota’s unified room instantly explains the mystery of the three pockets. Compute $\mu(x, y)$ using the single recursion $\mu(x, y) = -\sum_{x \le z \lt y} \mu(x, z)$ on each poset’s intervals $[x, y]$:
 
@@ -121,7 +121,7 @@ Generations of rigorous mathematicians recoiled from umbral manipulation in horr
 
 Between 1970 and 1978 (56 BM to 48 BM), working with Ronald Mullin, Andrew Odlyzko, and Steven Roman, Rota asked a simple architectural question: instead of scolding combinatorialists for lowering exponents into subscripts, what legal object is that index-lowering procedure secretly describing?
 
-Look at the space $k[z]$ of ordinary polynomials $p(z) = c_0 + c_1 z + c_2 z^2 + \dots + c_n z^n$ in a genuine indeterminate variable $z$. What is a rule that eats any polynomial $p(z)$, replaces $1$ with $B_0$, replaces $z$ with $B_1$, replaces $z^2$ with $B_2$, and extends linearly across sums? In elementary linear algebra, such a rule has a completely unimpeachable name: it is a *linear functional* $L : k[z] \to k$ living in the dual vector space $k[z]^*$. Specify $L$ uniquely on the basis of powers by declaring:
+Consider the space $k[z]$ of ordinary polynomials $p(z) = c_0 + c_1 z + c_2 z^2 + \dots + c_n z^n$ in a genuine indeterminate variable $z$. What is a rule that eats any polynomial $p(z)$, replaces $1$ with $B_0$, replaces $z$ with $B_1$, replaces $z^2$ with $B_2$, and extends linearly across sums? In elementary linear algebra, such a rule has a completely unimpeachable name: it is a *linear functional* $L : k[z] \to k$ living in the dual vector space $k[z]^*$. Specify $L$ uniquely on the basis of powers by declaring:
 
 $$L(z^n) = B_n \qquad \text{for every } n = 0, 1, 2, \dots$$
 
@@ -193,7 +193,7 @@ Therefore, an element $f \in A$ has an inverse inside $A$ *if and only if* it be
 
 Now feed Wiener’s 1932 Fourier algebra $W$ into Gelfand’s finished room and count the lines:
 
-Let $\chi : W \to \mathbb{C}$ be any character in $\mathcal{M}(W)$, and set $z = \chi(e^{i \theta}) \in \mathbb{C}$.
+Take any character $\chi : W \to \mathbb{C}$ in $\mathcal{M}(W)$ and set $z = \chi(e^{i \theta}) \in \mathbb{C}$.
 
 Because characters automatically have norm at most $1$ ($\lvert \chi(x) \rvert \le \|x\|_W$), both $\lvert z \rvert = \lvert \chi(e^{i \theta}) \rvert \le \|e^{i \theta}\|_W = 1$ and $\lvert z^{-1} \rvert = \lvert \chi(e^{-i \theta}) \rvert \le \|e^{-i \theta}\|_W = 1$—forcing $\lvert z \rvert = 1$, so $z = e^{i \theta_0}$ for a unique angle $\theta_0$ on the ordinary unit circle.
 
@@ -217,7 +217,7 @@ Stand back and compare Rota’s 1964 combinatorics workshop with Gelfand’s 194
 
 *Structural blending* ($\mathsf{Blend}_{3/2}$) marries two distinct mathematical charters across a shared base and a compatibility law (Banach spaces and commutative rings joined by $\|xy\| \le \|x\|\|y\|$) so metric convergence and algebraic ideals reinforce each other.
 
-*Gated construction* manufactures quotients, convolution rings, or ideal spaces—succeeding *only* when a non-trivial well-definedness or non-collapse gate is discharged (local finiteness of $[x, y]$ in Rota; Liouville’s complex-plane theorem inside Gelfand–Mazur—try to run Gelfand–Mazur over the *real* numbers $\mathbb{R}$ instead of $\mathbb{C}$, and the gate breaks partially open to admit $\mathbb{C}$ and Hamilton’s non-commutative quaternions $\mathbb{H}$).
+*Gated construction* manufactures quotients, convolution rings, or ideal spaces—succeeding *only* when a non-trivial well-definedness or non-collapse gate is discharged, such as local finiteness of $[x, y]$ in Rota or Liouville’s complex-plane theorem inside Gelfand–Mazur. Try to run Gelfand–Mazur over the *real* numbers $\mathbb{R}$ instead of $\mathbb{C}$, and the gate breaks partially open to admit both $\mathbb{C}$ and Hamilton’s non-commutative quaternions $\mathbb{H}$.
 
 Yet our workshop tour is still missing a major source of mathematical law. Both Rota and Gelfand started from existing *mathematical structures and proofs*—lattices, polynomials, Fourier series—and reshaped their walls. What happens when a theory starts at the opposite end: when engineers or mathematicians possess a fast, working *algorithm* on the ground without knowing what abstract room it belongs to—or when a prized proof already sitting in the textbook is broken overnight by an unexpected counterexample?
 

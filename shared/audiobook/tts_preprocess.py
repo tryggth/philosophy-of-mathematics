@@ -242,21 +242,52 @@ def convert_texttt(inner: str) -> str:
 def _convert_alltt_block(body: str) -> str:
     s = body
     s = re.sub(r"\\\((.*?)\\\)", lambda m: verbalize_inline_math(m.group(1)), s, flags=re.S)
+    s = s.replace("ℚ", "Q").replace("ℕ", "N").replace("ℝ", "R").replace("↦", " maps to ")
     out_lines = []
     for raw_ln in s.splitlines():
         ln = raw_ln.strip()
         if not ln:
             continue
         if ln.startswith("--"):
-            out_lines.append(ln.lstrip("- ").strip())
+            txt = ln.lstrip("- ").strip().replace("(#eval)", "using hash eval").replace("#eval", "hash eval")
+            txt = txt.replace("(noncomputable the real numbers R)", "over the noncomputable real numbers R")
+            txt = txt.replace("(noncomputable R)", "over the noncomputable real numbers R")
+            out_lines.append(txt.rstrip(":"))
         elif ln.startswith("#eval"):
             parts = ln[5:].split("--", 1)
             expr = parts[0].strip().replace("/", " divided by ").replace(" - ", " minus ").replace(":", " in ")
             expr = re.sub(r"[()]", "", expr)
             comment = parts[1].strip() if len(parts) > 1 else ""
             out_lines.append(f"evaluate {expr}, {comment}" if comment else f"evaluate {expr}")
+        elif ln.startswith("theorem ") or ln.startswith(":="):
+            txt = ln
+            txt = re.sub(r"^theorem\s+[A-Za-z0-9_]+\s*:\s*", "theorem, ", txt)
+            txt = re.sub(
+                r"deriv\s*\(\s*fun\s+x\s*:\s*[^|]+?\|x\|\s*\)\s*0\s*=\s*0",
+                "the derivative of the absolute value of x at zero equals zero",
+                txt,
+            )
+            txt = txt.replace("|x|", "absolute value of x")
+            txt = txt.replace(":=", ", proved by ")
+            txt = txt.replace("/", " divided by ")
+            txt = txt.replace("=", " equals ")
+            txt = txt.replace(":", " in ")
+            txt = txt.replace("Real.log 0", "Real dot log of zero")
+            txt = txt.replace("Real.log", "Real dot log")
+            txt = txt.replace("deriv_zero_of_not_differentiableAt", "deriv zero of not differentiable at")
+            txt = txt.replace("div_zero 1", "div zero of one")
+            txt = txt.replace("div_zero", "div zero")
+            txt = txt.replace("log_zero", "log zero")
+            txt = txt.replace("...", "")
+            txt = re.sub(r"[()]", "", txt)
+            txt = txt.replace("_", " ").replace(".", " dot ")
+            txt = re.sub(r"\s+", " ", txt).strip().rstrip(",")
+            if txt.startswith(", proved by") and out_lines:
+                out_lines[-1] = out_lines[-1].rstrip(".") + txt
+            else:
+                out_lines.append(txt)
         else:
-            ln = ln.replace("|x|", "absolute value of x").replace("=", " equals ").replace(".", " dot ")
+            ln = ln.replace("|x|", "absolute value of x").replace("=", " equals ").replace(".", " dot ").replace("_", " ")
             out_lines.append(ln)
     return ". ".join(ln.rstrip(".") for ln in out_lines if ln) + "."
 
@@ -294,7 +325,7 @@ def convert_tex_fragment(raw: str) -> str:
     s = re.sub(r"(?m)(?<!\\)%.*$", "", s)
     s = unwrap_two_arg_macro(s, "texorpdfstring", choose_arg=1)
 
-    for m in ("label", "chaptermark", "sectionmark", "index", "metaphoranchor", "metaphorcallback"):
+    for m in ("label", "chaptermark", "sectionmark", "index", "metaphoranchor", "metaphorcallback", "microtypesetup"):
         s = strip_macro(s, m)
 
     s = re.sub(r"\\begin\{alltt\}(.*?)\\end\{alltt\}", lambda m: " " + _convert_alltt_block(m.group(1)) + " ", s, flags=re.S)
@@ -401,8 +432,13 @@ def parse_tex_unit(index: int, filepath: str, locks: List[Tuple[str, str]]) -> T
         if clean:
             segments.append({"type": seg_type, "text": clean, "normalized_text": norm, "tts_text": tts})
 
-    ch_m = re.search(r"\\chapter\*?\{([^}]+)\}", raw_tex)
-    m4b_title = convert_tex_fragment(ch_m.group(1)) if ch_m else slug
+    ch_m = re.search(r"\\chapter(\*?)\{([^}]+)\}", raw_tex)
+    if ch_m:
+        is_starred = (ch_m.group(1) == "*")
+        raw_title = convert_tex_fragment(ch_m.group(2))
+        m4b_title = raw_title if is_starred else f"Chapter {index}: {raw_title}"
+    else:
+        m4b_title = slug
     add_seg("chapter_title", m4b_title + ".")
 
     s = raw_tex
@@ -430,6 +466,13 @@ def parse_tex_unit(index: int, filepath: str, locks: List[Tuple[str, str]]) -> T
                 _, p = read_braced_arg(s, p)
             s = s[:i] + s[p:]
 
+    # Keep alltt blocks intact across internal blank lines before paragraph splitting
+    s = re.sub(
+        r"\\begin\{alltt\}(.*?)\\end\{alltt\}",
+        lambda m: r"\begin{alltt}" + "\n".join(ln for ln in m.group(1).splitlines() if ln.strip()) + r"\end{alltt}",
+        s,
+        flags=re.S,
+    )
     lines = [re.sub(r"(?<!\\)%.*$", "", ln) for ln in s.splitlines() if not re.match(r"^\s*%", ln)]
     blocks = [b.strip() for b in re.split(r"\n\s*\n", "\n".join(lines)) if b.strip()]
     for b in blocks:
@@ -491,7 +534,7 @@ def parse_markdown_unit(index: int, filepath: str, locks: List[Tuple[str, str]])
     # Keep fenced code blocks together before blank-line splitting
     raw_norm = re.sub(
         r"```[A-Za-z0-9_-]*\n(.*?)```",
-        lambda m: "\n" + " ".join(ln.strip() for ln in m.group(1).splitlines() if ln.strip()) + "\n",
+        lambda m: "\n" + _convert_alltt_block(m.group(1)) + "\n",
         raw_md,
         flags=re.S,
     )

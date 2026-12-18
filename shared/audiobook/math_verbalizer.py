@@ -106,12 +106,12 @@ DISPLAY_EXACT: Dict[str, str] = {
         "Theta maps pi-zero of F composed with G to pi-zero of F quotient-composed with pi-zero of G, "
         "whose obstruction scales with the automorphism group sizes of x."
     ),
-    r"\mathbb{T}_{\text{Div}} \xrightarrow{\;\mathsf{AntiUnify}_{\text{spec}}\text{ (Ward, 87~BM)}\;} \mathbb{T}_{\text{Lattice}} \\[4pt] \mathbb{T}_{\text{Lattice}} \xrightarrow{\;\substack{\mathsf{Reify}(\zeta, \mu) \circ \mathsf{Construct}_{|[x,y]|<\infty} \circ \mathsf{Prune} \\ \text{(Rota, 62~BM)}}\;} \mathbb{T}_{\text{IncAlg}} \\[4pt] \mathbb{T}_{\text{IncAlg}} \xrightarrow{\;\mathsf{Dualize}\text{ (Joni--Rota, 47~BM)}\;} \mathbb{T}_{\text{Bialg}} \\[4pt] \mathbb{T}_{\text{Prefabs}} \xrightarrow{\;\substack{\mathsf{Categorify}(\mathbb{B} \to \mathsf{FinSet})\text{ resolving }\Theta \\ \text{(Joyal, 45~BM)}}\;} \mathbb{T}_{\text{Species}} \\[4pt] \mathsf{Blend}_{3/2}(\mathbb{T}_{\text{Matroid}}, \mathbb{T}_{\text{ProjHodge}}) \xrightarrow[\text{11~BM, via }\mathbb{T}_{\text{IncAlg}}]{\text{Adiprasito--Huh--Katz}} \text{Log-Concavity} \in \Gamma_2": (
-        "Divisibility theory advances via Anti-Unify-spec under Ward in eighty-seven B.M. to lattice theory; "
-        "lattice theory advances via Prune, locally finite Construct, and Reify of zeta and mu under Rota in sixty-two B.M. to incidence algebras; "
-        "incidence algebras bridge via Dualize under Joni and Rota in forty-seven B.M. to combinatorial bialgebras; "
-        "Prefabs lift via Categorify resolving the commutator Theta under Joyal in forty-five B.M. to combinatorial species; "
-        "and Blend three-halves of matroids and projective Hodge theory under Adiprasito, Huh, and Katz in eleven B.M. delivers log-concavity inside Gamma-two."
+    r"\mathbb{T}_{\text{Div}} \xrightarrow{\;\mathsf{AntiUnify}_{\text{spec}}\text{ (Ward, 1939)}\;} \mathbb{T}_{\text{Lattice}} \\[4pt] \mathbb{T}_{\text{Lattice}} \xrightarrow{\;\substack{\mathsf{Reify}(\zeta, \mu) \circ \mathsf{Construct}_{|[x,y]|<\infty} \circ \mathsf{Prune} \\ \text{(Rota, 1964)}}\;} \mathbb{T}_{\text{IncAlg}} \\[4pt] \mathbb{T}_{\text{IncAlg}} \xrightarrow{\;\mathsf{Dualize}\text{ (Joni--Rota, 1979)}\;} \mathbb{T}_{\text{Bialg}} \\[4pt] \mathbb{T}_{\text{Prefabs}} \xrightarrow{\;\substack{\mathsf{Categorify}(\mathbb{B} \to \mathsf{FinSet})\text{ resolving }\Theta \\ \text{(Joyal, 1981)}}\;} \mathbb{T}_{\text{Species}} \\[4pt] \mathsf{Blend}_{3/2}(\mathbb{T}_{\text{Matroid}}, \mathbb{T}_{\text{ProjHodge}}) \xrightarrow[\text{2015, via }\mathbb{T}_{\text{IncAlg}}]{\text{Adiprasito--Huh--Katz}} \text{Log-Concavity} \in \Gamma_2": (
+        "Divisibility theory advances via Anti-Unify-spec under Ward in nineteen thirty-nine to lattice theory; "
+        "lattice theory advances via Prune, locally finite Construct, and Reify of zeta and mu under Rota in nineteen sixty-four to incidence algebras; "
+        "incidence algebras bridge via Dualize under Joni and Rota in nineteen seventy-nine to combinatorial bialgebras; "
+        "Prefabs lift via Categorify resolving the commutator Theta under Joyal in nineteen eighty-one to combinatorial species; "
+        "and Blend three-halves of matroids and projective Hodge theory under Adiprasito, Huh, and Katz in twenty fifteen delivers log-concavity inside Gamma-two."
     ),
     r"\mathcal{J}_{\text{TB}}(\mathbb{T}) &= \alpha \cdot \operatorname{Comp}(\Gamma_2 \mid \Gamma_1) + \beta \cdot \log \kappa_{\text{ess}}(\mathbb{T}) + \gamma \cdot \operatorname{Sharp}(\mathcal{M}_+, \mathcal{M}_-) \\ &\quad - \lambda \cdot \operatorname{Cost}(\Sigma, \Gamma_1, \mathcal{G}_{\text{gate}}) - \mu \cdot \mathcal{C}_{\text{transfer}}(\mathcal{L})": (
         "J of T-B evaluated on a theory T equals alpha times deductive compression of Gamma-two given Gamma-one, "
@@ -120,9 +120,8 @@ DISPLAY_EXACT: Dict[str, str] = {
         "minus lambda times charter maintenance cost of Sigma, Gamma-one, and G-gate, "
         "minus mu times border transfer tariff C-transfer of L."
     ),
-    r"\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}, \\[4pt] \int f\bigl(g(x)\bigr)\, \frac{dg}{dx}\, dx = \int f(u)\, du": (
-        "d y over d x equals d y over d u times d u over d x; "
-        "and the integral of f of g of x times d g over d x, d x, equals the integral of f of u, d u."
+    r"\int f\bigl(g(x)\bigr)\, \frac{dg}{dx}\, dx = \int f(u)\, du": (
+        "the integral of f of g of x times d g over d x, d x, equals the integral of f of u, d u."
     ),
     # Volume III (Intuition)
     r"W(x) = \sum_{n=0}^{\infty} a^n \cos(b^n \pi x)": (

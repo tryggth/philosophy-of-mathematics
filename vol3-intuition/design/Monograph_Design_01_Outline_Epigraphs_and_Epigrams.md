@@ -1,6 +1,6 @@
 # Monograph Design 01: Eleven-Unit Outline, Census Anchors, Epigraphs & Epigrams
 
-*(Synchronized to the as-built 11-unit v1.1 manuscript `vol3-intuition/manuscript/00_*.md`–`10_*.md` in Work Order `009`.)*
+*(Synchronized to the as-built 11-unit v1.2 manuscript `vol3-intuition/manuscript/00_*.md`–`10_*.md` in Work Order `010`.)*
 
 ## [1]. Format & Structural Proportions
 
@@ -10,7 +10,7 @@ Method of Argument: Third-person analytical mathematical philosophy. Every chapt
 
 ---
 
-## [2]. Prologue Empirical Anchors ("Five Measurements Behind the Veil")
+## [2]. Prologue Empirical Anchors ("Five Paradoxes Behind the Veil")
 
 To establish empirical weight immediately alongside the Prologue's five-office historical collision (without duplicating *Theory Building*'s theory-demography censuses or importing Volume IV field logs), five public measurements frame the terrain:
 
@@ -26,7 +26,7 @@ To establish empirical weight immediately alongside the Prologue's five-office h
 
 ### Prologue — `00_prologue_one_word_five_offices.md`
 - **Heading:** `#### Prologue: One Word, Five Offices`
-- **Core Mathematical, Historical & Cognitive Arc:** Five incompatible invocations of "intuition" across four centuries (Descartes 1628, Poincaré May 1908, Hilbert June 4, 1925 / pub. 1926, van der Waerden on Noether 1935, `0 AM` totalization audit `1 / 0 = 0`); Hadamard's wastebasket, Rota's "Light Bulb Mistake," and developmental compilation disguising historical drift; Five Measurements Behind the Veil & `BM`/`AM` charter; The Map Ahead across Parts I–IV and the Epilogue.
+- **Core Mathematical, Historical & Cognitive Arc:** Five incompatible invocations of "intuition" across four centuries (Descartes 1628, Poincaré May 1908, Hilbert June 4, 1925 / pub. 1926, van der Waerden on Noether 1935, `0 AM` totalization audit `1 / 0 = 0`); Hadamard's wastebasket, Rota's "Light Bulb Mistake," and developmental compilation disguising historical drift; Five Paradoxes Behind the Veil & `BM`/`AM` charter; The Map Ahead across Parts I–IV and the Epilogue.
 - **Verbatim Historical Epigraph:** *"Now, there are not only successes but also failures, and the reasons for failures would be at least as important to know."* — Jacques Hadamard, *An Essay on the Psychology of Invention in the Mathematical Field* (1945)
 - **Authorial Distilled Epigram:** *Four centuries of mathematicians have argued over how much to trust intuition while quietly changing which job the word names.*
 
@@ -43,7 +43,7 @@ To establish empirical weight immediately alongside the Prologue's five-office h
 
 #### Chapter 2 — `02_expulsion_and_the_three_smugglers.md`
 - **Heading:** `#### Chapter 2: Expulsion and the Three Smugglers`
-- **Core Mathematical, Historical & Cognitive Arc:** Office II: Frege's $135{,}664 + 37{,}863 = 173{,}527$, unpicturable zero, and Basic Law V collapse; Hans Hahn's 1933 *"Die Krise der Anschauung"* expulsion manifesto; twentieth-century foundations smuggling intuition back under three mutually incompatible charters—Brouwer's temporal two-ity & Uniform Continuity Theorem, Gödel's "data of the second kind" colliding with Levy–Solovay (1967) and his conflicting 1970 continuum drafts, and Hilbert's finite strokes pinned strictly below PRA (before $2^x$) by Charles Parsons (plus Hale–Wright generality critique & Williamson/Boghossian regress).
+- **Core Mathematical, Historical & Cognitive Arc:** Office II (*Restricted Foundational Warrant and the Finitary Floor*, c. 1907–1939, audited through Lévy–Solovay and Parsons): Frege's $135{,}664 + 37{,}863 = 173{,}527$, unpicturable zero, and Basic Law V collapse; Hans Hahn's 1933 *"Die Krise der Anschauung"* expulsion manifesto; twentieth-century foundations smuggling intuition back under three mutually incompatible charters—Brouwer's temporal two-ity & Uniform Continuity Theorem, Gödel's "data of the second kind" colliding with Levy–Solovay (1967) and his conflicting 1970 continuum drafts, and Hilbert's finite strokes pinned strictly below PRA (before $2^x$) by Charles Parsons (plus Hale–Wright generality critique & Williamson/Boghossian regress).
 - **Verbatim Historical Epigraph:** *"Because intuition turned out to be deceptive in so many instances, and because propositions that had been accounted true by intuition were repeatedly proved false by logic, mathematicians became more and more sceptical of the validity of intuition."* — Hans Hahn, *"Die Krise der Anschauung"* (1933)
 - **Authorial Distilled Epigram:** *Evict intuition through the front gate of logic, and foundations will rehire it at the side door under three incompatible charters—only one of which survives even to tally marks, and none past exponentiation.*
 
@@ -77,7 +77,7 @@ To establish empirical weight immediately alongside the Prologue's five-office h
 
 #### Chapter 6 — `06_suppression_system_3_and_the_tenth_dimension.md`
 - **Heading:** `#### Chapter 6: Suppression, System 3, and the Tenth Dimension`
-- **Core Mathematical, Historical & Cognitive Arc:** Mundurucu spherical triangle flexibility vs. flat-space schooling entrenchment; Efraim Fischbein's developmental *primary vs. secondary intuitions* paired with Shtulman–Valcarcel speeded-reasoning latencies and prefrontal Go/No-Go and Stroop inhibitory gating; De Bock's linearity trap (Cardano & de Méré's dice), and Auslander/Gold/Schlimm's critique of Lakoff–Núñez (circular $e^{i\pi}+1=0$ & Aczel hypersets); Kahneman–Klein high-validity feedback conditions (Simon/Gobet 50k–100k templates & fractionated expertise); Terence Tao's three developmental stages, David Bessis's *System 3* error-collision loop, and David Tall's local-straightness & Takagi blancmange microscope; Four Worked System 3 Crossings: (1) High-D convex balls ($n=5$ volume peak, 99.4% outer-shell mass, $n=10$ protruding orthant sphere $(\sqrt{n}-1)/2 \gt 1$, Ball's Busemann–Petty corner note, Milman–Ball spiky starfish); (2) $p$-adic strong triangle inequality, every-point-center clopen balls, $\sum k\cdot k! = -1$, & Bruhat–Tits prefix trees; (3) Oxtoby's $\mathbb{R}=M\sqcup N$ meager/null split, Banach–Mazurkiewicz–Hunt 2-prevalence of nowhere-differentiable curves, & von Neumann group amenability in $\mathrm{SO}(3)$; (4) Borel–Kolmogorov meridian $\cos\phi$ Jacobian ($0.5000$ vs. $0.2929$), Berkson $-0.50$ collider, & Diaconis–Freedman finite without-replacement negative covariance vs. infinite de Finetti.
+- **Core Mathematical, Historical & Cognitive Arc:** Mundurucu spherical triangle flexibility vs. flat-space schooling entrenchment; Efraim Fischbein's developmental *primary vs. secondary intuitions* paired with Shtulman–Valcarcel speeded-reasoning latencies and prefrontal Go/No-Go and Stroop inhibitory gating; De Bock's linearity trap (Cardano & de Méré's dice), and Auslander/Gold/Schlimm's critique of Lakoff–Núñez (circular $e^{i\pi}+1=0$ & Aczel hypersets); Kahneman–Klein high-validity feedback conditions (Simon/Gobet 50k–100k templates & fractionated expertise); Terence Tao's three developmental stages, David Bessis's *System 3* error-collision loop, and David Tall's local-straightness & Takagi blancmange microscope; Three Laboratories Spanning Four Structural Crossings: (1) High-D convex balls ($n=5$ volume peak, 99.4% outer-shell mass, $n=10$ protruding orthant sphere $(\sqrt{n}-1)/2 \gt 1$, Ball's Busemann–Petty corner note, Milman–Ball spiky starfish); (2) $p$-adic strong triangle inequality, every-point-center clopen balls, $\sum k\cdot k! = -1$, & Bruhat–Tits prefix trees; (3) Oxtoby's $\mathbb{R}=M\sqcup N$ meager/null split, Banach–Mazurkiewicz–Hunt 2-prevalence of nowhere-differentiable curves, & von Neumann group amenability in $\mathrm{SO}(3)$; (4) Borel–Kolmogorov meridian $\cos\phi$ Jacobian ($0.5000$ vs. $0.2929$), Berkson $-0.50$ collider, & Diaconis–Freedman finite without-replacement negative covariance vs. infinite de Finetti.
 - **Verbatim Historical Epigraph:** *"The point of rigour is not to destroy all intuition; instead, it should be used to destroy bad intuition while clarifying and elevating good intuition."* — Terence Tao, *"There's more to mathematics than rigour and proofs"* (2007)
 - **Authorial Distilled Epigram:** *Formal training never deletes our three-dimensional childhood priors; it wires an inhibitory gate in front of them and uses formal proof snags to compile new simulators where old bodies cannot walk.*
 

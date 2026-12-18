@@ -61,7 +61,8 @@
   outer=0.75in,
   top=0.85in,
   bottom=0.90in,
-  headheight=14pt
+  headheight=14pt,
+  footskip=32pt
 ]{geometry}
 
 % -----------------------------------------------------------------------------
@@ -75,6 +76,8 @@
 \RequirePackage{emptypage}
 \RequirePackage{epigraph}
 \RequirePackage{makeidx}
+\RequirePackage[titles]{tocloft}
+\RequirePackage{accsupp}
 \RequirePackage[hidelinks]{hyperref}
 
 \makeindex
@@ -108,43 +111,26 @@
   \renewcommand{\headrulewidth}{0pt}%
 }
 
-% Royal Octavo TOC spacing & ragged-right wrapping (prevents page-number column collisions)
-\renewcommand{\@pnumwidth}{2.6em}
-\renewcommand{\@tocrmarg}{4.0em plus 1fil}
-\renewcommand*\l@part[2]{%
-  \ifnum \c@tocdepth >-2\relax
-    \addpenalty{-\@highpenalty}%
-    \addvspace{2.25em \@plus\p@}%
-    \setlength\@tempdima{3em}%
-    \begingroup
-      \parindent \z@ \rightskip \@tocrmarg
-      \parfillskip -\rightskip
-      {\leavevmode
-       \large \bfseries #1\hfill
-       \hb@xt@\@pnumwidth{\hss #2%
-                          \kern-\p@\kern\p@}}\par
-       \nobreak
-         \global\@nobreaktrue
-         \everypar{\global\@nobreakfalse\everypar{}}%
-    \endgroup
-  \fi}
-\renewcommand*\l@chapter[2]{%
-  \ifnum \c@tocdepth >\m@ne
-    \addpenalty{-\@highpenalty}%
-    \vskip 1.0em \@plus\p@
-    \setlength\@tempdima{1.5em}%
-    \begingroup
-      \parindent \z@ \rightskip \@tocrmarg
-      \parfillskip -\rightskip
-      \leavevmode \bfseries
-      \advance\leftskip\@tempdima
-      \hskip -\leftskip
-      #1\nobreak\hfill
-      \nobreak\hb@xt@\@pnumwidth{\hss #2%
-                                 \kern-\p@\kern\p@}\par
-      \penalty\@highpenalty
-    \endgroup
-  \fi}
+% Royal Octavo TOC spacing & fixed-box baseline alignment (prevents dropped page numbers & column collisions)
+\cftsetpnumwidth{2.4em}
+\cftsetrmarg{3.2em}
+\setlength{\cftpartnumwidth}{2.4em}
+\setlength{\cftchapnumwidth}{2.0em}
+\setlength{\cftsecindent}{2.0em}
+\setlength{\cftsecnumwidth}{2.8em}
+\renewcommand{\cftpartfont}{\large\bfseries}
+\renewcommand{\cftpartpagefont}{\large\bfseries}
+\renewcommand{\cftpartleader}{\nobreak\hfill}
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\nobreak\hfill}
+\renewcommand{\cftsecdotsep}{\cftdotsep}
+\renewcommand{\cftbeforepartskip}{2.0em \@plus 2pt}
+\renewcommand{\cftbeforechapskip}{0.95em \@plus 1pt}
+\renewcommand{\cftbeforesecskip}{0.15em \@plus 0.5pt}
+% Prevent orphan Part headings at bottom of TOC pages
+\let\tetralogy@orig@l@part\l@part
+\renewcommand*\l@part[2]{\tetralogy@orig@l@part{#1}{#2}\nobreak}
 
 % Gentle Royal Octavo line-breaking and ragged-right display section headings
 \iftetralogy@loose
@@ -180,8 +166,15 @@
 % Clean unspaced em-dash allowing safe line-breaks after the dash
 \newcommand{\emdash}{\nobreak\hspace{0pt}---\hspace{0pt}}
 
-% Hook-above accent for Vietnamese "Bao" in T1 fontenc without extra packages
-\newcommand{\hookabove}[1]{\leavevmode\vbox{\offinterlineskip\ialign{\hfil##\hfil\cr\tiny\raisebox{-0.2ex}{?}\cr\noalign{\vskip -0.35ex}#1\cr}}}
+% Vector hook-above (Vietnamese hoi) accent for "Bao" in T1 Palatino with Unicode ActualText (zero ?, zero Type 3)
+\providecommand{\hookabove}[1]{%
+  \leavevmode%
+  \BeginAccSupp{method=hex,unicode,ActualText=1EA3}%
+  \setbox0=\hbox{#1}%
+  \rlap{\raisebox{\dimexpr\ht0 + 0.55pt\relax}{\hbox to \wd0{\hss\pdfliteral{q 0.45 w 1 J 1 j -1.05 1.85 m -1.05 2.60 1.00 2.65 1.00 1.75 c 1.00 1.10 0.00 0.95 0.00 0.45 c 0.00 0.05 l S Q}\hss}}}%
+  #1%
+  \EndAccSupp{}%
+}
 
 % Section with compact running header (sets \firstmark cleanly without altering TOC)
 \newcommand{\secwithmark}[2]{%

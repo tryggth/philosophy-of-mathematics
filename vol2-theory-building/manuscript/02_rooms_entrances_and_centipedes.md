@@ -42,7 +42,7 @@ Here is the first way to enter Whitney’s room—through *Door 1 (Independent S
 
 **(I3) Augmentation:** Whenever $A$ and $B$ are both independent sets and $B$ has strictly more elements than $A$ ($\lvert A \rvert \lt \lvert B \rvert$), there exists at least one element $e$ sitting inside $B \setminus A$ that can be added to $A$ while keeping $A \cup \{e\}$ independent.
 
-Look at rule (I3). From that single augmentation requirement, it follows immediately that no maximal independent set can ever get "stuck" at a smaller size than another maximal independent set—because if $\lvert A \rvert \lt \lvert B \rvert$, rule (I3) hands you an element of $B$ that enlarges $A$.
+Notice what rule (I3) enforces. From that single augmentation requirement, it follows immediately that no maximal independent set can ever get "stuck" at a smaller size than another maximal independent set—because if $\lvert A \rvert \lt \lvert B \rvert$, rule (I3) hands you an element of $B$ that enlarges $A$.
 
 Now walk around the corner of Whitney’s building. Suppose a colleague cares nothing about small independent sets and wants to specify the structure solely by listing its maximal skeletons—its *bases* $\mathcal{B}$. That opens *Door 2 (Bases)*: a non-empty family $\mathcal{B}$ of subsets of $E$ satisfying a single symmetric swapping rule known as the *basis-exchange axiom*:
 
@@ -88,7 +88,7 @@ Contrast that trivial repainting with translating between *Door 3 (Circuits)* an
 
 Call two presentations *essentially distinct entrances* only when passing from one charter to the other requires genuinely traversing the substantive theorems of the theory rather than applying surface logical negations or variable renamings.
 
-Measured by this strict architectural standard, barren theories almost always have *one* entrance. Write down one of the $1,390$-odd unnamed magma laws from the 1 BM Equational Theories census—say, Equation 1480, $x = (y \diamond x) \diamond (x \diamond (x \diamond z))$—and ask how many genuinely distinct mathematical vocabularies converge on it from geometry, optimization, topology, and calculus. Only one: the bare equation itself. Its shorter neighbor, Equation 168, $x = (y \diamond x) \diamond (x \diamond z)$, did earn a name—Trevor Evans’s 1967 and Donald Knuth’s 1970 *central groupoid* law—precisely because directed graphs with a unique walk of length two between every ordered pair of vertices and $(0, 1)$-matrices satisfying $A^2 = J$ independently open doors into it.
+Measured by this strict architectural standard, barren theories almost always have *one* entrance. Write down one of the $1,390$-odd unnamed magma laws from the 2025 (1 BM) Equational Theories census—say, Equation 1480, $x = (y \diamond x) \diamond (x \diamond (x \diamond z))$—and ask how many genuinely distinct mathematical vocabularies converge on it from geometry, optimization, topology, and calculus. Only one: the bare equation itself. Its shorter neighbor, Equation 168, $x = (y \diamond x) \diamond (x \diamond z)$, did earn a name—Trevor Evans’s 1967 and Donald Knuth’s 1970 *central groupoid* law—precisely because directed graphs with a unique walk of length two between every ordered pair of vertices and $(0, 1)$-matrices satisfying $A^2 = J$ independently open doors into it.
 
 Now count the essentially distinct entrances into the great hubs of mathematics:
 
@@ -108,7 +108,7 @@ Philosophers of mathematical practice have circled this same structural divide u
 
 Now let us pick up the saw and perform the centipede experiment directly on Whitney’s matroid charter.
 
-Look back at Door 1: a finite ground set $E$ equipped with a non-empty family $\mathcal{I}$ of subsets closed downward under taking subsets—rules (I1) and (I2)—plus the augmentation rule (I3). Suppose an ambitious generalizer looks at (I3) and objects: *"Why restrict ourselves to independence systems obeying augmentation? Think how many more discrete problems obey (I1) and (I2) alone. In any graph, the vertex subsets containing no two adjacent nodes—called stable sets—are non-empty and closed downward, yet they violate augmentation. Let us delete (I3) and found the grander, strictly more general theory of Abstract Independence Systems."*
+Return to Door 1: a finite ground set $E$ equipped with a non-empty family $\mathcal{I}$ of subsets closed downward under taking subsets—rules (I1) and (I2)—plus the augmentation rule (I3). Suppose an ambitious generalizer looks at (I3) and objects: *"Why restrict ourselves to independence systems obeying augmentation? Think how many more discrete problems obey (I1) and (I2) alone. In any graph, the vertex subsets containing no two adjacent nodes—called stable sets—are non-empty and closed downward, yet they violate augmentation. Let us delete (I3) and found the grander, strictly more general theory of Abstract Independence Systems."*
 
 Mathematicians actually have a well-established geometric name for a finite family obeying (I1) and (I2) alone: an *abstract simplicial complex*. As raw data containers for gluing triangles and tetrahedra together in topology, simplicial complexes are completely respectable objects. As a direct replacement for matroid theory’s algebraic and combinatorial engine, however, watch what happens the instant we saw through rule (I3) on the tiniest non-trivial test case in mathematics.
 

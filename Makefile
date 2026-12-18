@@ -101,11 +101,11 @@ m4b-vol1:
 
 m4b-vol2:
 	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol2-theory-building/latex --out-dir build/vol2-theory-building/speech_scripts --strict-digits
-	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol2-theory-building/speech_scripts --work-dir build/vol2-theory-building/audio --out-m4b dist/Theory_Building_v1.1.m4b --title "Theory Building" --author "Jim Walters" --album "Philosophy of Mathematics, Volume II"
+	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol2-theory-building/speech_scripts --work-dir build/vol2-theory-building/audio --out-m4b dist/Theory_Building_v1.2.m4b --title "Theory Building" --author "Jim Walters" --album "Philosophy of Mathematics, Volume II"
 
 m4b-vol3:
 	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol3-intuition/latex --out-dir build/vol3-intuition/speech_scripts --strict-digits
-	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol3-intuition/speech_scripts --work-dir build/vol3-intuition/audio --out-m4b dist/Intuition_v1.1.m4b --title "Intuition" --author "Jim Walters" --album "Philosophy of Mathematics, Volume III"
+	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol3-intuition/speech_scripts --work-dir build/vol3-intuition/audio --out-m4b dist/Intuition_v1.2.m4b --title "Intuition" --author "Jim Walters" --album "Philosophy of Mathematics, Volume III"
 
 m4b-vol4:
 	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol4-steering/manuscript --out-dir build/vol4-steering/speech_scripts --strict-digits
