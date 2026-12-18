@@ -3,9 +3,10 @@ SHELL := /bin/bash
 PYTHON := python3
 PDFLATEX := pdflatex -interaction=nonstopmode -halt-on-error
 SHARED_TEX := $(CURDIR)/shared/latex//:
+COVER_DIR ?= build/covers
 POM_BUS_DIR ?= /mnt/chromeos/GoogleDrive/MyDrive/philosophy-of-mathematics-bus
 
-.PHONY: help bus-check queue-status lint lint-strict redteam-vol2 pdf-vol1 pdf-vol2 pdf-vol3 pdf-vol4 \
+.PHONY: help bus-check queue-status lint lint-strict redteam-vol2 covers pdf-vol1 pdf-vol2 pdf-vol3 pdf-vol4 \
         m4b-vol1 m4b-vol2 m4b-vol3 m4b-vol4 manifest clean
 
 help:
@@ -15,8 +16,9 @@ help:
 	@echo "  make lint          - Run tetralogy_lint.py (report-only across all 55 units in Vols I-III)"
 	@echo "  make lint-strict   - Assert 0 errors and 0 advisory warnings across all 55 units"
 	@echo "  make redteam-vol2  - Run Volume II baseline lint & Elephant-Goldfish readiness audit"
-	@echo "  make pdf-vol{1..4} - Compile Royal Octavo Palatino PDF into build/<vol>/"
-	@echo "  make m4b-vol{1..4} - Preprocess TTS scripts & build chaptered M4B into dist/"
+	@echo "  make covers        - Generate deterministic SVG/PDF/PNG covers into $(COVER_DIR)/"
+	@echo "  make pdf-vol{1..4} - Generate cover & compile Royal Octavo Palatino PDF into build/<vol>/"
+	@echo "  make m4b-vol{1..4} - Preprocess TTS scripts & build chaptered M4B with cover into dist/"
 	@echo "  make manifest      - Generate SHA-256 inventory manifest in build/MANIFEST.sha256"
 	@echo "  make clean         - Remove local build/ and dist/ artifacts"
 
@@ -57,7 +59,11 @@ redteam-vol2:
 		vol2-theory-building/manuscript vol2-theory-building/latex
 	@echo "Volume II baseline ready for Elephant-Goldfish clean-room audit (see shared/redteam/ELEPHANT_GOLDFISH_PROTOCOL.md)."
 
+covers:
+	PYTHONHASHSEED=0 $(PYTHON) shared/covers/build_covers.py --out-dir $(COVER_DIR) --volume all
+
 pdf-vol1:
+	PYTHONHASHSEED=0 $(PYTHON) shared/covers/build_covers.py --out-dir $(COVER_DIR) --volume vol1
 	@mkdir -p build/vol1-conjecture
 	cd vol1-conjecture/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol1-conjecture main.tex
 	cd vol1-conjecture/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol1-conjecture main.tex
@@ -67,6 +73,7 @@ pdf-vol1:
 	@echo "Built build/vol1-conjecture/main.pdf"
 
 pdf-vol2:
+	PYTHONHASHSEED=0 $(PYTHON) shared/covers/build_covers.py --out-dir $(COVER_DIR) --volume vol2
 	@mkdir -p build/vol2-theory-building
 	cd vol2-theory-building/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol2-theory-building main.tex
 	cd vol2-theory-building/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol2-theory-building main.tex
@@ -76,6 +83,7 @@ pdf-vol2:
 	@echo "Built build/vol2-theory-building/main.pdf"
 
 pdf-vol3:
+	PYTHONHASHSEED=0 $(PYTHON) shared/covers/build_covers.py --out-dir $(COVER_DIR) --volume vol3
 	@mkdir -p build/vol3-intuition
 	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
 	cd vol3-intuition/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol3-intuition main.tex
@@ -96,16 +104,19 @@ pdf-vol4:
 	cd vol4-steering/latex && TEXINPUTS="$(SHARED_TEX)" $(PDFLATEX) -output-directory=../../build/vol4-steering main.tex
 
 m4b-vol1:
+	PYTHONHASHSEED=0 $(PYTHON) shared/covers/build_covers.py --out-dir $(COVER_DIR) --volume vol1
 	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol1-conjecture/latex --out-dir build/vol1-conjecture/speech_scripts --strict-digits
-	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol1-conjecture/speech_scripts --work-dir build/vol1-conjecture/audio --out-m4b dist/Conjecture_v1.m4b --title "Conjecture: How Unsolved Problems Begin, Endure, and End" --album "Conjecture"
+	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol1-conjecture/speech_scripts --work-dir build/vol1-conjecture/audio --out-m4b dist/Conjecture_v1.1.m4b --title "Conjecture: How Unsolved Problems Begin, Endure, and End" --author "James F. Walters" --album "Philosophy of Mathematics, Volume I" --cover $(COVER_DIR)/vol1_cover_1400.png
 
 m4b-vol2:
+	PYTHONHASHSEED=0 $(PYTHON) shared/covers/build_covers.py --out-dir $(COVER_DIR) --volume vol2
 	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol2-theory-building/latex --out-dir build/vol2-theory-building/speech_scripts --strict-digits
-	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol2-theory-building/speech_scripts --work-dir build/vol2-theory-building/audio --out-m4b dist/Theory_Building_v1.2.m4b --title "Theory Building" --author "Jim Walters" --album "Philosophy of Mathematics, Volume II"
+	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol2-theory-building/speech_scripts --work-dir build/vol2-theory-building/audio --out-m4b dist/Theory_Building_v1.2.m4b --title "Theory Building" --author "James F. Walters" --album "Philosophy of Mathematics, Volume II" --cover $(COVER_DIR)/vol2_cover_1400.png
 
 m4b-vol3:
+	PYTHONHASHSEED=0 $(PYTHON) shared/covers/build_covers.py --out-dir $(COVER_DIR) --volume vol3
 	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol3-intuition/latex --out-dir build/vol3-intuition/speech_scripts --strict-digits
-	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol3-intuition/speech_scripts --work-dir build/vol3-intuition/audio --out-m4b dist/Intuition_v1.2.m4b --title "Intuition" --author "Jim Walters" --album "Philosophy of Mathematics, Volume III"
+	$(PYTHON) shared/audiobook/build_m4b.py --scripts-dir build/vol3-intuition/speech_scripts --work-dir build/vol3-intuition/audio --out-m4b dist/Intuition_v1.2.m4b --title "Intuition" --author "James F. Walters" --album "Philosophy of Mathematics, Volume III" --cover $(COVER_DIR)/vol3_cover_1400.png
 
 m4b-vol4:
 	$(PYTHON) shared/audiobook/tts_preprocess.py --input-dir vol4-steering/manuscript --out-dir build/vol4-steering/speech_scripts --strict-digits

@@ -28,6 +28,12 @@
 
 \begin{document}
 
+\IfFileExists{../../build/covers/vol3_cover_octavo.pdf}{%
+  \tetralogyfrontcover{../../build/covers/vol3_cover_octavo.pdf}%
+}{%
+  \tetralogyfrontcover{/tmp/pom-covers/vol3_cover_octavo.pdf}%
+}
+
 \frontmatter
 \maketitle
 \tableofcontents

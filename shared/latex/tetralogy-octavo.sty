@@ -78,7 +78,8 @@
 \RequirePackage{makeidx}
 \RequirePackage[titles]{tocloft}
 \RequirePackage{accsupp}
-\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{graphicx}
+\RequirePackage[hidelinks,pdfpagelayout=SinglePage]{hyperref}
 
 \makeindex
 
@@ -183,6 +184,33 @@
     \section{#2}%
   \endgroup
   \sectionmark{#1}%
+}
+
+% Full-bleed Royal Octavo vector front cover (Physical Page 1).
+% Ships edge-to-edge 442.08pt x 663.12pt cover PDF with PDF bookmark "Cover" and
+% unique Alph page numbering, then resets page=1 BEFORE \frontmatter so
+% \frontmatter's \cleardoublepage emits ZERO blank page and Physical Page 2 is
+% immediately the Interior Title Page (Roman i, recto) with zero interior shift.
+\newcommand{\tetralogyfrontcover}[1]{%
+  \IfFileExists{#1}{%
+    \begingroup
+      \pagenumbering{Alph}%
+      \hypersetup{pageanchor=false}%
+      \thispagestyle{empty}%
+      \pdfbookmark[0]{Cover}{cover}%
+      \AddToHookNext{shipout/background}{%
+        \put(0,-\paperheight){%
+          \includegraphics[width=\paperwidth,height=\paperheight]{#1}%
+        }%
+      }%
+      \null
+      \clearpage
+    \endgroup
+    \hypersetup{pageanchor=true}%
+    \setcounter{page}{1}%
+  }{%
+    \PackageWarningNoLine{tetralogy-octavo}{Cover PDF '#1' not found; compiling without front cover}%
+  }%
 }
 
 % Pedagogically load-bearing metaphor hooks (toggleable in draft audit mode)

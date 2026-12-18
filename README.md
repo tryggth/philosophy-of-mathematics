@@ -10,9 +10,9 @@ A four-volume analytical monograph series investigating mathematical knowledge, 
 
 | Volume | Title | Directory | Scope & Role | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Vol. I** | ***Conjecture:** How Unsolved Problems Begin, Endure, and End* | [`vol1-conjecture/`](vol1-conjecture/) | **The Targets** — how open mathematical claims originate, organize research communities, resist or yield to proof, and reshape their surroundings afterward. | v1 Published (199 pp. Royal Octavo PDF + M4B attached to GitHub Releases) |
-| **Vol. II** | ***Theory Building:** Architecture, Sight, and the Craft of Mathematics* | [`vol2-theory-building/`](vol2-theory-building/) | **The Architecture** — the structural grammar of pruning, reifying, gating, evicting ambient axioms, and paying border tariffs that turns scattered proofs into habitable edifices. | **v1.2 FINAL PRINT & AUDIOBOOK RELEASED** (11-unit manuscript + Royal Octavo LaTeX, `180 pp.`; 0 lint errors/warnings; `Theory_Building_v1.2.pdf` + 11-chapter `Theory_Building_v1.2.m4b` [`06:20:41`] staged on Drive bus) |
-| **Vol. III** | ***Intuition:** One Word, Five Offices* | [`vol3-intuition/`](vol3-intuition/) | **The Navigator** — strictly third-person historical, mathematical, neurocognitive, and formal-methods inquiry into the single plastic neurocognitive instrument and five distinct offices assigned to *intuition* across four centuries. | **v1.2 FINAL PRINT & AUDIOBOOK RELEASED** (11-unit manuscript + Royal Octavo LaTeX, `243 pp.`; 0 lint errors/warnings; `Intuition_v1.2.pdf` + 11-chapter `Intuition_v1.2.m4b` [`08:54:00`] staged on Drive bus) |
+| **Vol. I** | ***Conjecture:** How Unsolved Problems Begin, Endure, and End* | [`vol1-conjecture/`](vol1-conjecture/) | **The Targets** — how open mathematical claims originate, organize research communities, resist or yield to proof, and reshape their surroundings afterward. | **v1.1 COVERED PRINT & AUDIOBOOK RELEASED** (Royal Octavo PDF `200 pp.` with full-bleed deterministic SVG cover + 11-chapter `Conjecture_v1.1.m4b` [`07:05:17`] with embedded `1400×1400` cover staged on Drive bus) |
+| **Vol. II** | ***Theory Building:** Architecture, Sight, and the Craft of Mathematics* | [`vol2-theory-building/`](vol2-theory-building/) | **The Architecture** — the structural grammar of pruning, reifying, gating, evicting ambient axioms, and paying border tariffs that turns scattered proofs into habitable edifices. | **v1.2 COVERED PRINT & AUDIOBOOK RELEASED** (11-unit manuscript + Royal Octavo LaTeX, `181 pp.` with full-bleed deterministic SVG cover; 0 lint errors/warnings; `Theory_Building_v1.2.pdf` + 11-chapter `Theory_Building_v1.2.m4b` [`06:20:41`] with `1400×1400` cover staged on Drive bus) |
+| **Vol. III** | ***Intuition:** One Word, Five Offices* | [`vol3-intuition/`](vol3-intuition/) | **The Navigator** — strictly third-person historical, mathematical, neurocognitive, and formal-methods inquiry into the single plastic neurocognitive instrument and five distinct offices assigned to *intuition* across four centuries. | **v1.2 COVERED PRINT & AUDIOBOOK RELEASED** (11-unit manuscript + Royal Octavo LaTeX, `244 pp.` with full-bleed deterministic SVG cover; 0 lint errors/warnings; `Intuition_v1.2.pdf` + 11-chapter `Intuition_v1.2.m4b` [`08:54:00`] with `1400×1400` cover staged on Drive bus) |
 | **Vol. IV** | ***Steering*** | [`vol4-steering/`](vol4-steering/) | **Operational Agency** — first-person `0 AM` laboratory chronicles (referencing [`tryggth/incommensurate-cut`](https://github.com/tryggth/incommensurate-cut)), assimilation-speed brakes, pre-flight anti-centipeding vetoes, and adversarial oracle governance. | Charter & upstream source coordinates seeded |
 
 ---
@@ -28,7 +28,8 @@ philosophy-of-mathematics/
 │   └── attach-drive-release-asset.yml    # Cloud-to-cloud Drive -> GitHub Release asset sync
 ├── Makefile                              # Build, lint, red-team, PDF, M4B, and manifest targets
 ├── shared/
-│   ├── latex/tetralogy-octavo.sty        # Royal Octavo (6.14 x 9.21 in) Palatino style package
+│   ├── covers/build_covers.py            # Deterministic mathematical SVG/PDF/PNG cover generator
+│   ├── latex/tetralogy-octavo.sty        # Royal Octavo (6.14 x 9.21 in) Palatino style + front cover macro
 │   ├── editorial/
 │   │   ├── SERIES_REGISTRY.md            # Unified 33-epigraph & Primary-Home case-study ledger
 │   │   ├── LEXICAL_CONTRACT.md           # Unified lexical bans, BM/AM chronology & audio hygiene
@@ -79,7 +80,10 @@ make lint-strict
 # Inspect pending Drive bus work orders and report queue (use /runq or /drainq in agy)
 make queue-status
 
-# Compile Volume I, Volume II, or Volume III Royal Octavo PDFs into build/
+# Generate deterministic full-bleed Octavo PDF and 1400x1400 PNG covers into build/covers/
+make covers
+
+# Compile Volume I, Volume II, or Volume III covered Royal Octavo PDFs into build/
 make pdf-vol1
 make pdf-vol2
 make pdf-vol3
