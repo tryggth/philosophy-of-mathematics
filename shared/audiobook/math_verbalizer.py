@@ -131,6 +131,58 @@ DISPLAY_EXACT: Dict[str, str] = {
     r"f(x) = \sum_{n=0}^{\infty} a^n \cos(b^n \pi x)": (
         "f of x equals the sum from n equals zero to infinity of a to the n times cosine of b to the n pi x."
     ),
+    r"E(\texttt{|}) \;=\; \texttt{||}, \qquad E(x\texttt{|}) \;=\; E(x) * E(x) \qquad \bigl(x \mapsto 2^x\bigr),": (
+        "E of one stroke equals two strokes; and E of x followed by one stroke equals E of x concatenated with E of x, "
+        "encoding x maps to two to the x,"
+    ),
+    r"F \;=\; \text{PA} + \neg\operatorname{Con}(\text{PA}),": (
+        "F equals Peano Arithmetic plus not Con of Peano Arithmetic,"
+    ),
+    r"R(x) \;\equiv\; \exists f\,\bigl(x = \dot{\varepsilon}f(\varepsilon) \;\wedge\; \neg f(x)\bigr),": (
+        "R of x is defined as: there exists a concept f such that x equals the course-of-values of f, and not f of x,"
+    ),
+    r"\dot{\varepsilon}f(\varepsilon) = \dot{\alpha}g(\alpha) \;\equiv\; \forall x\,\bigl(f(x) \equiv g(x)\bigr).": (
+        "the course-of-values of f equals the course-of-values of g if and only if for all x, f of x is equivalent to g of x."
+    ),
+    r"D(u) \;=\; \iint \left[\left(\frac{\partial u}{\partial x}\right)^2 + \left(\frac{\partial u}{\partial y}\right)^2\right] dx\,dy.": (
+        "D of u equals the double integral of partial u over partial x squared, plus partial u over partial y squared, d x d y."
+    ),
+    r"J(\varphi) \;=\; \int_{-1}^{1} x^2 \bigl(\varphi'(x)\bigr)^2 \, dx.": (
+        "J of phi equals the integral from minus one to one of x squared times phi-prime of x squared, d x."
+    ),
+    r"\begin{aligned} 0 \;\le\; J(\varphi_\varepsilon) &\;\le\; \frac{1}{\bigl(\arctan(1/\varepsilon)\bigr)^2} \int_{-1}^{1} \frac{\varepsilon^2}{x^2 + \varepsilon^2}\,dx \\ &=\; \frac{2\varepsilon}{\arctan(1/\varepsilon)}. \end{aligned}": (
+        "zero is at most J of phi sub epsilon, which is at most one over arc-tangent of one over epsilon squared, "
+        "times the integral from minus one to one of epsilon squared over x squared plus epsilon squared d x, "
+        "which equals two epsilon over arc-tangent of one over epsilon."
+    ),
+    r"(g \circ f) \otimes (s \circ t) \;=\; (g \otimes s) \circ (f \otimes t).": (
+        "g composed with f, tensor s composed with t, equals g tensor s, composed with f tensor t."
+    ),
+    r"C_{\text{hyp}}(R) \;=\; 2\pi S \sinh(R / S) \;=\; \pi S \bigl(e^{R/S} - e^{-R/S}\bigr).": (
+        "C sub hyp of R equals two pi S times hyperbolic sine of R over S, "
+        "which equals pi S times e to the R over S minus e to the minus R over S."
+    ),
+    r"\int_{\pi/4}^{\pi/2} \cos\phi\,d\phi \;=\; 1 - \frac{\sqrt{2}}{2} \;\approx\; \mathbf{0.2929}.": (
+        "the integral from pi over four to pi over two of cosine phi d phi equals one minus root two over two, "
+        "approximately zero point two nine two nine."
+    ),
+    r"\lvert x + y \rvert_p \;\le\; \max\bigl(\lvert x \rvert_p,\, \lvert y \rvert_p\bigr), \\[3pt] \text{with strict equality whenever } \lvert x \rvert_p \neq \lvert y \rvert_p.": (
+        "the p-adic absolute value of x plus y is at most the maximum of the p-adic absolute values of x and y, "
+        "with strict equality whenever the p-adic absolute values of x and y are unequal."
+    ),
+    r"P \;=\; \text{``}5\text{ is a prime number''} \quad (\texttt{Nat.Prime 5}), \\[3pt] Q \;=\; \text{``}\sqrt{2}\text{ is irrational''} \quad (\texttt{Irrational (Real.sqrt 2)}).": (
+        "P equals: five is a prime number, coded as Nat dot Prime five; "
+        "and Q equals: the square root of two is irrational, coded as Irrational of Real dot sqrt two."
+    ),
+    r"\mathbb{P}(\text{verification failure}) \;\le\; \varepsilon_{\text{spec}} \;+\; \varepsilon_{\text{check}} \;+\; \varepsilon_{\text{TCB}}.": (
+        "the probability of verification failure is at most epsilon sub spec, plus epsilon sub check, plus epsilon sub T-C-B."
+    ),
+    r"\bigl\lvert 2\sigma(K) - \operatorname{slope}(K) \bigr\rvert \;\le\; c \cdot \operatorname{vol}(K) \cdot \operatorname{inj}(K)^{-3}.": (
+        "the absolute value of two sigma of K minus the slope of K is at most c times the volume of K times the injectivity radius of K to the minus three."
+    ),
+    r"H \;=\; \bigl\{(z_1, z_2, z_3) \in \mathbb{C}^3 \;:\; \lvert z_1 \rvert^2 + \lvert z_2 \rvert^2 - \lvert z_3 \rvert^2 = 1\bigr\}.": (
+        "H equals the set of triples z one, z two, z three in C cubed such that the modulus squared of z one, plus the modulus squared of z two, minus the modulus squared of z three, equals one."
+    ),
 }
 
 
@@ -156,6 +208,27 @@ INLINE_EXACT: Dict[str, str] = {
     r"\varepsilon-\delta": "epsilon-delta",
     r"\epsilon-\delta": "epsilon-delta",
     r"p": "p",
+    r"|": "one stroke",
+    r"||": "two strokes",
+    r"|||": "three strokes",
+    r"x \mapsto x\texttt{|}": "x maps to x followed by one stroke",
+    r"E(x\texttt{|}) = E(x) * E(x)": "E of x followed by one stroke equals E of x concatenated with E of x",
+    r"x_{65} = \texttt{||}\dots\texttt{|}": "x sub sixty-five equals a row of sixty-five tally strokes",
+    r"V^\perp": "V perp",
+    r"T^*M": "the cotangent bundle T upper-star M",
+    r"f^* \dashv f_*": "f upper-star is left adjoint to f lower-star",
+    r"\exists_f \dashv f^{-1}": "exists sub f is left adjoint to f inverse",
+    r"f_*": "f lower-star",
+    r"f_* : H_k(X) \to H_k(Y)": "f lower-star from H sub k of X to H sub k of Y",
+    r"(r_m)_{m=1}^{\infty}": "the sequence r sub m from m equals one to infinity",
+    r"\mathbb{F}_q[t]_{\lt n}": "F sub q of t of degree less than n",
+    r"h_m^\pm": "h sub m plus or minus",
+    r"\Omega_\pm\bigl(x^{1/2}\ln\ln\ln x / \ln x\bigr)": "Omega plus-or-minus of x to the one-half times triple natural log of x over natural log of x",
+    r"\varepsilon_{\text{spec}}": "epsilon sub spec",
+    r"\varepsilon_{\text{check}}": "epsilon sub check",
+    r"\varepsilon_{\text{TCB}}": "epsilon sub T-C-B",
+    r"\top": "top",
+    r"\infty : \text{WithTop } \mathbb{N}\infty": "infinity of type WithTop N infinity",
     # Volume II (Theory Building) core TB & domain symbols
     r"\pi : \mathbf{TB} \twoheadrightarrow \mathsf{Doc}": "pi from T-B onto Doc",
     r"\mathbf{TB}": "T-B",
@@ -268,6 +341,15 @@ def _verbalize_power(base: str, exp: str) -> str:
 def _fallback_inline(expr: str) -> str:
     s = expr.strip()
     s = re.sub(r"(\d)\{,\}(\d)", r"\1,\2", s)
+    s = s.replace(r"\%", " percent")
+    s = s.replace(r"^\circ", " degrees").replace(r"^{\circ}", " degrees")
+    s = s.replace(r"^\perp", " perp").replace(r"^{\perp}", " perp")
+    s = s.replace(r"^\pm", " plus-or-minus ").replace(r"_\pm", " plus-or-minus ")
+    s = s.replace(r"^\ast", " upper-star").replace(r"^*", " upper-star")
+    s = s.replace(r"_\ast", " lower-star").replace(r"_*", " lower-star")
+    s = s.replace(r"\texttt{|||}", " three strokes ").replace(r"\texttt{||}", " two strokes ").replace(r"\texttt{|}", " one stroke ")
+    s = s.replace("``", '"').replace("''", '"')
+    s = s.replace(":=", " is defined as ")
 
     for sp in (
         r"\,", r"\;", r"\!", r"\:", r"\quad", r"\qquad", r"\allowbreak",
@@ -288,13 +370,19 @@ def _fallback_inline(expr: str) -> str:
     s = s.replace(r"\not\subseteq", " is not a subset of ")
     s = s.replace(r"\not\le", " is not less than or equal to ")
     s = s.replace(r"\not\cong", " is not isomorphic to ")
+    s = s.replace(r"\nvdash", " does not prove ")
+    s = s.replace(r"\dashv", " is left adjoint to ")
     s = s.replace(r"\text{---}", " dash ")
 
     s = re.sub(r"\\pmod\{([^}]+)\}", lambda m: f" modulo {m.group(1)} ", s)
     s = re.sub(r"\\xrightarrow(?:\[[^\]]*\])?\{([^}]+)\}", lambda m: f" via {m.group(1)} to ", s)
 
     s = re.sub(r"\\mathbb\{([A-Za-z]+)\}", lambda m: m.group(1), s)
-    s = re.sub(r"\\mathbf\{([A-Za-z]+)\}", lambda m: "-".join(m.group(1)) if len(m.group(1)) <= 3 else m.group(1), s)
+    s = re.sub(
+        r"\\mathbf\{([^}]+)\}",
+        lambda m: "-".join(m.group(1)) if re.fullmatch(r"[A-Z]{2,3}", m.group(1)) else m.group(1),
+        s,
+    )
     s = re.sub(r"\\mathsf\{([A-Za-z]+)\}", lambda m: m.group(1), s)
     s = re.sub(r"\\mathcal\{([A-Za-z]+)\}", lambda m: f"script {m.group(1)}", s)
     s = re.sub(r"\\mathfrak\{([A-Za-z]+)\}", lambda m: m.group(1), s)
@@ -310,23 +398,31 @@ def _fallback_inline(expr: str) -> str:
     s = re.sub(r"\\ddot\{([^}]+)\}", lambda m: f"{m.group(1)}-double-dot", s)
     s = re.sub(r"\\dot\{([^}]+)\}", lambda m: f"{m.group(1)}-dot", s)
 
+    s = re.sub(r"\\int_\{([^}]+)\}\^\{([^}]+)\}", lambda m: f" the integral from {m.group(1)} to {m.group(2)} of ", s)
     s = re.sub(r"\\sum_\{([^}]+)\}\^\{([^}]+)\}", lambda m: f" the sum from {m.group(1)} to {m.group(2)} of ", s)
     s = re.sub(r"\\sum_\{([^}]+)\}\^([A-Za-z0-9\\]+)", lambda m: f" the sum from {m.group(1)} to {m.group(2)} of ", s)
     s = re.sub(r"\\sum_\{([^}]+)\}", lambda m: f" the sum over {m.group(1)} of ", s)
     s = re.sub(r"\\prod_\{([^}]+)\}\^\{([^}]+)\}", lambda m: f" the product from {m.group(1)} to {m.group(2)} of ", s)
     s = re.sub(r"\\prod_\{([^}]+)\}", lambda m: f" the product over {m.group(1)} of ", s)
 
+    s = re.sub(r"\\sqrt\[3\]\{([^}]+)\}", lambda m: f"the cube root of {m.group(1)}", s)
+    s = re.sub(r"\\sqrt\[([^]]+)\]\{([^}]+)\}", lambda m: f"the {m.group(1)}-th root of {m.group(2)}", s)
     s = re.sub(r"\\sqrt\{([^}]+)\}", lambda m: f"the square root of {m.group(1)}", s)
     s = re.sub(r"\\frac\{([^}]+)\}\{([^}]+)\}", lambda m: f"{m.group(1)} over {m.group(2)}", s)
     s = re.sub(r"\\binom\{([^}]+)\}\{([^}]+)\}", lambda m: f"{m.group(1)} choose {m.group(2)}", s)
 
+    s = re.sub(
+        r"\\lVert(.*?)\\rVert(?:_\{([^}]+)\}|_([A-Za-z0-9\\]+))?",
+        lambda m: f"the norm of {m.group(1)}" + (f" sub {m.group(2) or m.group(3)}" if (m.group(2) or m.group(3)) else ""),
+        s,
+    )
     s = re.sub(
         r"\\\|([^|]+)\\\|(?:_\{([^}]+)\}|_([A-Za-z0-9\\]+))?",
         lambda m: f"the norm of {m.group(1)}" + (f" sub {m.group(2) or m.group(3)}" if (m.group(2) or m.group(3)) else ""),
         s,
     )
     s = re.sub(r"\\Vert([^|\\]+)\\Vert", lambda m: f"the norm of {m.group(1)}", s)
-    s = re.sub(r"\\lvert(.*?)\\rvert", lambda m: f"the size of {m.group(1)}", s)
+    s = re.sub(r"\\lvert(.*?)\\rvert", lambda m: f"the absolute value of {m.group(1)}", s)
     s = re.sub(r"\b([A-Za-z])'", r"\1-prime", s)
 
     for g_cmd, g_word in GREEK.items():
@@ -348,8 +444,8 @@ def _fallback_inline(expr: str) -> str:
             lambda m: f"{m.group(1)} sub {m.group(2)} {ORDINAL_POW.get(m.group(3), 'to the ' + m.group(3))} ",
             s,
         )
-        s = re.sub(r"([A-Za-z0-9\-]+)_\{([^}]+)\}", lambda m: f"{m.group(1)} sub {m.group(2)} ", s)
-        s = re.sub(r"([A-Za-z0-9\-]+)_([A-Za-z0-9+\-]+)", lambda m: f"{m.group(1)} sub {m.group(2)} ", s)
+        s = re.sub(r"([A-Za-z0-9\)\]\-]+)_\{([^}]+)\}", lambda m: f"{m.group(1)} sub {m.group(2)} ", s)
+        s = re.sub(r"([A-Za-z0-9\)\]\-]+)_([A-Za-z0-9+\-]+)", lambda m: f"{m.group(1)} sub {m.group(2)} ", s)
         s = re.sub(r"([A-Za-z0-9\)\]\-]+)\^\{([^}]+)\}", lambda m: f"{_verbalize_power(m.group(1), m.group(2))} ", s)
         s = re.sub(r"([A-Za-z0-9\)\]\-]+)\^([A-Za-z0-9\*]+)", lambda m: f"{_verbalize_power(m.group(1), m.group(2))} ", s)
         s = re.sub(r"\s+([_^])", r"\1", s)
@@ -365,18 +461,18 @@ def _fallback_inline(expr: str) -> str:
         (r"\mapsto", " maps to "), (r"\longrightarrow", " to "), (r"\rightarrow", " to "),
         (r"\leftarrow", " from "), (r"\leftrightarrow", " corresponds to "),
         (r"\to", " approaches " if r"\to \infty" in expr else " to "),
-        (r"\infty", "infinity"), (r"\emptyset", "the empty set"),
+        (r"\infty", "infinity"), (r"\varnothing", "the empty set"), (r"\emptyset", "the empty set"),
         (r"\setminus", " minus "), (r"\backslash", " minus "),
         (r"\sqcup", " disjoint-union "), (r"\bigsqcup", " disjoint union over "),
         (r"\cup", " union "), (r"\cap", " intersect "),
         (r"\bigvee", " join over "), (r"\vee", " or "), (r"\wedge", " and "),
         (r"\cdots", " and so on "), (r"\dots", " and so on "), (r"\triangle", " triangle "),
-        (r"\int", " the integral of "),
+        (r"\iint", " the double integral of "), (r"\int", " the integral of "),
         (r"\subseteq", " is a subset of "), (r"\subset", " is a subset of "),
         (r"\notin", " is not in "), (r"\in", " in "),
         (r"\le", " is at most "), (r"\ge", " is at least "), (r"\ll", " is much less than "),
-        (r"\lt", " is less than "), (r"\gt", " is greater than "),
-        (r"\neq", " is not equal to "), (r"\ne", " is not equal to "),
+        (r"\gg", " is much greater than "), (r"\lt", " is less than "), (r"\gt", " is greater than "),
+        (r"\neq", " is not equal to "), (r"\neg", " not "), (r"\lnot", " not "),
         (r"\approx", " is approximately "), (r"\simeq", " is equivalent to "),
         (r"\sim", " is equivalent to "), (r"\equiv", " is congruent to "),
         (r"\cong", " is isomorphic to "), (r"\propto", " is proportional to "),
@@ -384,20 +480,37 @@ def _fallback_inline(expr: str) -> str:
         (r"\times", " times "), (r"\cdot", " times "), (r"\circ", " composed with "),
         (r"\oplus", " direct sum "), (r"\otimes", " tensor "), (r"\#", " connected sum "),
         (r"\mid", " divides "), (r"\pm", " plus or minus "), (r"\partial", " partial "),
+        (r"\nabla", " gradient "), (r"\angle", " angle "), (r"\perp", " perp "),
+        (r"\top", " top "), (r"\bot", " bottom "),
+        (r"\lfloor", " floor of "), (r"\rfloor", " "), (r"\lceil", " ceiling of "), (r"\rceil", " "),
         (r"\ell", " ell "), (r"\sum", " the sum "), (r"\prod", " the product "),
         (r"\ker", " kernel of "), (r"\dim", " dimension of "),
         (r"\gcd", " greatest common divisor of "), (r"\sup", " supremum of "),
         (r"\min", " minimum of "), (r"\max", " maximum of "), (r"\log", " log "),
-        (r"\ln", " natural log "), (r"\sin", " sine "), (r"\cos", " cosine "),
+        (r"\ln", " natural log "), (r"\arctan", " arc-tangent "), (r"\sinh", " hyperbolic sine "),
+        (r"\cosh", " hyperbolic cosine "), (r"\tanh", " hyperbolic tangent "),
+        (r"\sin", " sine "), (r"\cos", " cosine "), (r"\tan", " tangent "),
         (r"\exp", " exponential "), (r"\forall", " for all "), (r"\exists", " there exists "),
-        (r"\neg", " not "), (r"\land", " and "), (r"\lor", " or "),
+        (r"\land", " and "), (r"\lor", " or "),
         (r"\{", ""), (r"\}", ""),
     ]
     for old, new in repls:
-        s = s.replace(old, new)
+        if re.fullmatch(r"\\[A-Za-z]+", old):
+            s = re.sub(re.escape(old) + r"(?![A-Za-z])", new, s)
+        else:
+            s = s.replace(old, new)
+    s = re.sub(r"\\ne(?![A-Za-z])", " is not equal to ", s)
+
+    _NON_FN = {
+        "tensor", "with", "plus", "minus", "times", "over", "equals", "and", "or",
+        "to", "from", "of", "in", "is", "at", "least", "most", "than", "not",
+        "composed", "sum", "product", "integral", "by", "for", "all", "such", "that",
+    }
 
     def _fn_sub(m):
         fn = m.group(1).strip()
+        if fn.lower() in _NON_FN or fn.lower().split()[-1] in _NON_FN:
+            return m.group(0)
         args = [a.strip() for a in m.group(2).split(",")]
         return f"{fn} of {' and '.join(args)}"
 
@@ -411,9 +524,10 @@ def _fallback_inline(expr: str) -> str:
     s = re.sub(r"(\w)\+(\d)", r"\1 plus \2", s)
     s = re.sub(r"(\w)-(\d)", r"\1 minus \2", s)
     s = re.sub(r"(\d)-(\w)", r"\1 minus \2", s)
-    s = re.sub(r"\|([^|]+)\|", lambda m: f"the size of {m.group(1)}", s)
+    s = re.sub(r"\|([^|]+)\|", lambda m: f"the absolute value of {m.group(1)}", s)
 
     s = s.replace("{", "").replace("}", "").replace("/", " over ").replace("~", " ")
+    s = s.replace("^", " ").replace("_", " ").replace("|", " ")
     s = re.sub(r"\\[A-Za-z]+", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s

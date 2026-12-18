@@ -44,8 +44,9 @@ ACCENT_MAP: List[Tuple[str, str]] = [
     (r"\ss{}", "ss"),
     (r"\`{e}", "è"), (r"\`{a}", "à"), (r"\`e", "è"), (r"\`a", "à"),
     (r'\"{o}', "ö"), (r'\"{O}', "Ö"), (r'\"{u}', "ü"), (r'\"{U}', "Ü"),
-    (r'\"{a}', "ä"), (r'\"{A}', "Ä"), (r'\"o', "ö"), (r'\"O', "Ö"),
-    (r'\"u', "ü"), (r'\"U', "Ü"), (r'\"a', "ä"), (r'\"A', "Ä"),
+    (r'\"{a}', "ä"), (r'\"{A}', "Ä"), (r'\"{e}', "ë"), (r'\"{i}', "ï"),
+    (r'\"o', "ö"), (r'\"O', "Ö"), (r'\"u', "ü"), (r'\"U', "Ü"),
+    (r'\"a', "ä"), (r'\"A', "Ä"), (r'\"e', "ë"), (r'\"i', "ï"),
     (r"\H{o}", "ő"), (r"\H{O}", "Ő"), (r"\H{u}", "ű"),
     (r"\v{S}", "Š"), (r"\v{s}", "š"), (r"\v{C}", "Č"), (r"\v{c}", "č"),
     (r"\v{z}", "ž"), (r"\v{r}", "ř"), (r"\v{e}", "ě"), (r"\r{u}", "ů"),
@@ -58,7 +59,8 @@ ACCENT_MAP: List[Tuple[str, str]] = [
     (r"\d{t}", "ṭ"), (r"\d{T}", "Ṭ"),
     (r"\d{d}", "ḍ"), (r"\d{D}", "Ḍ"),
     (r"\k{e}", "ę"), (r"\k{a}", "ą"),
-    (r"\c{c}", "ç"), (r"\c{C}", "Ç"), (r"\~n", "ñ"),
+    (r"\c{c}", "ç"), (r"\c{C}", "Ç"), (r"\c{n}", "ņ"), (r"\c{N}", "Ņ"),
+    (r"\~n", "ñ"),
     (r"\^{e}", "ê"), (r"\^e", "ê"), (r"\^{a}", "â"), (r"\^a", "â"),
     (r"\^{o}", "ô"), (r"\^o", "ô"), (r"\^{i}", "î"), (r"\^i", "î"),
 ]
@@ -70,6 +72,7 @@ TEXTTT_MAP: Dict[str, str] = {
     "palomar-registry.org": "palomar dash registry dot org",
     "formal-conjectures": "formal conjectures",
     "miniF2F": "mini F-two-F",
+    "miniF2F-test": "mini F-two-F test",
     "free(x)": "free of x",
     "malloc": "mal-lock",
     "sorry": "sorry",
@@ -80,6 +83,58 @@ TEXTTT_MAP: Dict[str, str] = {
     "by_cases h : x = 0": "by cases h, x equals zero",
     "[x] := 42": "bracket x becomes forty-two",
     "[100] := 42": "bracket one hundred becomes forty-two",
+    "con-leche": "con-leche",
+    "nanoda": "nanoda",
+    "BEq+": "BEq+",
+    "[*]": "asterisk",
+    "@[simp]": "at-simp",
+    "1 / 0 = 0": "one divided by zero equals zero",
+    "1 / 0": "one divided by zero",
+    "1 / 2": "one half",
+    "2 - 3 = 0": "two minus three equals zero",
+    "Real.log 0 = 0": "Real dot log of zero equals zero",
+    "Real.log": "Real dot log",
+    "Real.sqrt 2": "Real dot square root of two",
+    "Nat.Prime 5": "Nat dot Prime five",
+    "p.Prime": "p dot Prime",
+    "p = 1": "p equals one",
+    "f7": "f-seven",
+    "g5": "g-five",
+    "g8": "g-eight",
+    "b2": "b-two",
+    "h6": "h-six",
+    "h7": "h-seven",
+    "g7": "g-seven",
+    "|": "one stroke",
+    "||": "two strokes",
+    "|||": "three strokes",
+    "|||||": "five strokes",
+    "||||||||||": "ten strokes",
+    "openai/math": "OpenAI slash math",
+    "Challenge.lean": "Challenge dot lean",
+    "YauCounterexample.lean": "Yau Counterexample dot lean",
+    "Lean.ofReduceBool": "Lean dot of Reduce Bool",
+    "Lean.collectAxioms": "Lean dot collect Axioms",
+    "Classical.choice": "Classical dot choice",
+    "Classical.em": "Classical dot excluded middle",
+    "Quot.sound": "Quot dot sound",
+    "v4.28.0+": "version four point twenty-eight point zero and up",
+    ".olean": "dot olean",
+    "apply?": "apply-question-mark",
+    "theorem ... : True := by trivial": "theorem colon True is defined by trivial",
+    "#check @theorem_name": "hash check at theorem name",
+    "#print axioms": "hash print axioms",
+    "0 = 1": "zero equals one",
+    "VI = VII + I": "six equals seven plus one",
+    "VII = VI + I": "seven equals six plus one",
+    "IV = III - I": "four equals three minus one",
+    "IV - III = I": "four minus three equals one",
+    "III = III + III": "three equals three plus three",
+    "III = III = III": "three equals three equals three",
+    "+": "plus",
+    "-": "minus",
+    "=": "equals",
+    "/": "slash",
 }
 
 
@@ -170,10 +225,64 @@ def decode_accents(s: str) -> str:
 
 
 def convert_texttt(inner: str) -> str:
-    norm = re.sub(r"\s+", " ", inner.strip()).replace(r"\_", "_")
+    cleaned = inner.replace(r"\allowbreak{}", "").replace(r"\allowbreak", "")
+    cleaned = cleaned.replace(r"\_", "_").replace(r"\#", "#")
+    norm = re.sub(r"\s+", " ", cleaned.strip())
     if norm in TEXTTT_MAP:
         return TEXTTT_MAP[norm]
-    return norm.replace("-", " ").replace("_", " ")
+    if re.fullmatch(r"\|+", norm):
+        return f"{len(norm)} strokes" if len(norm) > 1 else "one stroke"
+    out = norm.replace(":=", " defined as ").replace("@", "at ").replace("#", "hash ")
+    out = out.replace(" / ", " divided by ").replace("/", " slash ")
+    out = out.replace("[", "").replace("]", "")
+    out = out.replace("_", " ").replace("-", " ")
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def _convert_alltt_block(body: str) -> str:
+    s = body
+    s = re.sub(r"\\\((.*?)\\\)", lambda m: verbalize_inline_math(m.group(1)), s, flags=re.S)
+    out_lines = []
+    for raw_ln in s.splitlines():
+        ln = raw_ln.strip()
+        if not ln:
+            continue
+        if ln.startswith("--"):
+            out_lines.append(ln.lstrip("- ").strip())
+        elif ln.startswith("#eval"):
+            parts = ln[5:].split("--", 1)
+            expr = parts[0].strip().replace("/", " divided by ").replace(" - ", " minus ").replace(":", " in ")
+            expr = re.sub(r"[()]", "", expr)
+            comment = parts[1].strip() if len(parts) > 1 else ""
+            out_lines.append(f"evaluate {expr}, {comment}" if comment else f"evaluate {expr}")
+        else:
+            ln = ln.replace("|x|", "absolute value of x").replace("=", " equals ").replace(".", " dot ")
+            out_lines.append(ln)
+    return ". ".join(ln.rstrip(".") for ln in out_lines if ln) + "."
+
+
+def _convert_tabularx_block(block: str) -> List[str]:
+    m = re.search(r"\\begin\{tabularx\}\{[^}]*\}\{[^}]*\}(.*?)\\end\{tabularx\}", block, flags=re.S)
+    if not m:
+        return []
+    body = m.group(1)
+    body = re.sub(r"\\(?:toprule|midrule|bottomrule)\b", "", body)
+    body = re.sub(r"\\addlinespace(?:\[[^\]]*\])?", "", body)
+    raw_rows = [r.strip() for r in re.split(r"\\\\", body) if r.strip()]
+    if len(raw_rows) < 2:
+        return []
+    headers = [c.strip() for c in re.split(r"(?<!\\)&", raw_rows[0])]
+    segs = []
+    for row in raw_rows[1:]:
+        cells = [c.strip() for c in re.split(r"(?<!\\)&", row)]
+        if not any(cells):
+            continue
+        parts = [cells[0].rstrip(".")]
+        for h, c in zip(headers[1:], cells[1:]):
+            if c:
+                parts.append(f"{h}: {c.rstrip('.')}")
+        segs.append(". ".join(parts) + ".")
+    return segs
 
 
 # ---------------------------------------------------------------------------
@@ -185,18 +294,25 @@ def convert_tex_fragment(raw: str) -> str:
     s = re.sub(r"(?m)(?<!\\)%.*$", "", s)
     s = unwrap_two_arg_macro(s, "texorpdfstring", choose_arg=1)
 
-    for m in ("label", "chaptermark", "index", "metaphoranchor", "metaphorcallback"):
+    for m in ("label", "chaptermark", "sectionmark", "index", "metaphoranchor", "metaphorcallback"):
         s = strip_macro(s, m)
+
+    s = re.sub(r"\\begin\{alltt\}(.*?)\\end\{alltt\}", lambda m: " " + _convert_alltt_block(m.group(1)) + " ", s, flags=re.S)
+    s = re.sub(r"\\begin\{(?:quote|itemize|enumerate|center|minipage)\}(?:\{[^}]*\})?", " ", s)
+    s = re.sub(r"\\end\{(?:quote|itemize|enumerate|center|minipage)\}", " ", s)
+    s = re.sub(r"\\(?:item|small|footnotesize)\b", " ", s)
 
     s = re.sub(r"\\\$(\d[\d{,}.]*)", lambda m: m.group(1).replace("{,}", ",") + " dollars", s)
 
-    s = re.sub(r"(?<!\\)\\\[(.*?)(?<!\\)\\\]", lambda m: " " + verbalize_display_math(m.group(1)) + " ", s, flags=re.S)
+    # Display math environments BEFORE \[...\] so \\[4pt] inside gather* never splits
     s = re.sub(
         r"\\begin\{(align\*?|gather\*?|multline\*?|equation\*?)\}(.*?)\\end\{\1\}",
         lambda m: " " + verbalize_display_math(m.group(2)) + " ",
         s,
         flags=re.S,
     )
+    s = re.sub(r"(?<!\\)\\\[(.*?)(?<!\\)\\\]", lambda m: " " + verbalize_display_math(m.group(1)) + " ", s, flags=re.S)
+    s = re.sub(r"\\\((.*?)\\\)", lambda m: verbalize_inline_math(m.group(1)), s, flags=re.S)
     s = re.sub(r"(?<!\\)\$(.*?)(?<!\\)\$", lambda m: verbalize_inline_math(m.group(1)), s, flags=re.S)
     s = re.sub(r"[~\s]*\\cite(?:\[[^\]]*\])?\{[^}]+\}", "", s)
 
@@ -205,11 +321,14 @@ def convert_tex_fragment(raw: str) -> str:
         for cmd in ("term", "emph", "textsc", "textbf", "textit", "noindent"):
             s = unwrap_macro(s, cmd)
     s = s.replace(r"\noindent", "").replace(r"\itshape", "")
+    s = s.replace(r"\allowbreak{}", "").replace(r"\allowbreak", "")
+    s = s.replace(r"\S{}\S{}", "Sections ").replace(r"\S{}", "Section ").replace(r"\S ", "Section ")
+    s = s.replace(r"\textasciitilde{}", "approximately ").replace(r"\textasciitilde", "approximately ")
 
     s = s.replace(r"\LaTeX{}", "Lay-tech").replace(r"\LaTeX", "Lay-tech")
     s = s.replace(r"\TeX{}", "Tech").replace(r"\TeX", "Tech")
     s = s.replace(r"\emdash{}", " — ").replace(r"\emdash", " — ")
-    s = s.replace(r"\$", "$").replace(r"\%", " percent").replace(r"\&", "and")
+    s = s.replace(r"\$", "$").replace(r"\%", " percent").replace(r"\&", "and").replace(r"\#", "hash ")
     s = s.replace(r"\,", " ").replace(r"\ ", " ")
 
     s = decode_accents(s)
@@ -218,6 +337,11 @@ def convert_tex_fragment(raw: str) -> str:
     s = s.replace("--", "-")
     s = s.replace("``", '"').replace("''", '"')
     s = re.sub(r"`([^'\n]+)'", r"'\1'", s)
+    s = re.sub(r"\*", " star ", s)
+    s = re.sub(r"\s+\|\|\|\s+", " three strokes ", s)
+    s = re.sub(r"\s+\|\|\s+", " two strokes ", s)
+    s = re.sub(r"\s+\|\s+", " one stroke ", s)
+    s = s.replace("|", "")
 
     return _polish_spoken_punctuation(s)
 
@@ -296,7 +420,7 @@ def parse_tex_unit(index: int, filepath: str, locks: List[Tuple[str, str]]) -> T
         add_seg("authorial_epigram", ae_raw)
         s = s[:aepi_idx] + s[p2:]
 
-    for cmd in ("chapter*", "chapter", "chaptermark", "label"):
+    for cmd in ("chapter*", "chapter", "chaptermark", "sectionmark", "label"):
         s = strip_macro(s, cmd)
     for multi, n_args in ((r"\addcontentsline{", 3), (r"\markboth{", 2)):
         while multi in s:
@@ -309,22 +433,33 @@ def parse_tex_unit(index: int, filepath: str, locks: List[Tuple[str, str]]) -> T
     lines = [re.sub(r"(?<!\\)%.*$", "", ln) for ln in s.splitlines() if not re.match(r"^\s*%", ln)]
     blocks = [b.strip() for b in re.split(r"\n\s*\n", "\n".join(lines)) if b.strip()]
     for b in blocks:
-        if b.startswith(r"\secwithmark{"):
+        if r"\begin{tabularx}" in b:
+            for row_txt in _convert_tabularx_block(b):
+                add_seg("table_row", row_txt)
+        elif b.startswith(r"\secwithmark{"):
             _, p = read_braced_arg(b, len(r"\secwithmark"))
             title, end_p = read_braced_arg(b, p)
             add_seg("section_title", title)
             if b[end_p:].strip():
                 add_seg("paragraph", b[end_p:].strip())
-        elif re.match(r"^\\section\*?\{", b):
-            title, end_p = read_braced_arg(b, b.find("{"))
+        elif re.match(r"^\\section\*?(?:\[[^\]]*\])?\{", b):
+            m_sec = re.match(r"^\\section\*?(?:\[[^\]]*\])?", b)
+            title, end_p = read_braced_arg(b, m_sec.end())
             add_seg("section_title", title)
             if b[end_p:].strip():
                 add_seg("paragraph", b[end_p:].strip())
-        elif re.match(r"^\\subsection\*?\{", b):
-            title, end_p = read_braced_arg(b, b.find("{"))
+        elif re.match(r"^\\subsection\*?(?:\[[^\]]*\])?\{", b):
+            m_sub = re.match(r"^\\subsection\*?(?:\[[^\]]*\])?", b)
+            title, end_p = read_braced_arg(b, m_sub.end())
             add_seg("subsection_title", title)
             if b[end_p:].strip():
                 add_seg("paragraph", b[end_p:].strip())
+        elif r"\item " in b or b.startswith(r"\begin{itemize}") or b.startswith(r"\begin{enumerate}"):
+            parts = re.split(r"\\item\b", b)
+            for part in parts:
+                cleaned = re.sub(r"\\(?:begin|end)\{(?:itemize|enumerate)\}", "", part).strip()
+                if cleaned:
+                    add_seg("paragraph", cleaned)
         else:
             add_seg("paragraph", b)
 
