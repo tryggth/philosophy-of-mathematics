@@ -1,6 +1,7 @@
 # Philosophy of Mathematics (Tetralogy)
 
-**Author:** James F. Walters
+**Author:** James F. Walters  
+**Live Showcase:** [`https://tryggth.github.io/philosophy-of-mathematics/`](https://tryggth.github.io/philosophy-of-mathematics/) · **Downloads:** [GitHub Release `v1.2.0`](https://github.com/tryggth/philosophy-of-mathematics/releases/tag/v1.2.0)
 
 A four-volume analytical monograph series investigating mathematical knowledge, architecture, human intuition, and operational steering across the `0 AM` (*Mathocalypse*, Autumn 2026 CE) watershed—when formal proof manufacturing decoupled from human comprehension.
 
@@ -26,7 +27,12 @@ philosophy-of-mathematics/
 │   └── drainq/SKILL.md                   # Sequential drain-all Drive queue executor (/drainq)
 ├── .github/workflows/
 │   └── attach-drive-release-asset.yml    # Cloud-to-cloud Drive -> GitHub Release asset sync
-├── Makefile                              # Build, lint, red-team, PDF, M4B, and manifest targets
+├── Makefile                              # Build, lint, red-team, covers, site, PDF, M4B, and manifest targets
+├── site/
+│   ├── build_site.py                     # Deterministic static triptych builder (PDFs, 45s .m4a samples, og-card)
+│   ├── styles.css                        # Obsidian-vellum triptych styles & multi-state pointer physics
+│   ├── app.js                            # Hover/pin/touch/keyboard state machine & inline audio player
+│   └── verify_site.py                    # Headless Playwright Desktop & Mobile visual/affordance verifier
 ├── shared/
 │   ├── covers/build_covers.py            # Deterministic mathematical SVG/PDF/PNG cover generator
 │   ├── latex/tetralogy-octavo.sty        # Royal Octavo (6.14 x 9.21 in) Palatino style + front cover macro
@@ -80,8 +86,14 @@ make lint-strict
 # Inspect pending Drive bus work orders and report queue (use /runq or /drainq in agy)
 make queue-status
 
-# Generate deterministic full-bleed Octavo PDF and 1400x1400 PNG covers into build/covers/
+# Generate deterministic full-bleed Octavo PDF, 1400x1400 PNG covers, and og-card.png
 make covers
+
+# Build static triptych showcase (with inline SVG emblems, PDFs, 45s .m4a samples) into /tmp/pom-site-dist/
+make site
+
+# Deploy built showcase cleanly to the orphan gh-pages branch
+make deploy-site
 
 # Compile Volume I, Volume II, or Volume III covered Royal Octavo PDFs into build/
 make pdf-vol1

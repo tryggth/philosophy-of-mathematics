@@ -988,6 +988,127 @@ def render_svg_to_png(svg_path: Path, png_path: Path, width: int = 1400, height:
         raise RuntimeError("Neither rsvg-convert nor inkscape found on PATH.")
 
 
+def build_emblem_svg(vol_key: str) -> str:
+    """Return an inline responsive mathematical SVG emblem with zero text labels."""
+    pal = VOLUMES[vol_key]
+    body = "\n".join(ENGRAVERS[vol_key](160.0, 160.0, 142.0, pal))
+    return (
+        f'<svg class="emblem-svg emblem-{vol_key}" xmlns="http://www.w3.org/2000/svg" '
+        f'viewBox="0 0 320 320" aria-hidden="true" focusable="false">\n'
+        f"{body}\n"
+        f"</svg>"
+    )
+
+
+def build_favicon_svg() -> str:
+    """Return a deterministic 64x64 obsidian-and-gold compass/keystone diamond favicon."""
+    return "\n".join([
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">',
+        '  <rect width="64" height="64" rx="10" fill="#0E1117"/>',
+        '  <rect x="4.500" y="4.500" width="55.000" height="55.000" rx="7" fill="none" stroke="#D4A853" stroke-width="1.200" opacity="0.55"/>',
+        '  <polygon points="32.000,11.000 50.000,32.000 32.000,53.000 14.000,32.000" fill="none" stroke="#D4A853" stroke-width="2.000"/>',
+        '  <polygon points="32.000,19.000 42.000,32.000 32.000,45.000 22.000,32.000" fill="#D4A853" fill-opacity="0.18" stroke="#F4EFE6" stroke-width="1.400"/>',
+        '  <circle cx="32.000" cy="32.000" r="3.200" fill="#F4EFE6"/>',
+        "</svg>",
+        "",
+    ])
+
+
+def _extract_svg_inner(svg_doc: str) -> str:
+    """Extract inner children of an <svg ...>...</svg> string for safe nesting."""
+    start = svg_doc.find(">", svg_doc.find("<svg"))
+    end = svg_doc.rfind("</svg>")
+    if start < 0 or end < 0 or end <= start:
+        raise ValueError("Invalid SVG document structure.")
+    return svg_doc[start + 1 : end].strip()
+
+
+def build_og_card_svg() -> str:
+    """Build deterministic 1200x630 OpenGraph gallery triptych card SVG."""
+    W, H = 1200.0, 630.0
+    overline = xml_esc("PHILOSOPHY OF MATHEMATICS  \u00b7  VOLUMES I\u2013III")
+    footer = xml_esc("OPEN-ACCESS MONOGRAPHS & CHAPTERED AUDIOBOOKS  \u00b7  JAMES F. WALTERS")
+
+    placements = (
+        ("vol1", 152.0, 118.0, 256.0, 384.0, "#D4A853"),
+        ("vol2", 472.0, 100.0, 256.0, 384.0, "#C97A53"),
+        ("vol3", 792.0, 118.0, 256.0, 384.0, "#DF9A43"),
+    )
+
+    lines: List[str] = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{f(W)}px" height="{f(H)}px" viewBox="0 0 {f(W)} {f(H)}">',
+        "  <defs>",
+        '    <radialGradient id="og-glow-l" cx="23%" cy="52%" r="32%">',
+        '      <stop offset="0%" stop-color="#D4A853" stop-opacity="0.16"/>',
+        '      <stop offset="100%" stop-color="#090C11" stop-opacity="0"/>',
+        "    </radialGradient>",
+        '    <radialGradient id="og-glow-c" cx="50%" cy="48%" r="34%">',
+        '      <stop offset="0%" stop-color="#568896" stop-opacity="0.22"/>',
+        '      <stop offset="100%" stop-color="#090C11" stop-opacity="0"/>',
+        "    </radialGradient>",
+        '    <radialGradient id="og-glow-r" cx="77%" cy="52%" r="32%">',
+        '      <stop offset="0%" stop-color="#6BA3BE" stop-opacity="0.19"/>',
+        '      <stop offset="100%" stop-color="#090C11" stop-opacity="0"/>',
+        "    </radialGradient>",
+        '    <filter id="cover-shadow" x="-16%" y="-12%" width="132%" height="132%">',
+        '      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.72"/>',
+        "    </filter>",
+        "  </defs>",
+        # Obsidian gallery stone background + radial ambient fields
+        f'  <rect x="-4.000" y="-4.000" width="{f(W + 8.0)}" height="{f(H + 8.0)}" fill="#090C11"/>',
+        f'  <rect x="0.000" y="0.000" width="{f(W)}" height="{f(H)}" fill="url(#og-glow-l)"/>',
+        f'  <rect x="0.000" y="0.000" width="{f(W)}" height="{f(H)}" fill="url(#og-glow-c)"/>',
+        f'  <rect x="0.000" y="0.000" width="{f(W)}" height="{f(H)}" fill="url(#og-glow-r)"/>',
+        # Double architectural gallery frame
+        '  <g id="og-frame" fill="none">',
+        f'    <rect x="16.000" y="16.000" width="{f(W - 32.0)}" height="{f(H - 32.0)}" stroke="#D4A853" stroke-width="0.800" opacity="0.28"/>',
+        f'    <rect x="22.000" y="22.000" width="{f(W - 44.0)}" height="{f(H - 44.0)}" stroke="#D4A853" stroke-width="1.000" opacity="0.48"/>',
+        *_corner_marks(22.0, 22.0, W - 22.0, H - 22.0, 10.0, "#D4A853", 0.9),
+        "  </g>",
+        # Top header
+        '  <g id="og-header" text-anchor="middle">',
+        f'    <text x="600.000" y="57.000" font-family="{FONT_FAMILY}" font-size="17.500" '
+        f'letter-spacing="5.000" fill="#D4A853">{overline}</text>',
+        '    <line x1="470.000" y1="71.000" x2="730.000" y2="71.000" stroke="#D4A853" stroke-width="0.800" opacity="0.40"/>',
+        "  </g>",
+    ]
+
+    for vk, px, py, pw, ph, rim in placements:
+        inner = _extract_svg_inner(build_octavo_svg(vk))
+        lines.extend([
+            f'  <g id="og-cover-{vk}">',
+            f'    <rect x="{f(px)}" y="{f(py)}" width="{f(pw)}" height="{f(ph)}" rx="2.000" fill="#000000" filter="url(#cover-shadow)"/>',
+            f'    <svg x="{f(px)}" y="{f(py)}" width="{f(pw)}" height="{f(ph)}" viewBox="0 0 {f(OCTAVO_W)} {f(OCTAVO_H)}" overflow="hidden">',
+            inner,
+            "    </svg>",
+            f'    <rect x="{f(px)}" y="{f(py)}" width="{f(pw)}" height="{f(ph)}" fill="none" stroke="{rim}" stroke-width="1.100" opacity="0.52"/>',
+            "  </g>",
+        ])
+
+    # Bottom footer whisper
+    lines.extend([
+        '  <g id="og-footer" text-anchor="middle">',
+        '    <line x1="360.000" y1="544.000" x2="840.000" y2="544.000" stroke="#D4A853" stroke-width="0.750" opacity="0.34"/>',
+        f'    <text x="600.000" y="576.000" font-family="{FONT_FAMILY}" font-size="14.500" '
+        f'letter-spacing="3.400" fill="#F4EFE6" opacity="0.88">{footer}</text>',
+        "  </g>",
+        "</svg>",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def generate_og_card(out_dir: Path) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    svg_path = out_dir / "og_card.svg"
+    png_path = out_dir / "og-card.png"
+    svg_path.write_text(build_og_card_svg(), encoding="utf-8")
+    render_svg_to_png(svg_path, png_path, width=1200, height=630)
+    return png_path
+
+
 def generate_volume_covers(vol_key: str, out_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     oct_svg = out_dir / f"{vol_key}_cover_octavo.svg"
@@ -1021,13 +1142,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument(
         "--volume",
-        choices=("all", "vol1", "vol2", "vol3"),
+        choices=("all", "vol1", "vol2", "vol3", "og"),
         default="all",
         help="Volume to generate (default: all)",
+    )
+    parser.add_argument(
+        "--og-card",
+        action="store_true",
+        help="Also generate the 1200x630 OpenGraph triptych card (og-card.png)",
     )
     args = parser.parse_args(argv)
 
     out_dir = Path(args.out_dir)
+    if args.volume == "og":
+        og = generate_og_card(out_dir)
+        print(f"[og] generated {og} ({og.stat().st_size:,} B)", flush=True)
+        return 0
+
     targets = ("vol1", "vol2", "vol3") if args.volume == "all" else (args.volume,)
     for vk in targets:
         res = generate_volume_covers(vk, out_dir)
@@ -1037,6 +1168,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"[{vk}] generated {res['octavo_pdf']} ({pdf_sz:,} B) + {res['square_png']} ({png_sz:,} B)",
             flush=True,
         )
+    if args.og_card:
+        og = generate_og_card(out_dir)
+        print(f"[og] generated {og} ({og.stat().st_size:,} B)", flush=True)
     return 0
 
 

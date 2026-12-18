@@ -4,9 +4,10 @@ PYTHON := python3
 PDFLATEX := pdflatex -interaction=nonstopmode -halt-on-error
 SHARED_TEX := $(CURDIR)/shared/latex//:
 COVER_DIR ?= build/covers
+SITE_DIST ?= /tmp/pom-site-dist
 POM_BUS_DIR ?= /mnt/chromeos/GoogleDrive/MyDrive/philosophy-of-mathematics-bus
 
-.PHONY: help bus-check queue-status lint lint-strict redteam-vol2 covers pdf-vol1 pdf-vol2 pdf-vol3 pdf-vol4 \
+.PHONY: help bus-check queue-status lint lint-strict redteam-vol2 covers site deploy-site pdf-vol1 pdf-vol2 pdf-vol3 pdf-vol4 \
         m4b-vol1 m4b-vol2 m4b-vol3 m4b-vol4 manifest clean
 
 help:
@@ -17,6 +18,8 @@ help:
 	@echo "  make lint-strict   - Assert 0 errors and 0 advisory warnings across all 55 units"
 	@echo "  make redteam-vol2  - Run Volume II baseline lint & Elephant-Goldfish readiness audit"
 	@echo "  make covers        - Generate deterministic SVG/PDF/PNG covers into $(COVER_DIR)/"
+	@echo "  make site          - Build static triptych showcase into $(SITE_DIST)/"
+	@echo "  make deploy-site   - Build showcase & force-push orphan gh-pages branch"
 	@echo "  make pdf-vol{1..4} - Generate cover & compile Royal Octavo Palatino PDF into build/<vol>/"
 	@echo "  make m4b-vol{1..4} - Preprocess TTS scripts & build chaptered M4B with cover into dist/"
 	@echo "  make manifest      - Generate SHA-256 inventory manifest in build/MANIFEST.sha256"
@@ -60,7 +63,21 @@ redteam-vol2:
 	@echo "Volume II baseline ready for Elephant-Goldfish clean-room audit (see shared/redteam/ELEPHANT_GOLDFISH_PROTOCOL.md)."
 
 covers:
-	PYTHONHASHSEED=0 $(PYTHON) shared/covers/build_covers.py --out-dir $(COVER_DIR) --volume all
+	PYTHONHASHSEED=0 $(PYTHON) shared/covers/build_covers.py --out-dir $(COVER_DIR) --volume all --og-card
+
+site:
+	PYTHONHASHSEED=0 $(PYTHON) site/build_site.py --bus-dir "$(POM_BUS_DIR)" --out-dir "$(SITE_DIST)"
+
+deploy-site: site
+	@rm -rf /tmp/pom-gh-pages-push
+	@cp -a "$(SITE_DIST)" /tmp/pom-gh-pages-push
+	@cd /tmp/pom-gh-pages-push && git init -b gh-pages && \
+		git config user.name "$$(git -C "$(CURDIR)" config user.name)" && \
+		git config user.email "$$(git -C "$(CURDIR)" config user.email)" && \
+		git add -A && \
+		git commit -m "deploy: publish Philosophy of Mathematics triptych showcase" && \
+		git push --force "$$(git -C "$(CURDIR)" remote get-url origin)" gh-pages
+	@rm -rf /tmp/pom-gh-pages-push
 
 pdf-vol1:
 	PYTHONHASHSEED=0 $(PYTHON) shared/covers/build_covers.py --out-dir $(COVER_DIR) --volume vol1
@@ -124,7 +141,7 @@ m4b-vol4:
 
 manifest:
 	@mkdir -p build
-	@find .agents .github shared vol1-conjecture vol2-theory-building vol3-intuition vol4-steering README.md Makefile .gitignore -type f | sort | xargs sha256sum > build/MANIFEST.sha256
+	@find .agents .github shared site vol1-conjecture vol2-theory-building vol3-intuition vol4-steering README.md Makefile .gitignore -type f | sort | xargs sha256sum > build/MANIFEST.sha256
 	@echo "Wrote $$(wc -l < build/MANIFEST.sha256) checksums to build/MANIFEST.sha256"
 
 clean:
